@@ -1,172 +1,81 @@
 ---
-import { desc, eq } from 'drizzle-orm';
+import { eq } from 'drizzle-orm';
 import AdminLayout from '../../layouts/AdminLayout.astro';
 import { getDb } from '../../lib/db';
-import { memorials, orders, users } from '../../lib/db/schema';
-import {
-  MATERIAL_LABEL,
-  ORDER_STATUS_LABEL,
-  ORDER_TYPE_LABEL,
-  getOrder,
-  markOrderPaid,
-  parseCreditMeta,
-  parseShippingInfo,
-  sendOrderShippedEmail,
-} from '../../lib/orders';
-import { formatVnd } from '../../lib/plans';
+import { plusOrders } from '../../lib/db/schema';
+import { env } from '../../lib/env';
 import { formatDateTime } from '../../lib/format';
-import { env, waitUntil } from '../../lib/env';
+import { currentUser } from '../../lib/guards';
+import { formatVnd, listPlusOrders, markPlusOrderPaid } from '../../lib/plus';
+import { recomputeForUser } from '../../lib/reviews';
 
 const db = getDb(env.DB);
+const admin = currentUser(Astro.locals);
 let notice: string | null = null;
-let error: string | null = null;
 
 if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData();
-  const action = String(form.get('action') ?? '');
-  const orderId = String(form.get('orderId') ?? '');
-  const order = await getOrder(orderId);
-
-  if (!order) {
-    error = 'Không tìm thấy đơn.';
-  } else if (action === 'confirmPaid' && order.status !== 'pending') {
-    // Nút chỉ hiện với đơn pending, nhưng tab cũ hoặc POST tay vẫn tới được đây;
-    // đơn đã huỷ mà xác nhận thì đơn tín chỉ sẽ được cộng tín chỉ.
-    error = `Đơn ${order.paymentCode} không còn ở trạng thái chờ thanh toán.`;
-  } else if (action === 'confirmPaid') {
-    await markOrderPaid(
-      order,
-      `Xác nhận tay bởi admin lúc ${new Date().toISOString()}`,
-      Astro.locals,
-    );
-    notice = `Đã xác nhận thanh toán cho đơn ${order.paymentCode} — đã gửi email báo khách.`;
-  } else if (action === 'ship') {
-    await db.update(orders).set({ status: 'shipped' }).where(eq(orders.id, order.id));
-    // Chỉ báo khi vừa chuyển sang shipped, bấm lại lần nữa thì thôi
-    if (order.status !== 'shipped') {
-      waitUntil(Astro.locals, sendOrderShippedEmail(order));
-    }
-    notice = `Đơn ${order.paymentCode} đã chuyển sang đã gửi hàng — đã gửi email báo khách.`;
-  } else if (action === 'done') {
-    await db.update(orders).set({ status: 'done' }).where(eq(orders.id, order.id));
-    notice = `Đơn ${order.paymentCode} đã hoàn tất.`;
-  } else if (action === 'cancel') {
-    await db.update(orders).set({ status: 'cancelled' }).where(eq(orders.id, order.id));
-    notice = `Đơn ${order.paymentCode} đã huỷ.`;
+  const order = await db.select().from(plusOrders).where(eq(plusOrders.id, String(form.get('orderId') ?? ''))).get();
+  if (order && order.status === 'pending' && form.get('action') === 'confirm') {
+    await markPlusOrderPaid(db, order, `Admin ${admin.email} xác nhận tay`);
+    await recomputeForUser(db, order.userId);
+    notice = `Đã xác nhận đơn ${order.paymentCode} và mở Plus cho tài khoản.`;
   }
 }
 
-const rows = await db
-  .select({ order: orders, user: users, memorial: memorials })
-  .from(orders)
-  .innerJoin(users, eq(users.id, orders.userId))
-  .leftJoin(memorials, eq(memorials.id, orders.memorialId))
-  .orderBy(desc(orders.createdAt))
-  .limit(200);
+const rows = await listPlusOrders(db);
+const paid = rows.filter((row) => row.order.status === 'paid');
+const revenue = paid.reduce((sum, row) => sum + row.order.amount, 0);
 ---
 
-<AdminLayout title="Đơn hàng">
+<AdminLayout title="Đơn Plus">
   {notice && <p class="alert-success mb-6">{notice}</p>}
-  {error && <p class="alert-error mb-6">{error}</p>}
+  <p class="mono mb-6 text-xs tracking-wide text-ink-700 uppercase">
+    {paid.length} đơn đã thanh toán · tổng {formatVnd(revenue)}
+  </p>
 
+  {rows.length === 0 && <p class="text-ink-700">Chưa có đơn nào.</p>}
   {
-    rows.length === 0 ? (
-      <div class="card p-8 text-center text-sm text-ink-500">Chưa có đơn nào.</div>
-    ) : (
-      <ul class="space-y-4">
-        {rows.map(({ order, user, memorial }) => {
-          const shipping = parseShippingInfo(order.shippingInfo);
-          const creditMeta = order.type === 'credits' ? parseCreditMeta(order.meta) : null;
-          return (
-            <li class="card p-5">
-              <div class="flex flex-wrap items-start justify-between gap-4">
-                <div class="min-w-0">
-                  <p class="font-medium text-ink-900">
-                    {ORDER_TYPE_LABEL[order.type] ?? order.type} ·{' '}
-                    <code class="font-mono text-sm">{order.paymentCode}</code>
-                  </p>
-                  <p class="mt-1 text-sm text-ink-500">
-                    {user.name} ({user.email})
-                    {memorial && ` · bé ${memorial.petName}`}
-                    {creditMeta && ` · ${creditMeta.credits} tín chỉ studio`}
-                  </p>
-                  <p class="mt-1 text-xs text-ink-500">
-                    Tạo {formatDateTime(order.createdAt)}
-                    {order.paidAt && ` · thanh toán ${formatDateTime(order.paidAt)}`}
-                  </p>
-                  {shipping && (
-                    <div class="mt-3 rounded-xl bg-cream-100 p-3 text-sm">
-                      <p class="font-medium text-ink-900">Giao hàng</p>
-                      <p class="text-ink-500">
-                        {shipping.fullName} · {shipping.phone}
-                      </p>
-                      <p class="text-ink-500">{shipping.address}</p>
-                      <p class="text-ink-500">
-                        Chất liệu: {MATERIAL_LABEL[shipping.material] ?? shipping.material}
-                        {shipping.note && ` · Ghi chú: ${shipping.note}`}
-                      </p>
-                    </div>
-                  )}
-                  {order.note && (
-                    <details class="mt-2">
-                      <summary class="cursor-pointer text-xs text-ink-500">Dữ liệu thanh toán</summary>
-                      <pre class="mt-2 max-h-40 overflow-auto rounded-lg bg-ink-900 p-3 text-xs text-cream-100">{order.note}</pre>
-                    </details>
-                  )}
-                </div>
-
-                <div class="text-right">
-                  <p class="font-semibold text-ink-900">{formatVnd(order.amount)}</p>
-                  <span
-                    class:list={[
-                      'badge mt-1',
-                      order.status === 'pending' && 'bg-cream-200 text-ink-500',
-                      order.status === 'paid' && 'bg-sage-100 text-sage-700',
-                      order.status === 'shipped' && 'bg-clay-100 text-clay-700',
-                      order.status === 'done' && 'bg-sage-100 text-sage-700',
-                      order.status === 'cancelled' && 'bg-red-50 text-red-700',
-                    ]}
-                  >
-                    {ORDER_STATUS_LABEL[order.status] ?? order.status}
+    rows.length > 0 && (
+      <div class="card-flat overflow-x-auto">
+        <table class="table-plain min-w-[44rem]">
+          <thead>
+            <tr><th>Mã</th><th>Tài khoản</th><th>Số tiền</th><th>Trạng thái</th><th>Tạo</th><th>Thanh toán</th><th></th></tr>
+          </thead>
+          <tbody>
+            {rows.map(({ order, userName, userEmail }) => (
+              <tr>
+                <td class="mono font-bold text-ink-900">{order.paymentCode}</td>
+                <td>{userName}<br /><span class="text-xs text-ink-500">{userEmail}</span></td>
+                <td class="mono">{formatVnd(order.amount)}</td>
+                <td>
+                  <span class:list={['badge', order.status === 'paid' ? 'bg-sage-100 text-sage-700' : 'bg-amber-100 text-amber-800']}>
+                    {order.status === 'paid' ? 'Đã thanh toán' : 'Chờ'}
                   </span>
-
-                  <div class="mt-3 flex flex-col items-end gap-1.5">
-                    {order.status === 'pending' && (
-                      <>
-                        <form method="POST">
-                          <input type="hidden" name="action" value="confirmPaid" />
-                          <input type="hidden" name="orderId" value={order.id} />
-                          <button type="submit" class="btn-primary btn-sm">Xác nhận đã nhận tiền</button>
-                        </form>
-                        <form method="POST">
-                          <input type="hidden" name="action" value="cancel" />
-                          <input type="hidden" name="orderId" value={order.id} />
-                          <button type="submit" class="btn-ghost btn-sm">Huỷ đơn</button>
-                        </form>
-                      </>
-                    )}
-                    {order.status === 'paid' && order.type === 'physical_combo' && (
-                      <form method="POST">
-                        <input type="hidden" name="action" value="ship" />
-                        <input type="hidden" name="orderId" value={order.id} />
-                        <button type="submit" class="btn-secondary btn-sm">Đánh dấu đã gửi hàng</button>
-                      </form>
-                    )}
-                    {(order.status === 'shipped' ||
-                      (order.status === 'paid' && order.type === 'premium')) && (
-                      <form method="POST">
-                        <input type="hidden" name="action" value="done" />
-                        <input type="hidden" name="orderId" value={order.id} />
-                        <button type="submit" class="btn-ghost btn-sm">Đánh dấu hoàn tất</button>
-                      </form>
-                    )}
-                  </div>
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+                </td>
+                <td class="text-xs text-ink-500">{formatDateTime(order.createdAt)}</td>
+                <td class="text-xs text-ink-500">{formatDateTime(order.paidAt) || '—'}</td>
+                <td>
+                  {order.status === 'pending' && (
+                    <form method="POST" data-confirm={`Xác nhận đã nhận ${formatVnd(order.amount)} cho đơn ${order.paymentCode}?`}>
+                      <input type="hidden" name="orderId" value={order.id} />
+                      <button class="btn-ghost btn-sm" name="action" value="confirm">Xác nhận tay</button>
+                    </form>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     )
   }
 </AdminLayout>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-confirm]')) {
+    form.addEventListener('submit', (event) => {
+      if (!window.confirm(form.dataset.confirm ?? 'Bạn chắc chứ?')) event.preventDefault();
+    });
+  }
+</script>

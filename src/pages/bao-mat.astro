@@ -3,84 +3,88 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import { site } from '../lib/site';
 
 /**
- * BẢN NHÁP — cần chủ dự án rà soát và điền thông tin pháp nhân trước khi công bố.
- * Đây không phải tư vấn pháp lý.
+ * BẢN NHÁP — mô tả đúng những gì code hiện đang lưu, nhưng chưa được luật sư rà
+ * soát theo quy định về bảo vệ dữ liệu cá nhân. Cần xem lại trước khi công bố,
+ * đặc biệt phần dữ liệu của người được review (họ không tự đăng ký).
  */
-const updated = '11/08/2026';
+const updated = '02/12/2026';
+
+const sections = [
+  {
+    title: '1. Dữ liệu của người có tài khoản',
+    items: [
+      'Tên hiển thị, email, mật khẩu (lưu dạng băm). Nếu đăng nhập bằng Google: mã định danh tài khoản Google.',
+      'Thời điểm bạn xác minh email. Mã xác minh chỉ được lưu dưới dạng băm và hết hạn sau vài phút.',
+      'Các review bạn viết, kể cả bài chờ duyệt, bị từ chối hoặc bị ẩn, cùng kết quả kiểm duyệt của từng bài.',
+      'Nếu bạn mua gói Plus: mã đơn, số tiền, thời điểm thanh toán. Chúng tôi không lưu số tài khoản ngân hàng của bạn.',
+      'Nếu bạn có gói Plus và theo dõi hồ sơ: danh sách hồ sơ bạn theo dõi, để gửi thư khi có review mới.',
+      'Cookie phiên đăng nhập. Chúng tôi không dùng cookie quảng cáo hay theo dõi.',
+    ],
+  },
+  {
+    title: '2. Dữ liệu của người được review',
+    items: [
+      'Hồ sơ gồm: họ tên thật, năm sinh, quê quán (tỉnh thành), trường học nếu có, giới tính nếu có. Các thông tin này do người viết review cung cấp và hiển thị công khai trên trang hồ sơ.',
+      'Ảnh: người viết có gói Plus có thể đính kèm một ảnh. Trình duyệt của họ thu ảnh về một lưới 12×12 ô màu trước khi gửi; chúng tôi chỉ nhận và lưu lưới màu đó, không nhận ảnh gốc, nên không tồn tại bản rõ để hiển thị cho ai.',
+      'Nơi làm việc (nếu người viết cung cấp) chỉ được lưu để nhận ra hồ sơ trùng người, không hiển thị trên bất kỳ trang công khai nào.',
+      'Không có số điện thoại, tài khoản mạng xã hội hay địa chỉ. Bộ kiểm duyệt chặn các thông tin này, và cả nơi làm việc, trong nội dung review.',
+      'Trang hồ sơ được đánh dấu không cho công cụ tìm kiếm lập chỉ mục.',
+    ],
+  },
+  {
+    title: '3. Chúng tôi dùng dữ liệu để làm gì',
+    items: [
+      'Hiển thị review và tính điểm uy tín.',
+      'Kiểm duyệt: nội dung review được gửi tới mô hình AI chạy trên hạ tầng Cloudflare Workers AI để phát hiện vi phạm.',
+      'Xử lý báo cáo, yêu cầu gỡ và khiếu nại; ngăn một người tạo nhiều tài khoản.',
+    ],
+  },
+  {
+    title: '4. Ai thấy được gì',
+    items: [
+      'Người đọc: nội dung review, điểm, và tên bạn nếu bạn chọn để tên. Chọn ẩn danh thì người đọc không thấy tên bạn.',
+      'Người duyệt của chúng tôi: thấy tài khoản đã viết mỗi bài, kể cả bài ẩn danh.',
+      'Chúng tôi không bán dữ liệu. Chúng tôi có thể phải cung cấp thông tin theo yêu cầu hợp lệ của cơ quan có thẩm quyền.',
+    ],
+  },
+  {
+    title: '5. Quyền của bạn',
+    items: [
+      'Người viết: xoá review của mình bất kỳ lúc nào ở trang Tài khoản; yêu cầu xoá tài khoản qua email.',
+      'Người được review: yêu cầu gỡ hồ sơ viết về mình, không cần tài khoản (xem Quy tắc cộng đồng). Hồ sơ đã gỡ không nhận review mới.',
+      'Email báo cáo bạn để lại chỉ dùng để liên hệ xử lý báo cáo đó.',
+    ],
+  },
+  {
+    title: '6. Lưu trữ',
+    items: ['Dữ liệu được lưu trên hạ tầng Cloudflare (D1). Email hệ thống (mã xác minh, đặt lại mật khẩu) gửi qua Resend.'],
+  },
+];
 ---
 
-<SiteLayout title="Chính sách bảo mật" description="Chúng tôi thu thập gì, dùng để làm gì và bạn kiểm soát được những gì.">
+<SiteLayout title={`Chính sách bảo mật · ${site.name}`} description={`${site.name} lưu gì, không lưu gì, và quyền của người được review.`}>
   <section class="section">
     <div class="container-narrow">
-      <h1 class="font-serif text-4xl font-semibold">Chính sách bảo mật</h1>
-      <p class="mt-3 text-sm text-ink-500">Cập nhật ngày {updated}</p>
+      <p class="eyebrow">Pháp lý</p>
+      <h1 class="mt-3 text-4xl sm:text-5xl">Chính sách bảo mật</h1>
+      <p class="mono mt-3 text-xs tracking-wide text-ink-500 uppercase">Cập nhật ngày {updated}</p>
 
-      <div class="mt-10 space-y-8 leading-relaxed text-ink-500">
-        <div>
-          <h2 class="font-serif text-xl font-semibold">Chúng tôi lưu những gì</h2>
-          <ul class="mt-3 list-disc space-y-1.5 pl-5">
-            <li>Email, tên và mật khẩu đã băm (không lưu mật khẩu gốc).</li>
-            <li>Nội dung bạn nhập cho trang kỷ niệm: tên bé, ngày tháng, câu chuyện, ảnh.</li>
-            <li>Lời lưu bút của người ghé thăm, kèm một chuỗi băm của địa chỉ IP để chống spam.</li>
-            <li>Thông tin đơn hàng; với combo vật lý là tên, số điện thoại và địa chỉ nhận hàng.</li>
-            <li>Bộ đếm lượt ghé thăm, số nến và số hoa — dạng con số tổng, không gắn với cá nhân.</li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 class="font-serif text-xl font-semibold">Chúng tôi không làm gì</h2>
-          <ul class="mt-3 list-disc space-y-1.5 pl-5">
-            <li>Không bán hoặc cho thuê dữ liệu của bạn.</li>
-            <li>Không gắn mã quảng cáo theo dõi hành vi trên trang kỷ niệm.</li>
-            <li>Không gửi email quảng cáo nếu bạn không đăng ký nhận.</li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 class="font-serif text-xl font-semibold">Bên thứ ba chúng tôi dùng</h2>
-          <ul class="mt-3 list-disc space-y-1.5 pl-5">
-            <li><strong>Cloudflare</strong> — hạ tầng chạy website, lưu cơ sở dữ liệu và ảnh.</li>
-            <li><strong>Cloudflare Workers AI</strong> — xử lý yêu cầu “Nhờ AI viết giúp”.</li>
-            <li><strong>Resend</strong> — gửi email nhắc ngày tưởng niệm.</li>
-            <li><strong>SePay</strong> — nhận thông báo biến động số dư để xác nhận thanh toán.</li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 class="font-serif text-xl font-semibold">Ai xem được trang của bé</h2>
-          <p class="mt-2">
-            Mặc định, trang kỷ niệm chỉ mở cho người có đường link hoặc quét mã QR. Chúng tôi
-            không tự đưa trang nào vào danh sách công khai.
-          </p>
-          <p class="mt-2">
-            Ngoại lệ duy nhất là <a class="link-quiet" href="/vuon-tuong-niem">Vườn tưởng niệm</a>:
-            nếu bạn tự bật tuỳ chọn "Hiện trong vườn" trong trang quản lý bé, trang của bé sẽ xuất
-            hiện ở đó và trong sitemap để công cụ tìm kiếm biết tới. Tuỳ chọn này mặc định tắt, do
-            bạn bật, và tắt lại lúc nào cũng được.
-          </p>
-          <p class="mt-2">
-            Bạn cũng có thể chuyển trang về trạng thái nháp bất cứ lúc nào để không ai xem được
-            nữa.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="font-serif text-xl font-semibold">Quyền của bạn</h2>
-          <p class="mt-2">
-            Bạn có thể sửa hoặc xoá nội dung của mình trong trang quản lý. Nếu muốn xoá toàn bộ tài
-            khoản và dữ liệu, gửi email tới
-            <a class="text-clay-600 hover:underline" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>;
-            chúng tôi xử lý trong vòng 7 ngày làm việc.
-          </p>
-        </div>
-
-        <div>
-          <h2 class="font-serif text-xl font-semibold">Cookie</h2>
-          <p class="mt-2">
-            Chúng tôi chỉ dùng một cookie kỹ thuật để giữ trạng thái đăng nhập, và một cookie ngắn
-            hạn để không tính trùng lượt ghé thăm hay lượt thắp nến. Không có cookie quảng cáo.
-          </p>
-        </div>
+      <div class="mt-10 space-y-9 text-ink-700">
+        {
+          sections.map((section) => (
+            <div>
+              <h2 class="text-2xl">{section.title}</h2>
+              <ul class="mt-3 list-disc space-y-2 pl-5 marker:text-clay-500">
+                {section.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </div>
+          ))
+        }
+        <p>
+          Câu hỏi về dữ liệu:
+          <a class="link-quiet" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>. Xem thêm
+          <a class="link-quiet" href="/quy-tac#go-ho-so">cách yêu cầu gỡ hồ sơ</a>.
+        </p>
       </div>
     </div>
   </section>

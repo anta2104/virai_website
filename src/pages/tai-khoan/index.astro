@@ -1,140 +1,172 @@
 ---
-import AppLayout from '../../layouts/AppLayout.astro';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import FlagList from '../../components/FlagList.astro';
 import Icon from '../../components/Icon.astro';
-import { currentUser } from '../../lib/guards';
-import { listMemorialsOfUser, listPhotos, photoUrl } from '../../lib/memorials';
-import { formatDate } from '../../lib/format';
-import { upcomingMilestone } from '../../lib/memorial-dates';
-import { LIMITS } from '../../lib/plans';
+import { getDb } from '../../lib/db';
 import { env } from '../../lib/env';
+import { formatDateTime } from '../../lib/format';
+import { currentUser } from '../../lib/guards';
+import { isPlus } from '../../lib/plus';
+import { isVerified } from '../../lib/verify';
+import { deleteOwnReview, myReviews, parseFlags } from '../../lib/reviews';
+import { profilePath } from '../../lib/site';
 
 const user = currentUser(Astro.locals);
+const db = getDb(env.DB);
+let notice: string | null = null;
 
-const memorials = await listMemorialsOfUser(env.DB, user.id);
-const cards = await Promise.all(
-  memorials.map(async (memorial) => {
-    const photos = await listPhotos(env.DB, memorial.id);
-    const cover = photos.find((photo) => photo.id === memorial.coverPhotoId) ?? photos[0] ?? null;
-    return {
-      memorial,
-      cover,
-      photoCount: photos.length,
-      next: upcomingMilestone(memorial.deathDate),
-    };
-  }),
-);
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  if (form.get('action') === 'delete') {
+    const deleted = await deleteOwnReview(db, String(form.get('reviewId') ?? ''), user.id);
+    notice = deleted ? 'Đã xoá review.' : null;
+  }
+}
 
-const freeCount = memorials.filter((memorial) => !memorial.isPremium).length;
-const canCreate = freeCount < LIMITS.free.memorials;
-const deleted = Astro.url.searchParams.has('deleted');
+if (Astro.url.searchParams.get('da-gui') === 'cho-duyet') {
+  notice = 'Review của bạn đã được nhận và đang chờ người duyệt trước khi lên trang.';
+}
+
+const items = await myReviews(db, user.id);
+const verified = isVerified(user);
+
+const STATUS: Record<string, { label: string; badge: string; note: string }> = {
+  published: { label: 'Đang hiển thị', badge: 'bg-sage-100 text-sage-700', note: '' },
+  pending: {
+    label: 'Chờ duyệt',
+    badge: 'bg-amber-100 text-amber-800',
+    note: 'Bài đang chờ người duyệt đọc. Chưa ai thấy bài này ngoài bạn.',
+  },
+  rejected: {
+    label: 'Bị từ chối',
+    badge: 'bg-clay-100 text-clay-800',
+    note: 'Bài không được đăng. Bạn có thể xoá và viết lại theo quy tắc cộng đồng.',
+  },
+  hidden: {
+    label: 'Đã bị ẩn',
+    badge: 'bg-cream-200 text-ink-700',
+    note: 'Bài đã bị gỡ khỏi trang sau khi có báo cáo.',
+  },
+};
 ---
 
-<AppLayout
-  title="Trang kỷ niệm của bạn"
-  eyebrow="Tài khoản"
-  description={memorials.length > 0 ? undefined : 'Nơi bạn tạo và chăm sóc trang cho từng bé.'}
-  wide
->
-  {
-    canCreate && memorials.length > 0 && (
-      <a slot="actions" href="/tai-khoan/tao-trang" class="btn-primary">
-        <Icon name="plus" size={17} />
-        Tạo trang cho bé khác
-      </a>
-    )
-  }
-
-  {deleted && <p class="alert-success mb-8">Đã xoá trang kỷ niệm.</p>}
-
-  {
-    cards.length === 0 ? (
-      <div class="rule pt-16 text-center">
-        <span class="inline-flex text-cream-400">
-          <Icon name="paw" size={44} weight={1.25} />
-        </span>
-        <h2 class="mt-5 font-serif text-xl font-semibold">Bạn chưa có trang nào</h2>
-        <p class="measure mx-auto mt-3 text-ink-500">
-          Bắt đầu bằng tên bé và một tấm ảnh. Phần còn lại làm dần cũng được — trang giữ ở dạng nháp
-          cho tới khi bạn bấm xuất bản.
-        </p>
-        <a href="/tai-khoan/tao-trang" class="btn-primary mt-7">
-          <Icon name="plus" size={17} />
-          Tạo trang cho bé
-        </a>
+<SiteLayout title="Tài khoản" noindex>
+  <section class="section">
+    <div class="container-narrow">
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="eyebrow">Tài khoản</p>
+          <h1 class="mt-3 text-4xl sm:text-5xl">Chào {user.name}</h1>
+          <p class="mt-2 text-sm text-ink-500">{user.email}</p>
+        </div>
+        <form method="POST" action="/dang-xuat">
+          <button type="submit" class="btn-ghost btn-sm">Đăng xuất</button>
+        </form>
       </div>
-    ) : (
-      <>
-        <ul>
-          {cards.map(({ memorial, cover, photoCount, next }) => (
-            <li class="border-t border-cream-300 last:border-b">
-              <a
-                href={`/tai-khoan/be/${memorial.id}`}
-                class="group flex items-center gap-5 py-5"
-              >
-                <span class="h-16 w-16 shrink-0 overflow-hidden rounded-lg bg-cream-200 sm:h-20 sm:w-20">
-                  {cover ? (
-                    <img
-                      src={photoUrl(cover.r2Key)}
-                      alt=""
-                      class="h-full w-full object-cover"
-                      loading="lazy"
-                    />
-                  ) : (
-                    <span class="flex h-full items-center justify-center text-cream-400">
-                      <Icon name="paw" size={26} />
-                    </span>
-                  )}
-                </span>
 
-                <span class="min-w-0 flex-1">
-                  <span class="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    <span class="font-serif text-lg font-semibold text-ink-900">
-                      {memorial.petName}
-                    </span>
-                    {Boolean(memorial.isPremium) && (
-                      <span class="badge bg-clay-100 text-clay-700">Premium</span>
-                    )}
-                    {memorial.isPublished ? (
-                      <span class="badge bg-sage-100 text-sage-700">Công khai</span>
-                    ) : (
-                      <span class="badge bg-cream-200 text-ink-500">Nháp</span>
-                    )}
-                  </span>
+      {notice && <p class="alert-success mt-8">{notice}</p>}
 
-                  <span class="mt-1 block text-sm text-ink-500 tabular-nums">
-                    {[formatDate(memorial.birthDate), formatDate(memorial.deathDate)]
-                      .filter(Boolean)
-                      .join(' — ') || 'Chưa có ngày tháng'}
-                  </span>
+      <div class="card mt-8 flex flex-wrap items-center justify-between gap-4 p-5">
+        {
+          verified ? (
+            <>
+              <p class="flex items-center gap-2.5 text-ink-900">
+                <Icon name="shield" size={20} class="text-sage-700" weight={1.8} />
+                <span>Email đã được xác minh</span>
+              </p>
+              <a href="/viet-review" class="btn-primary btn-sm">Viết review</a>
+            </>
+          ) : (
+            <>
+              <p class="flex items-center gap-2.5 text-ink-900">
+                <Icon name="alert" size={20} class="text-clay-600" weight={1.8} />
+                Bạn cần xác minh email để lập hồ sơ và viết review.
+              </p>
+              <a href="/tai-khoan/xac-minh" class="btn-accent btn-sm">Xác minh ngay</a>
+            </>
+          )
+        }
+      </div>
 
-                  <span class="mt-1 block text-xs text-ink-500">
-                    {photoCount} ảnh · {memorial.visitCount.toLocaleString('vi-VN')} lượt ghé thăm
-                    {memorial.candleCount > 0 &&
-                      ` · ${memorial.candleCount.toLocaleString('vi-VN')} ngọn nến`}
-                  </span>
-
-                  {next && (
-                    <span class="mt-2 block text-xs text-clay-700">
-                      Sắp tới: {next.label} — {formatDate(next.date)}
-                    </span>
-                  )}
-                </span>
-
-                <span class="shrink-0 text-cream-400 transition group-hover:translate-x-0.5 group-hover:text-clay-500">
-                  <Icon name="chevron-right" size={20} />
-                </span>
-              </a>
-            </li>
-          ))}
-        </ul>
-
-        {!canCreate && (
-          <p class="alert-info mt-8">
-            Gói miễn phí cho một trang kỷ niệm. Nâng cấp trang hiện tại lên Premium là bạn tạo thêm
-            được bé mới.
-          </p>
+      <p class="mt-4 flex flex-wrap items-center gap-3 text-sm text-ink-700">
+        <span class="badge bg-cream-200 text-ink-900">{isPlus(user) ? 'Plus' : 'Miễn phí'}</span>
+        {isPlus(user) ? (
+          <span>
+            Đính kèm ảnh khi viết review ·
+            <a class="link-quiet" href="/tai-khoan/theo-doi">Hồ sơ theo dõi</a>
+          </span>
+        ) : (
+          <a class="link-quiet" href="/tai-khoan/plus">Nâng Plus: đính ảnh, theo dõi hồ sơ, được AI duyệt trước</a>
         )}
-      </>
-    )
+      </p>
+
+      <h2 class="mt-12 text-2xl">Review của tôi</h2>
+      {
+        items.length === 0 && (
+          <p class="mt-3 text-ink-700">
+            Bạn chưa viết review nào.
+            <a class="link-quiet" href="/ho-so">Tra cứu một hồ sơ</a> hoặc
+            <a class="link-quiet" href="/viet-review">viết review đầu tiên</a>.
+          </p>
+        )
+      }
+
+      <ul class="mt-5 space-y-5">
+        {
+          items.map(({ review, profile }) => {
+            const status = STATUS[review.status] ?? STATUS.pending!;
+            const flags = parseFlags(review.flags);
+            return (
+              <li class="card-flat p-5">
+                <div class="flex flex-wrap items-start justify-between gap-3">
+                  <div>
+                    <p class="font-serif text-xl font-extrabold text-ink-900">
+                      {profile.status === 'active' && review.status === 'published' ? (
+                        <a class="hover:text-clay-600" href={profilePath(profile.slug)}>{profile.displayName}</a>
+                      ) : (
+                        profile.displayName
+                      )}
+                    </p>
+                    <p class="mono text-[0.6875rem] tracking-wide text-ink-500 uppercase">
+                      {profile.birthYear} · {profile.hometown} · gửi {formatDateTime(review.createdAt)} ·{' '}
+                      {review.anonymous ? 'ẩn danh' : 'để tên'}
+                    </p>
+                  </div>
+                  <span class:list={['badge', status.badge]}>{status.label}</span>
+                </div>
+
+                {status.note && <p class="mt-3 text-sm text-ink-700">{status.note}</p>}
+                {profile.status !== 'active' && (
+                  <p class="mt-3 text-sm text-ink-700">Hồ sơ này đã được gỡ theo yêu cầu nên bài không còn hiển thị.</p>
+                )}
+                <p class="mt-3 line-clamp-4 text-sm whitespace-pre-line text-ink-700">{review.content}</p>
+
+                {review.status !== 'published' && flags.length > 0 && (
+                  <div class="mt-4">
+                    <FlagList flags={flags} />
+                  </div>
+                )}
+
+                <form method="POST" class="mt-4 text-right" data-confirm="Xoá review này? Không khôi phục được.">
+                  <input type="hidden" name="action" value="delete" />
+                  <input type="hidden" name="reviewId" value={review.id} />
+                  <button type="submit" class="text-sm text-ink-500 underline underline-offset-4 hover:text-clay-600">
+                    Xoá review
+                  </button>
+                </form>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  for (const form of document.querySelectorAll<HTMLFormElement>('form[data-confirm]')) {
+    form.addEventListener('submit', (event) => {
+      if (!window.confirm(form.dataset.confirm ?? 'Bạn chắc chứ?')) event.preventDefault();
+    });
   }
-</AppLayout>
+</script>

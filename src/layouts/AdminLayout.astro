@@ -11,25 +11,24 @@ const path = Astro.url.pathname;
 
 const navItems = [
   { href: '/admin', label: 'Tổng quan' },
-  { href: '/admin/don-hang', label: 'Đơn hàng' },
-  { href: '/admin/trang', label: 'Trang kỷ niệm' },
-  { href: '/admin/luu-but', label: 'Lưu bút' },
+  { href: '/admin/kiem-duyet', label: 'Kiểm duyệt' },
+  { href: '/admin/bao-cao', label: 'Báo cáo' },
+  { href: '/admin/ho-so', label: 'Hồ sơ' },
   { href: '/admin/nguoi-dung', label: 'Người dùng' },
-  { href: '/admin/cai-dat', label: 'Cài đặt' },
+  { href: '/admin/don-hang', label: 'Đơn Plus' },
 ];
 ---
 
 <BaseLayout title={`${title} · Quản trị ${site.name}`} noindex>
-  <div class="flex min-h-screen flex-col bg-cream-100">
-    <header class="border-b border-ink-900/20 bg-ink-900 text-cream-100">
+  <div class="flex min-h-screen flex-col bg-cream-50">
+    <header class="bg-ink-900 text-cream-100">
       <div class="container-page flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-        <span class="flex items-center gap-2.5 font-serif font-semibold">
-          <span
-            class="flex h-7 w-7 items-center justify-center rounded-full bg-cream-100 font-serif text-sm text-ink-900"
-            aria-hidden="true">V</span
-          >
-          Quản trị
-        </span>
+        <a href="/" class="flex items-baseline gap-2.5">
+          <span class="font-serif text-xl font-black text-cream-50 italic">
+            {site.name}<span class="text-clay-400">.</span>
+          </span>
+          <span class="mono text-[0.625rem] tracking-[0.16em] text-cream-400 uppercase">Quản trị</span>
+        </a>
         <nav class="flex flex-wrap items-center gap-5 text-sm" aria-label="Điều hướng quản trị">
           {
             navItems.map((item) => (
@@ -47,17 +46,15 @@ const navItems = [
               </a>
             ))
           }
-          <a href="/tai-khoan" class="py-1 text-cream-300 transition hover:text-white">
-            Về tài khoản
-          </a>
+          <a href="/tai-khoan" class="py-1 text-cream-300 transition hover:text-white">Về tài khoản</a>
         </nav>
       </div>
     </header>
 
-    <main class="flex-1 px-4 py-8 sm:px-6 lg:px-8">
+    <main class="flex-1 px-4 py-10 sm:px-6 lg:px-8">
       <div class="mx-auto w-full max-w-6xl">
         <p class="eyebrow">Khu quản trị</p>
-        <h1 class="mt-2.5 mb-8 font-serif text-3xl font-semibold sm:text-4xl">{title}</h1>
+        <h1 class="mt-2.5 mb-8 text-4xl">{title}</h1>
         <slot />
       </div>
     </main>

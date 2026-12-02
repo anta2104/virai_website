@@ -1,0 +1,96 @@
+---
+import Icon from './Icon.astro';
+import Stars from './Stars.astro';
+import type { Review } from '../lib/db/schema';
+import { formatMonth } from '../lib/format';
+import { DURATIONS, RELATIONSHIPS, ratingsOf } from '../lib/reviews';
+import { CRITERIA, TONE_LABEL, reviewAverage, type Tone } from '../lib/trust';
+
+interface Props {
+  review: Review;
+  /** null = ẩn danh */
+  authorName: string | null;
+  authorPlus?: boolean;
+  /** Hiện nút báo cáo (trang công khai) */
+  reportHref?: string;
+}
+
+const { review, authorName, authorPlus = false, reportHref } = Astro.props;
+const ratings = ratingsOf(review);
+const average = Math.round(reviewAverage(ratings) * 10) / 10;
+const tone = review.tone as Tone;
+const context = [
+  RELATIONSHIPS[review.relationship],
+  DURATIONS[review.duration],
+  review.endedYear ? `kết thúc ${review.endedYear}` : null,
+].filter(Boolean);
+---
+
+<article class="card-flat p-5 sm:p-6">
+  <header class="flex flex-wrap items-start justify-between gap-x-4 gap-y-2">
+    <div class="flex items-center gap-3">
+      <span class="flex h-10 w-10 items-center justify-center rounded-full border border-ink-900 bg-cream-100 text-ink-900">
+        <Icon name={authorName ? 'user' : 'lock'} size={18} />
+      </span>
+      <div>
+        <p class="font-medium text-ink-900">
+          {authorName ?? 'Người viết ẩn danh'}
+          {authorPlus && <span class="badge ml-1 bg-clay-100 text-clay-800">Plus</span>}
+        </p>
+        <p class="text-xs text-ink-500">{context.join(' · ')}</p>
+      </div>
+    </div>
+    <div class="text-right">
+      <p class="flex items-center justify-end gap-2">
+        <Stars value={average} />
+        <span class="text-sm font-semibold text-ink-900">{average.toLocaleString('vi-VN')}</span>
+      </p>
+      <p class="mt-0.5 text-xs text-ink-500">Đăng {formatMonth(review.createdAt)}</p>
+    </div>
+  </header>
+
+  {
+    tone !== 'can-bang' && (
+      <p class="mt-4 flex items-start gap-2 rounded-xl bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
+        <Icon name="alert" size={14} class="mt-0.5 shrink-0" weight={1.8} />
+        <span>
+          <strong>{TONE_LABEL[tone]}.</strong> Hệ thống nhận thấy bài này nặng về cảm xúc nên tính nhẹ hơn
+          khi chấm điểm uy tín.
+        </span>
+      </p>
+    )
+  }
+
+  <p class="prose-story mt-4 text-ink-700">{review.content}</p>
+
+  {
+    review.pros && (
+      <div class="mt-4 rounded-xl bg-sage-100/60 px-4 py-3">
+        <p class="text-xs font-semibold tracking-wide text-sage-700 uppercase">Điểm tốt</p>
+        <p class="mt-1 text-sm whitespace-pre-line text-ink-700">{review.pros}</p>
+      </div>
+    )
+  }
+
+  <dl class="mt-5 grid grid-cols-2 gap-x-6 gap-y-2 border-t border-cream-200 pt-4 text-sm sm:grid-cols-3">
+    {
+      CRITERIA.map((criterion) => (
+        <div class="flex items-center justify-between gap-2">
+          <dt class="text-ink-500">{criterion.label}</dt>
+          <dd class="font-medium text-ink-900">{ratings[criterion.key]}/5</dd>
+        </div>
+      ))
+    }
+  </dl>
+
+  {
+    reportHref && (
+      <p class="mt-4 text-right">
+        <a href={reportHref} class="inline-flex items-center gap-1.5 text-xs text-ink-500 transition hover:text-red-700">
+          <Icon name="flag" size={13} weight={1.8} />
+          Báo cáo bài này
+        </a>
+      </p>
+    )
+  }
+</article>

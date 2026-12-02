@@ -1,8 +1,10 @@
 import type { APIRoute } from 'astro';
-import { findOrderByPaymentCode, markOrderPaid } from '../../../lib/orders';
+import { getDb } from '../../../lib/db';
+import { findPlusOrderByCode, markPlusOrderPaid } from '../../../lib/plus';
 import { jsonResponse, timingSafeEqual } from '../../../lib/guards';
 import { env } from '../../../lib/env';
 import { paymentCodePattern } from '../../../lib/payment-code';
+import { recomputeForUser } from '../../../lib/reviews';
 
 /**
  * Webhook nhận thông báo biến động số dư (SePay).
@@ -42,7 +44,7 @@ function firstNumber(payload: Record<string, unknown>, keys: string[]): number |
   return null;
 }
 
-export const POST: APIRoute = async ({ request, locals }) => {
+export const POST: APIRoute = async ({ request }) => {
   const secret = env.PAYMENT_WEBHOOK_SECRET;
   if (!secret) {
     console.error('[webhook] PAYMENT_WEBHOOK_SECRET chưa được cấu hình');
@@ -96,7 +98,8 @@ export const POST: APIRoute = async ({ request, locals }) => {
     return jsonResponse({ success: true, matched: false });
   }
 
-  const order = await findOrderByPaymentCode(found[0]);
+  const db = getDb(env.DB);
+  const order = await findPlusOrderByCode(db, found[0]);
   if (!order) {
     // Có thể là khớp nhầm qua ranh giới từ (ví dụ nội dung chỉ có "SEVQR" trơ trọi
     // rồi tới mã giao dịch của ngân hàng), nên log kèm payload thô để đối chiếu.
@@ -126,11 +129,9 @@ export const POST: APIRoute = async ({ request, locals }) => {
     });
   }
 
-  await markOrderPaid(
-    order,
-    `Tự động qua webhook: ${JSON.stringify(payload).slice(0, 900)}`,
-    locals,
-  );
+  await markPlusOrderPaid(db, order, `Tự động qua webhook: ${JSON.stringify(payload).slice(0, 900)}`);
+  // Bài của tài khoản Plus được tính nặng hơn: cập nhật điểm các hồ sơ liên quan
+  await recomputeForUser(db, order.userId);
 
   console.log(`[webhook] Đơn ${order.paymentCode} đã thanh toán ${amount}đ`);
   return jsonResponse({ success: true, matched: true, paid: true, orderId: order.id });

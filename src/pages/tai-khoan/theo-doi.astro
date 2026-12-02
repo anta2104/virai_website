@@ -1,0 +1,75 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import ProfileCard from '../../components/ProfileCard.astro';
+import { getDb } from '../../lib/db';
+import { env } from '../../lib/env';
+import { FOLLOW_LIMIT, follow, myFollows, unfollow } from '../../lib/follows';
+import { currentUser } from '../../lib/guards';
+import { isPlus } from '../../lib/plus';
+import { getProfileBySlug } from '../../lib/reviews';
+import { profilePath } from '../../lib/site';
+
+const user = currentUser(Astro.locals);
+const db = getDb(env.DB);
+let error: string | null = null;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const profile = await getProfileBySlug(db, String(form.get('slug') ?? ''));
+  const action = String(form.get('action') ?? '');
+  if (profile && action === 'unfollow') {
+    await unfollow(db, user.id, profile.id);
+    return Astro.redirect(form.get('back') === 'list' ? '/tai-khoan/theo-doi' : profilePath(profile.slug));
+  }
+  if (profile && action === 'follow') {
+    if (!isPlus(user)) return Astro.redirect('/tai-khoan/plus');
+    error = await follow(db, user, profile);
+    if (!error) return Astro.redirect(`${profilePath(profile.slug)}?theo-doi=ok`);
+  }
+}
+
+const plus = isPlus(user);
+const profiles = await myFollows(db, user.id);
+---
+
+<SiteLayout title="Hồ sơ theo dõi" noindex>
+  <section class="section">
+    <div class="container-narrow">
+      <p class="eyebrow">Tài khoản · Plus</p>
+      <h1 class="mt-3 text-4xl">Hồ sơ theo dõi</h1>
+      <p class="measure mt-4 text-ink-500">
+        Bạn nhận một thư mỗi khi hồ sơ theo dõi có review mới được đăng. Tối đa {FOLLOW_LIMIT} hồ sơ.
+      </p>
+
+      {error && <p class="alert-error mt-6" role="alert">{error}</p>}
+      {
+        !plus && (
+          <p class="alert-info mt-6">
+            Theo dõi hồ sơ là quyền lợi của gói Plus.
+            <a class="link-quiet ml-1 font-medium" href="/tai-khoan/plus">Xem gói Plus</a>
+          </p>
+        )
+      }
+      {plus && profiles.length === 0 && (
+        <p class="mt-6 text-ink-700">
+          Bạn chưa theo dõi hồ sơ nào. <a class="link-quiet" href="/ho-so">Tra cứu một hồ sơ</a> rồi bấm "Theo dõi".
+        </p>
+      )}
+
+      <ul class="mt-8 space-y-4">
+        {
+          profiles.map((profile) => (
+            <li class="flex flex-wrap items-center gap-3">
+              <div class="min-w-0 flex-1"><ProfileCard profile={profile} /></div>
+              <form method="POST">
+                <input type="hidden" name="slug" value={profile.slug} />
+                <input type="hidden" name="back" value="list" />
+                <button class="btn-ghost btn-sm" name="action" value="unfollow">Bỏ theo dõi</button>
+              </form>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</SiteLayout>

@@ -1,0 +1,134 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Icon from '../../components/Icon.astro';
+import { getDb } from '../../lib/db';
+import { env } from '../../lib/env';
+import { currentUser } from '../../lib/guards';
+import { OTP_TTL_SECONDS, isVerified, requestOtp, verifyOtp } from '../../lib/verify';
+import { maskEmail } from '../../lib/verify-rules';
+
+/** Chỉ cho phép chuyển tiếp tới đường dẫn nội bộ để tránh open redirect. */
+function safeNext(value: string | null): string {
+  if (!value || value.startsWith('/tai-khoan/xac-minh')) return '/tai-khoan';
+  return value.startsWith('/') && !value.startsWith('//') ? value : '/tai-khoan';
+}
+
+const user = currentUser(Astro.locals);
+const db = getDb(env.DB);
+let next = safeNext(Astro.url.searchParams.get('next'));
+
+let error: string | null = null;
+let step: 'send' | 'code' = 'send';
+/** Chỉ có khi chạy `astro dev` mà chưa cấu hình Resend */
+let devCode: string | null = null;
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const action = String(form.get('action') ?? '');
+  next = safeNext(String(form.get('next') ?? ''));
+
+  if (action === 'send') {
+    const result = await requestOtp(db, env, user);
+    if (result.ok) {
+      step = 'code';
+      devCode = result.devCode ?? null;
+    } else {
+      error = result.error;
+      // Đang chờ gửi lại thì vẫn ở bước nhập mã
+      step = form.get('from') === 'code' ? 'code' : 'send';
+    }
+  } else if (action === 'verify') {
+    const result = await verifyOtp(db, env, user, String(form.get('code') ?? ''));
+    if (result.ok) return Astro.redirect(next);
+    error = result.error;
+    step = 'code';
+  }
+}
+
+const verified = isVerified(user);
+const masked = maskEmail(user.email);
+---
+
+<SiteLayout title="Xác minh email" noindex>
+  <section class="section">
+    <div class="mx-auto w-full max-w-md">
+      <p class="eyebrow">Bước bắt buộc</p>
+      <h1 class="mt-3 text-4xl">Xác minh email</h1>
+
+      {
+        verified ? (
+          <div class="card mt-8 p-6">
+            <p class="flex items-center gap-2 font-semibold text-sage-700">
+              <Icon name="check" size={18} weight={2.2} />
+              Email của bạn đã được xác minh
+            </p>
+            <p class="mt-2 text-sm text-ink-700">Bạn có thể lập hồ sơ và viết review.</p>
+            <a href={next} class="btn-primary mt-5">Tiếp tục</a>
+          </div>
+        ) : (
+          <>
+            <p class="mt-4 text-ink-700">
+              Trước khi lập hồ sơ và viết review, bạn cần xác minh email. Nhờ vậy review nào cũng có
+              một người thật đứng sau và chịu trách nhiệm.
+            </p>
+
+            {error && <p class="alert-error mt-6" role="alert">{error}</p>}
+
+            {step === 'send' && (
+              <form method="POST" class="card mt-8 space-y-4 p-6">
+                <input type="hidden" name="action" value="send" />
+                <input type="hidden" name="next" value={next} />
+                <p class="text-sm text-ink-700">
+                  Chúng tôi sẽ gửi mã 6 số tới <strong class="mono text-ink-900">{masked}</strong>.
+                </p>
+                <button type="submit" class="btn-primary w-full">
+                  <Icon name="mail" size={16} />
+                  Gửi mã xác minh
+                </button>
+              </form>
+            )}
+
+            {step === 'code' && (
+              <>
+                <form method="POST" class="card mt-8 space-y-4 p-6">
+                  <input type="hidden" name="action" value="verify" />
+                  <input type="hidden" name="next" value={next} />
+                  <p class="text-sm text-ink-700">
+                    Đã gửi mã 6 số tới <strong class="mono text-ink-900">{masked}</strong>. Mã có hiệu lực{' '}
+                    {OTP_TTL_SECONDS / 60} phút. Không thấy thư thì xem thử mục Spam.
+                  </p>
+                  {devCode && (
+                    <p class="alert-info mono text-xs">
+                      Chế độ dev, chưa cấu hình Resend. Mã của bạn: <strong>{devCode}</strong>
+                    </p>
+                  )}
+                  <div>
+                    <label class="label" for="code">Mã xác minh</label>
+                    <input
+                      class="input mono text-center text-2xl tracking-[0.4em]"
+                      id="code"
+                      name="code"
+                      inputmode="numeric"
+                      pattern="[0-9]{6}"
+                      maxlength="6"
+                      required
+                      autocomplete="one-time-code"
+                      autofocus
+                    />
+                  </div>
+                  <button type="submit" class="btn-primary w-full">Xác minh</button>
+                </form>
+                <form method="POST" class="mt-4 text-center text-sm">
+                  <input type="hidden" name="action" value="send" />
+                  <input type="hidden" name="from" value="code" />
+                  <input type="hidden" name="next" value={next} />
+                  <button type="submit" class="link-quiet">Gửi lại mã</button>
+                </form>
+              </>
+            )}
+          </>
+        )
+      }
+    </div>
+  </section>
+</SiteLayout>

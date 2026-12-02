@@ -1,5 +1,5 @@
 {
-  "name": "virai-memorial",
+  "name": "virai-review",
   "type": "module",
   "version": "0.1.0",
   "engines": {
@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build && node scripts/postbuild.mjs",
+    "build": "astro build",
     "preview": "npm run build && wrangler dev",
     "astro": "astro",
     "check": "astro check",
@@ -16,8 +16,6 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate:local": "wrangler d1 migrations apply virai-memorial --local",
     "db:migrate": "wrangler d1 migrations apply virai-memorial --remote",
-    "db:seed:local": "wrangler d1 execute virai-memorial --local --file=./scripts/seed-demo.sql",
-    "db:seed": "wrangler d1 execute virai-memorial --remote --file=./scripts/seed-demo.sql",
     "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {

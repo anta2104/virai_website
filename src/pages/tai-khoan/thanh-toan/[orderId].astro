@@ -1,236 +1,136 @@
 ---
-import AppLayout from '../../../layouts/AppLayout.astro';
-import { currentUser, notFound } from '../../../lib/guards';
-import {
-  getOwnedOrder,
-  MATERIAL_LABEL,
-  ORDER_STATUS_LABEL,
-  ORDER_TYPE_LABEL,
-  parseCreditMeta,
-  parseShippingInfo,
-} from '../../../lib/orders';
-import { getMemorialById } from '../../../lib/memorials';
-import { formatVnd } from '../../../lib/plans';
+import SiteLayout from '../../../layouts/SiteLayout.astro';
+import { getDb } from '../../../lib/db';
+import { env } from '../../../lib/env';
 import { formatDateTime } from '../../../lib/format';
-import { bankConfigFrom, bankLabel, qrProviderFrom, sepayQrUrl, vietQrPayload } from '../../../lib/vietqr';
+import { currentUser, notFound } from '../../../lib/guards';
+import { formatVnd, getOwnedPlusOrder } from '../../../lib/plus';
 import { qrSvg } from '../../../lib/qr';
 import { site } from '../../../lib/site';
-import { env } from '../../../lib/env';
+import { bankConfigFrom, bankLabel, qrProviderFrom, sepayQrUrl, vietQrPayload } from '../../../lib/vietqr';
 
 const user = currentUser(Astro.locals);
-const order = await getOwnedOrder(Astro.params.orderId!, user.id);
-if (!order) return notFound('Không tìm thấy đơn hàng');
+const order = await getOwnedPlusOrder(getDb(env.DB), Astro.params.orderId!, user.id);
+if (!order) return notFound('Không tìm thấy đơn');
 
-const memorial = order.memorialId ? await getMemorialById(env.DB, order.memorialId) : null;
-const shipping = parseShippingInfo(order.shippingInfo);
 const bank = bankConfigFrom(env);
-
 const qrInput = bank
-  ? {
-      bankCode: bank.bankCode,
-      accountNumber: bank.accountNumber,
-      amount: order.amount,
-      description: order.paymentCode,
-    }
+  ? { bankCode: bank.bankCode, accountNumber: bank.accountNumber, amount: order.amount, description: order.paymentCode }
   : null;
 
 // QR tự sinh trong Worker luôn được dựng sẵn: vừa là mặc định, vừa là phương án
 // dự phòng nếu ảnh của SePay không tải được.
 const qr = qrInput ? qrSvg(vietQrPayload(qrInput)) : null;
-const qrProvider = qrProviderFrom(env);
-const sepayImageUrl = qrInput && qrProvider === 'sepay' ? sepayQrUrl(qrInput) : null;
-
-const isPaid = order.status !== 'pending' && order.status !== 'cancelled';
-const creditMeta = order.type === 'credits' ? parseCreditMeta(order.meta) : null;
-const backHref = memorial ? `/tai-khoan/be/${memorial.id}` : creditMeta ? '/tai-khoan/tin-chi' : '/tai-khoan/don-hang';
-const backLabel = memorial ? `Về trang của ${memorial.petName}` : creditMeta ? 'Về tín chỉ studio' : 'Về danh sách đơn';
+const sepayImageUrl = qrInput && qrProviderFrom(env) === 'sepay' ? sepayQrUrl(qrInput) : null;
+const isPaid = order.status === 'paid';
 ---
 
-<AppLayout
-  title={isPaid ? 'Đơn đã thanh toán' : 'Thanh toán chuyển khoản'}
-  backHref={backHref}
-  backLabel={backLabel}
->
-  <div class="card p-6">
-    <div class="flex flex-wrap items-start justify-between gap-4 border-b border-cream-300 pb-5">
-      <div>
-        <p class="font-medium text-ink-900">{ORDER_TYPE_LABEL[order.type] ?? order.type}</p>
-        {memorial && <p class="text-sm text-ink-500">Cho bé {memorial.petName}</p>}
-        {creditMeta && <p class="text-sm text-ink-500">{creditMeta.credits} tín chỉ cho studio người mẫu ảo</p>}
-        <p class="mt-1 text-xs text-ink-500">Tạo lúc {formatDateTime(order.createdAt)}</p>
-      </div>
-      <div class="text-right">
-        <p class="text-2xl font-semibold text-ink-900">{formatVnd(order.amount)}</p>
-        <span
-          class:list={[
-            'badge mt-1',
-            isPaid ? 'bg-sage-100 text-sage-700' : 'bg-cream-200 text-ink-500',
-          ]}
-        >
-          {ORDER_STATUS_LABEL[order.status] ?? order.status}
-        </span>
+<SiteLayout title={isPaid ? 'Đã thanh toán' : 'Thanh toán gói Plus'} noindex>
+  <section class="section">
+    <div class="container-narrow">
+      <p class="eyebrow">Thanh toán</p>
+      <h1 class="mt-3 text-4xl">{isPaid ? 'Bạn đã là Plus' : 'Chuyển khoản để nâng Plus'}</h1>
+
+      <div class="card mt-8 p-6">
+        <div class="flex flex-wrap items-start justify-between gap-4 border-b border-dashed border-ink-900/40 pb-5">
+          <div>
+            <p class="font-semibold text-ink-900">Gói Plus · trả một lần</p>
+            <p class="mono mt-1 text-[0.6875rem] tracking-wide text-ink-500 uppercase">Tạo lúc {formatDateTime(order.createdAt)}</p>
+          </div>
+          <div class="text-right">
+            <p class="font-serif text-3xl font-black text-ink-900">{formatVnd(order.amount)}</p>
+            <span class:list={['badge mt-1', isPaid ? 'bg-sage-100 text-sage-700' : 'bg-amber-100 text-amber-800']}>
+              {isPaid ? 'Đã thanh toán' : 'Chờ chuyển khoản'}
+            </span>
+          </div>
+        </div>
+
+        {
+          isPaid ? (
+            <div class="pt-5">
+              <p class="alert-success">Đã nhận thanh toán lúc {formatDateTime(order.paidAt)}. Cảm ơn bạn!</p>
+              <a href="/viet-review" class="btn-primary mt-5">Viết review kèm ảnh</a>
+            </div>
+          ) : !bank ? (
+            <p class="alert-error mt-5">
+              Chưa cấu hình tài khoản ngân hàng nhận tiền. Bạn liên hệ {site.supportEmail} để được hỗ trợ nhé.
+            </p>
+          ) : (
+            <div class="pt-5" data-payment data-order-id={order.id}>
+              <div class="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-start">
+                <div class="mx-auto rounded-lg border-[1.5px] border-ink-900 bg-white p-3">
+                  {sepayImageUrl ? (
+                    <div class="h-52 w-52" data-qr-holder>
+                      <img
+                        src={sepayImageUrl}
+                        alt={`Mã QR chuyển khoản ${order.paymentCode}`}
+                        width="208"
+                        height="208"
+                        class="h-full w-full object-contain"
+                        data-sepay-qr
+                      />
+                      {/* Ảnh SePay lỗi thì hiện mã tự sinh, khách không bị kẹt */}
+                      <div class="hidden h-full w-full" data-local-qr set:html={qr} />
+                    </div>
+                  ) : (
+                    <div class="h-52 w-52" set:html={qr} />
+                  )}
+                </div>
+
+                <div>
+                  <p class="font-semibold text-ink-900">Mở app ngân hàng và quét mã này</p>
+                  <p class="mt-1 text-sm text-ink-700">Số tiền và nội dung chuyển khoản đã có sẵn trong mã.</p>
+
+                  <dl class="mt-5 space-y-3 text-sm">
+                    <div>
+                      <dt class="text-ink-500">Ngân hàng</dt>
+                      <dd class="font-medium text-ink-900">{bankLabel(bank.bankCode)}</dd>
+                    </div>
+                    <div>
+                      <dt class="text-ink-500">Số tài khoản</dt>
+                      <dd class="flex items-center gap-2 font-medium text-ink-900">
+                        <span class="mono">{bank.accountNumber}</span>
+                        <button type="button" class="btn-ghost btn-sm" data-copy={bank.accountNumber}>Copy</button>
+                      </dd>
+                    </div>
+                    <div>
+                      <dt class="text-ink-500">Chủ tài khoản</dt>
+                      <dd class="font-medium text-ink-900">{bank.accountName}</dd>
+                    </div>
+                    <div>
+                      <dt class="text-ink-500">Nội dung chuyển khoản (rất quan trọng)</dt>
+                      <dd class="flex items-center gap-2">
+                        <code class="mono rounded-[3px] bg-cream-200 px-2 py-1 text-base font-bold text-ink-900">{order.paymentCode}</code>
+                        <button type="button" class="btn-ghost btn-sm" data-copy={order.paymentCode}>Copy</button>
+                      </dd>
+                    </div>
+                  </dl>
+                </div>
+              </div>
+
+              <p class="mt-6 text-sm text-ink-700" data-payment-status role="status" aria-live="polite">
+                Trang này tự cập nhật khi tiền vào, thường trong 1–2 phút. Bạn cứ để mở nhé.
+              </p>
+              <p class="hint">
+                Quá 15 phút vẫn chưa thấy? Gửi mã <strong>{order.paymentCode}</strong> tới{' '}
+                <a class="link-quiet" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a> để được xác nhận tay.
+              </p>
+            </div>
+          )
+        }
       </div>
     </div>
-
-    {
-      isPaid ? (
-        <div class="pt-5">
-          <p class="alert-success">
-            Đã nhận thanh toán lúc {formatDateTime(order.paidAt)}. Cảm ơn bạn!
-            {order.type === 'physical_combo' &&
-              ' Chúng tôi sẽ liên hệ khi thẻ QR được gửi đi.'}
-            {creditMeta && ` Đã cộng ${creditMeta.credits} tín chỉ vào tài khoản của bạn.`}
-          </p>
-          {memorial && (
-            <a href={`/tai-khoan/be/${memorial.id}`} class="btn-primary mt-5">
-              Về trang của {memorial.petName}
-            </a>
-          )}
-          {creditMeta && (
-            <a href="/nguoi-mau-ao/tao" class="btn-primary mt-5">
-              Tạo buổi chụp ảnh
-            </a>
-          )}
-        </div>
-      ) : !bank ? (
-        <p class="alert-error mt-5">
-          Chưa cấu hình tài khoản ngân hàng nhận tiền (BANK_CODE, BANK_ACCOUNT_NUMBER,
-          BANK_ACCOUNT_NAME). Bạn liên hệ {site.supportEmail} để được hỗ trợ nhé.
-        </p>
-      ) : (
-        <div class="pt-5" data-payment data-order-id={order.id}>
-          <div class="grid gap-6 sm:grid-cols-[auto_1fr] sm:items-start">
-            <div class="mx-auto rounded-2xl border border-cream-300 bg-white p-3">
-              {
-                sepayImageUrl ? (
-                  <div class="h-52 w-52" data-qr-holder>
-                    <img
-                      src={sepayImageUrl}
-                      alt={`Mã QR chuyển khoản ${order.paymentCode}`}
-                      width="208"
-                      height="208"
-                      class="h-full w-full object-contain"
-                      data-sepay-qr
-                    />
-                    {/* Ảnh SePay lỗi thì hiện mã tự sinh, khách không bị kẹt */}
-                    <div class="hidden h-full w-full" data-local-qr set:html={qr} />
-                  </div>
-                ) : (
-                  <div class="h-52 w-52" set:html={qr} />
-                )
-              }
-            </div>
-
-            <div>
-              <p class="text-sm font-medium text-ink-900">Mở app ngân hàng và quét mã này</p>
-              <p class="mt-1 text-sm text-ink-500">
-                Số tiền và nội dung chuyển khoản đã có sẵn trong mã. Bạn chỉ cần xác nhận.
-              </p>
-
-              <dl class="mt-5 space-y-3 text-sm">
-                <div>
-                  <dt class="text-ink-500">Ngân hàng</dt>
-                  <dd class="font-medium text-ink-900">{bankLabel(bank.bankCode)}</dd>
-                </div>
-                <div>
-                  <dt class="text-ink-500">Số tài khoản</dt>
-                  <dd class="flex items-center gap-2 font-medium text-ink-900">
-                    <span>{bank.accountNumber}</span>
-                    <button type="button" class="btn-ghost btn-sm" data-copy={bank.accountNumber}>
-                      Copy
-                    </button>
-                  </dd>
-                </div>
-                <div>
-                  <dt class="text-ink-500">Chủ tài khoản</dt>
-                  <dd class="font-medium text-ink-900">{bank.accountName}</dd>
-                </div>
-                <div>
-                  <dt class="text-ink-500">Số tiền</dt>
-                  <dd class="font-medium text-ink-900">{formatVnd(order.amount)}</dd>
-                </div>
-                <div>
-                  <dt class="text-ink-500">Nội dung chuyển khoản (rất quan trọng)</dt>
-                  <dd class="flex items-center gap-2">
-                    <code class="rounded bg-cream-200 px-2 py-1 font-mono text-base font-semibold text-ink-900">
-                      {order.paymentCode}
-                    </code>
-                    <button type="button" class="btn-ghost btn-sm" data-copy={order.paymentCode}>
-                      Copy
-                    </button>
-                  </dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-
-          <div class="alert-info mt-6">
-            <p class="font-medium">Nếu bạn chuyển khoản tay</p>
-            <p class="mt-1">
-              Nhớ ghi đúng nội dung <strong>{order.paymentCode}</strong>. Thiếu nội dung này hệ thống
-              không biết đơn nào của bạn.
-            </p>
-          </div>
-
-          <p class="mt-6 text-sm text-ink-500" data-payment-status role="status" aria-live="polite">
-            Trang này tự cập nhật khi tiền vào — thường trong 1–2 phút. Bạn cứ để mở nhé.
-          </p>
-
-          <p class="hint mt-4">
-            Quá 15 phút vẫn chưa thấy? Gửi mã <strong>{order.paymentCode}</strong> tới{' '}
-            <a class="text-clay-600 hover:underline" href={`mailto:${site.supportEmail}`}>
-              {site.supportEmail}
-            </a>{' '}
-            để được xác nhận tay.
-          </p>
-        </div>
-      )
-    }
-
-    {
-      shipping && (
-        <div class="mt-6 border-t border-cream-300 pt-5">
-          <h2 class="font-serif text-lg font-semibold">Thông tin nhận thẻ</h2>
-          <dl class="mt-3 space-y-1.5 text-sm">
-            <div class="flex gap-2">
-              <dt class="text-ink-500">Người nhận:</dt>
-              <dd class="text-ink-900">{shipping.fullName}</dd>
-            </div>
-            <div class="flex gap-2">
-              <dt class="text-ink-500">Điện thoại:</dt>
-              <dd class="text-ink-900">{shipping.phone}</dd>
-            </div>
-            <div class="flex gap-2">
-              <dt class="text-ink-500">Địa chỉ:</dt>
-              <dd class="text-ink-900">{shipping.address}</dd>
-            </div>
-            <div class="flex gap-2">
-              <dt class="text-ink-500">Chất liệu:</dt>
-              <dd class="text-ink-900">{MATERIAL_LABEL[shipping.material] ?? shipping.material}</dd>
-            </div>
-            {shipping.note && (
-              <div class="flex gap-2">
-                <dt class="text-ink-500">Ghi chú:</dt>
-                <dd class="text-ink-900">{shipping.note}</dd>
-              </div>
-            )}
-          </dl>
-        </div>
-      )
-    }
-  </div>
-</AppLayout>
+  </section>
+</SiteLayout>
 
 <script>
   // Ảnh QR của SePay tải lỗi → chuyển sang mã QR tự sinh trong Worker
   document.querySelectorAll<HTMLImageElement>('[data-sepay-qr]').forEach((image) => {
     image.addEventListener('error', () => {
-      const holder = image.closest('[data-qr-holder]');
-      const local = holder?.querySelector<HTMLElement>('[data-local-qr]');
+      const local = image.closest('[data-qr-holder]')?.querySelector<HTMLElement>('[data-local-qr]');
       if (!local) return;
       image.classList.add('hidden');
       local.classList.remove('hidden');
-      console.warn('Không tải được QR của SePay, dùng mã tự sinh.');
     });
   });
 
@@ -239,7 +139,7 @@ const backLabel = memorial ? `Về trang của ${memorial.petName}` : creditMeta
       try {
         await navigator.clipboard.writeText(button.dataset.copy!);
         const original = button.textContent;
-        button.textContent = 'Đã copy ✓';
+        button.textContent = 'Đã copy';
         setTimeout(() => (button.textContent = original), 1800);
       } catch {
         window.prompt('Copy nội dung này:', button.dataset.copy!);
@@ -256,15 +156,11 @@ const backLabel = memorial ? `Về trang của ${memorial.petName}` : creditMeta
 
     const poll = async () => {
       if (Date.now() - startedAt > 20 * 60 * 1000) {
-        if (status) {
-          status.textContent =
-            'Đã dừng tự kiểm tra. Bạn tải lại trang để xem trạng thái mới nhất nhé.';
-        }
+        if (status) status.textContent = 'Đã dừng tự kiểm tra. Bạn tải lại trang để xem trạng thái mới nhất nhé.';
         return;
       }
-
       try {
-        const response = await fetch(`/api/orders/${orderId}/status`);
+        const response = await fetch(`/api/plus/${orderId}/status`);
         const data = (await response.json()) as { status?: string };
         if (data.status && data.status !== 'pending') {
           window.location.reload();
@@ -275,7 +171,6 @@ const backLabel = memorial ? `Về trang của ${memorial.petName}` : creditMeta
       }
       setTimeout(poll, 5000);
     };
-
     setTimeout(poll, 5000);
   }
 </script>

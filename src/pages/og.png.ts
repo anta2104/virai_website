@@ -3,15 +3,15 @@ import { ogFonts, ogResponse, renderOg, siteOgHtml } from '../lib/og';
 import { site } from '../lib/site';
 import { env } from '../lib/env';
 
-/** Ảnh chia sẻ mặc định cho các trang không phải trang kỷ niệm. */
+/** Ảnh chia sẻ mặc định của site. */
 export const GET: APIRoute = async ({ request }) => {
   const fonts = await ogFonts(env, request.url);
 
   const png = await renderOg(
     siteOgHtml({
       brand: site.name,
-      title: 'Phân tích TikTok bằng AI.\nNgười mẫu ảo chụp sản phẩm.',
-      subtitle: 'Phân tích kênh TikTok bằng AI và thuê người mẫu ảo chụp ảnh sản phẩm.',
+      title: 'Người ấy từng yêu ra sao?',
+      subtitle: 'Tra điểm uy tín và review người yêu cũ, có kiểm duyệt miệt thị và chỉ trích quá đà.',
     }),
     fonts,
   );

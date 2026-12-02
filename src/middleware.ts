@@ -5,7 +5,7 @@ import { env } from './lib/env';
 import { ensureMigrations } from './lib/db/auto-migrate';
 
 /** Route cần đăng nhập. */
-const PROTECTED = /^\/tai-khoan(\/|$)/;
+const PROTECTED = /^\/(tai-khoan|viet-review)(\/|$)/;
 /** Route chỉ dành cho admin. */
 const ADMIN_ONLY = /^\/admin(\/|$)/;
 

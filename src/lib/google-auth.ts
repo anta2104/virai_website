@@ -182,6 +182,8 @@ export async function findOrCreateGoogleUser(
       adminEmail && profile.email === adminEmail.trim().toLowerCase() ? 'admin' : 'user',
     createdAt: Math.floor(Date.now() / 1000),
     googleId: profile.sub,
+    emailVerifiedAt: null,
+    plusAt: null,
   };
   await db.insert(users).values(user);
   return user;

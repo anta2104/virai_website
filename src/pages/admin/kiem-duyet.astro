@@ -1,0 +1,149 @@
+---
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import FlagList from '../../components/FlagList.astro';
+import { getDb } from '../../lib/db';
+import { env } from '../../lib/env';
+import { notifyFollowers } from '../../lib/follows';
+import { formatDateTime } from '../../lib/format';
+import type { ReviewStatus } from '../../lib/moderation';
+import {
+  DURATIONS,
+  RELATIONSHIPS,
+  countAiQueue,
+  parseFlags,
+  processAiQueue,
+  ratingsOf,
+  reviewsByStatus,
+  setReviewStatus,
+} from '../../lib/reviews';
+import { profilePath } from '../../lib/site';
+import { CRITERIA, TONE_LABEL, type Tone } from '../../lib/trust';
+
+const db = getDb(env.DB);
+let notice: string | null = null;
+
+const TABS: Array<{ value: ReviewStatus; label: string }> = [
+  { value: 'pending', label: 'Chờ duyệt' },
+  { value: 'published', label: 'Đang hiển thị' },
+  { value: 'rejected', label: 'Đã từ chối' },
+  { value: 'hidden', label: 'Đã ẩn' },
+];
+const requested = Astro.url.searchParams.get('xem');
+const view: ReviewStatus = TABS.find((tab) => tab.value === requested)?.value ?? 'pending';
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const reviewId = String(form.get('reviewId') ?? '');
+  const action = String(form.get('action') ?? '');
+  const note = String(form.get('note') ?? '').trim().slice(0, 300) || null;
+  if (action === 'run-queue') {
+    const run = await processAiQueue(db, env.AI, 5);
+    notice = run.stopped && run.processed === 0
+      ? 'AI chưa chạy được (hết hạn mức hoặc lỗi). Bạn thử lại sau, hoặc duyệt tay.'
+      : `AI đã chấm ${run.processed} bài, tự đăng ${run.published} bài. Còn ${run.remaining} bài chờ AI.`;
+  }
+  const target: Record<string, ReviewStatus> = { approve: 'published', reject: 'rejected', hide: 'hidden' };
+  if (target[action] && (await setReviewStatus(db, reviewId, target[action]!, note))) {
+    notice = { approve: 'Đã duyệt và đăng bài.', reject: 'Đã từ chối bài.', hide: 'Đã ẩn bài.' }[action] ?? null;
+  }
+}
+
+if (Astro.request.method === 'POST') await notifyFollowers(db, env);
+
+const items = await reviewsByStatus(db, view);
+const aiQueue = await countAiQueue(db);
+---
+
+<AdminLayout title="Kiểm duyệt review">
+  {notice && <p class="alert-success mb-6">{notice}</p>}
+
+  <nav class="mb-8 flex flex-wrap gap-2" aria-label="Lọc theo trạng thái">
+    {
+      TABS.map((tab) => (
+        <a href={`/admin/kiem-duyet?xem=${tab.value}`} class:list={['btn btn-sm', tab.value === view ? 'bg-ink-900 text-cream-50' : 'bg-paper text-ink-900']}>
+          {tab.label}
+        </a>
+      ))
+    }
+  </nav>
+
+  {
+    aiQueue > 0 && (
+      <form method="POST" class="alert-info mb-6 flex flex-wrap items-center justify-between gap-3">
+        <span>{aiQueue} bài đang chờ AI chấm (lúc gửi AI không chạy được). Bài của tài khoản Plus được chấm trước.</span>
+        <button class="btn-primary btn-sm" name="action" value="run-queue">Cho AI chấm 5 bài</button>
+      </form>
+    )
+  }
+
+  {items.length === 0 && <p class="text-ink-700">Không có bài nào ở mục này.</p>}
+
+  <ul class="space-y-6">
+    {
+      items.map(({ review, profile, authorName, authorEmail }) => {
+        const ratings = ratingsOf(review);
+        const flags = parseFlags(review.flags);
+        return (
+          <li class="card-flat p-5 sm:p-6">
+            <div class="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <p class="font-serif text-xl font-extrabold text-ink-900">
+                  <a class="hover:text-clay-600" href={profilePath(profile.slug)}>{profile.displayName}</a>
+                  <span class="mono ml-2 text-[0.6875rem] font-normal tracking-wide text-ink-500 uppercase">
+                    {profile.birthYear} · {profile.hometown}{profile.school ? ` · ${profile.school}` : ''}
+                  </span>
+                </p>
+                <p class="mt-1 text-sm text-ink-500">
+                  Người viết: {authorName} ({authorEmail}) · {review.anonymous ? 'ẩn danh' : 'để tên'} ·{' '}
+                  {formatDateTime(review.createdAt)}
+                </p>
+                <p class="text-sm text-ink-500">
+                  {RELATIONSHIPS[review.relationship]} · {DURATIONS[review.duration]}
+                  {review.endedYear ? ` · kết thúc ${review.endedYear}` : ''}
+                </p>
+              </div>
+              <div class="flex flex-wrap gap-2">
+                <span class="badge bg-cream-200 text-ink-700">{TONE_LABEL[review.tone as Tone] ?? review.tone}</span>
+                <span class:list={['badge', review.aiChecked ? 'bg-sage-100 text-sage-700' : 'bg-amber-100 text-amber-800']}>
+                  {review.aiChecked ? 'AI đã chấm' : 'AI chưa chấm'}
+                </span>
+              </div>
+            </div>
+
+            <p class="prose-story mt-4 text-ink-900">{review.content}</p>
+            {review.pros && (
+              <p class="mt-3 border-l-4 border-sage-500 pl-3 text-sm whitespace-pre-line text-ink-700">
+                <strong>Điểm tốt:</strong> {review.pros}
+              </p>
+            )}
+
+            <p class="mono mt-4 text-xs text-ink-700">
+              {CRITERIA.map((criterion) => `${criterion.label} ${ratings[criterion.key]}`).join(' · ')}
+            </p>
+
+            {flags.length > 0 && (
+              <div class="mt-4">
+                <FlagList flags={flags} advice={false} />
+              </div>
+            )}
+            {review.adminNote && <p class="mt-3 text-sm text-ink-500">Ghi chú: {review.adminNote}</p>}
+
+            <form method="POST" class="mt-5 flex flex-wrap items-center gap-3 border-t border-cream-300 pt-4">
+              <input type="hidden" name="reviewId" value={review.id} />
+              <input class="input max-w-xs py-1.5 text-sm" name="note" maxlength="300" placeholder="Ghi chú nội bộ (tuỳ chọn)" />
+              {review.status !== 'published' && (
+                <button class="btn-primary btn-sm" name="action" value="approve">Duyệt và đăng</button>
+              )}
+              {review.status === 'pending' && (
+                <button class="btn-secondary btn-sm" name="action" value="reject">Từ chối</button>
+              )}
+              {review.status === 'published' && (
+                <button class="btn-secondary btn-sm" name="action" value="hide">Ẩn bài</button>
+              )}
+            </form>
+          </li>
+        );
+      })
+    }
+  </ul>
+</AdminLayout>

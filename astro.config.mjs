@@ -21,21 +21,18 @@ export default defineConfig({
 
   integrations: [
     sitemap({
-      // Chỉ những trang tĩnh đáng cho công cụ tìm kiếm biết. Loại khu tài
-      // khoản/admin/api, và loại cả các trang đăng nhập/đăng ký/đặt lại mật
-      // khẩu — chúng không có nội dung gì để tìm kiếm.
-      //
-      // Các trang /be/[slug] không nằm ở đây vì chạy SSR. Trang nào chủ nuôi
-      // bật "Hiện trong vườn" thì có mặt ở /sitemap-vuon.xml (sinh lúc chạy).
+      // Chỉ những trang giới thiệu đáng cho công cụ tìm kiếm biết. Hồ sơ
+      // (/ho-so) cố ý không nằm trong sitemap và mang thẻ noindex: tên người
+      // được review không nên xuất hiện trên công cụ tìm kiếm.
       filter: (page) =>
-        !/\/(tai-khoan|admin|api|dang-nhap|dang-ky|dang-xuat|quen-mat-khau|dat-lai-mat-khau)(\/|$)/.test(
+        !/\/(tai-khoan|admin|api|ho-so|viet-review|bao-cao|dang-nhap|dang-ky|dang-xuat|quen-mat-khau|dat-lai-mat-khau)(\/|$)/.test(
           new URL(page).pathname,
         ),
     }),
   ],
   adapter: cloudflare({
     imageService: 'compile',
-    // Workers AI chỉ chạy được qua kết nối remote. Mặc định tắt để build/dev
+    // Workers AI (kiểm duyệt review) chỉ chạy được qua kết nối remote. Mặc định tắt để build/dev
     // được khi chưa `wrangler login`; bật bằng: CF_REMOTE=1 npm run dev
     remoteBindings: process.env.CF_REMOTE === '1',
   }),

@@ -1,8 +1,7 @@
 /**
  * Gọi Workers AI trả về JSON theo cấu trúc cố định.
  *
- * Dùng chung cho phân tích TikTok và studio người mẫu ảo. Tách khỏi `ai.ts`
- * (viết bài tưởng niệm) vì hai nơi dùng khác hạn mức và khác cách kiểm tra kết quả.
+ * Hiện dùng cho lớp kiểm duyệt review bằng AI (moderation/ai.ts).
  */
 
 const PRIMARY_MODEL = '@cf/meta/llama-3.3-70b-instruct-fp8-fast';

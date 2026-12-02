@@ -2,9 +2,9 @@
 export const site = {
   name: 'Virai',
   shortName: 'Virai',
-  tagline: 'Phân tích TikTok và người mẫu ảo bằng AI',
+  tagline: 'Review người yêu cũ, có kiểm duyệt',
   description:
-    'Dán link kênh TikTok để biết video nào đang kéo bạn lên và AI gợi ý gì tiếp theo. Thuê người mẫu ảo chụp ảnh sản phẩm cho shop trong vài phút.',
+    'Chia sẻ trải nghiệm về người yêu cũ một cách văn minh: ẩn danh hoặc để tên, có AI phát hiện miệt thị và chỉ trích quá đà, kèm điểm uy tín cho từng hồ sơ.',
   url: 'https://virai.com.vn',
   locale: 'vi_VN',
   company: 'Công ty Virai',
@@ -14,11 +14,7 @@ export const site = {
   fromEmail: 'Virai <no-reply@virai.com.vn>',
 } as const;
 
-/** Đường dẫn công khai của một trang kỷ niệm. */
-export function memorialPath(slug: string): string {
-  return `/be/${slug}`;
-}
-
-export function memorialUrl(slug: string, baseUrl: string = site.url): string {
-  return new URL(memorialPath(slug), baseUrl).href;
+/** Đường dẫn công khai của một hồ sơ. */
+export function profilePath(slug: string): string {
+  return `/ho-so/${slug}`;
 }

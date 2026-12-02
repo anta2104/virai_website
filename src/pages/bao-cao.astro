@@ -1,0 +1,138 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { and, eq } from 'drizzle-orm';
+import { getDb } from '../lib/db';
+import { reviews } from '../lib/db/schema';
+import { env } from '../lib/env';
+import { truncate } from '../lib/format';
+import { DETAIL_MAX, REPORT_REASONS, createReport } from '../lib/reports';
+import { getProfileBySlug } from '../lib/reviews';
+import { profilePath } from '../lib/site';
+
+const db = getDb(env.DB);
+const params = Astro.url.searchParams;
+
+let slug = (params.get('ho-so') ?? '').trim();
+let reviewId = (params.get('review') ?? '').trim();
+let values = { reason: reviewId ? '' : 'la-toi', detail: '', contactEmail: '' };
+let error: string | null = null;
+let done = false;
+let honeypot = '';
+
+let form: FormData | null = null;
+if (Astro.request.method === 'POST') {
+  form = await Astro.request.formData();
+  slug = String(form.get('slug') ?? '').trim();
+  reviewId = String(form.get('reviewId') ?? '').trim();
+  honeypot = String(form.get('website') ?? '');
+  values = {
+    reason: String(form.get('reason') ?? ''),
+    detail: String(form.get('detail') ?? '').trim(),
+    contactEmail: String(form.get('contactEmail') ?? '').trim(),
+  };
+}
+
+const profile = slug ? await getProfileBySlug(db, slug) : null;
+if (!profile || profile.status !== 'active') {
+  // Astro.rewrite không dùng được sau khi đã đọc body của POST
+  return form ? Astro.redirect('/ho-so') : Astro.rewrite('/404');
+}
+
+// Bài bị báo cáo phải thuộc đúng hồ sơ này và đang hiển thị
+const review = reviewId
+  ? ((await db
+      .select()
+      .from(reviews)
+      .where(and(eq(reviews.id, reviewId), eq(reviews.profileId, profile.id), eq(reviews.status, 'published')))
+      .get()) ?? null)
+  : null;
+
+if (form) {
+  if (honeypot) {
+    // Bot điền ô ẩn: giả vờ thành công, không lưu gì
+    done = true;
+  } else {
+    const result = await createReport(db, {
+      profileId: profile.id,
+      reviewId: review?.id ?? null,
+      reason: values.reason,
+      detail: values.detail,
+      contactEmail: values.contactEmail,
+      userId: Astro.locals.user?.id ?? null,
+    });
+    if (result.ok) done = true;
+    else error = result.error;
+  }
+}
+---
+
+<SiteLayout title="Báo cáo hoặc yêu cầu gỡ" noindex>
+  <section class="section">
+    <div class="mx-auto w-full max-w-xl">
+      <p class="eyebrow">Báo cáo</p>
+      <h1 class="mt-3 text-4xl">
+        {review ? 'Báo cáo một review' : 'Báo cáo hoặc yêu cầu gỡ hồ sơ'}
+      </h1>
+
+      {
+        done ? (
+          <div class="card mt-8 p-6">
+            <p class="font-semibold text-ink-900">Chúng tôi đã nhận được báo cáo của bạn.</p>
+            <p class="mt-2 text-sm text-ink-700">
+              Người duyệt sẽ xem từng báo cáo. Với yêu cầu gỡ hồ sơ, chúng tôi liên hệ qua email bạn để lại
+              để xác minh rồi mới gỡ.
+            </p>
+            <a href={profilePath(profile.slug)} class="btn-secondary mt-5">Quay lại hồ sơ</a>
+          </div>
+        ) : (
+          <>
+            <p class="mt-4 text-ink-700">
+              Hồ sơ: <strong class="text-ink-900">{profile.displayName}</strong> · {profile.birthYear} · {profile.hometown}
+            </p>
+            {review && (
+              <blockquote class="mt-4 border-l-4 border-clay-500 bg-cream-100 px-4 py-3 text-sm text-ink-700">
+                {truncate(review.content, 220)}
+              </blockquote>
+            )}
+
+            {error && <p class="alert-error mt-6" role="alert">{error}</p>}
+
+            <form method="POST" class="card mt-8 space-y-5 p-6">
+              <input type="hidden" name="slug" value={profile.slug} />
+              <input type="hidden" name="reviewId" value={review?.id ?? ''} />
+              <!-- Ô bẫy bot: người thật không thấy và không điền -->
+              <div class="hidden" aria-hidden="true">
+                <label>Website <input name="website" tabindex="-1" autocomplete="off" /></label>
+              </div>
+
+              <fieldset>
+                <legend class="label">Lý do</legend>
+                <div class="space-y-2">
+                  {Object.entries(REPORT_REASONS).map(([value, label]) => (
+                      <label class="flex cursor-pointer items-start gap-3 rounded-lg border-[1.5px] border-ink-900/30 px-3.5 py-2.5 text-sm text-ink-900 has-checked:border-ink-900 has-checked:bg-clay-50">
+                        <input class="mt-1 accent-clay-600" type="radio" name="reason" value={value} required checked={values.reason === value} />
+                        {label}
+                      </label>
+                    ))}
+                </div>
+              </fieldset>
+
+              <div>
+                <label class="label" for="detail">Mô tả thêm <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
+                <textarea class="input min-h-28" id="detail" name="detail" maxlength={DETAIL_MAX} placeholder="Chỗ nào sai, chỗ nào lộ thông tin…">{values.detail}</textarea>
+              </div>
+
+              <div>
+                <label class="label" for="contactEmail">Email liên hệ</label>
+                <input class="input" id="contactEmail" name="contactEmail" type="email" autocomplete="email" value={values.contactEmail} placeholder="ban@example.com" />
+                <p class="hint">Bắt buộc với yêu cầu gỡ hồ sơ, để chúng tôi xác minh. Email không hiển thị công khai.</p>
+              </div>
+
+              <button type="submit" class="btn-primary w-full">Gửi báo cáo</button>
+            </form>
+          </>
+        )
+      }
+    </div>
+  </section>
+</SiteLayout>

@@ -33,7 +33,15 @@ export type IconName =
   | 'palette'
   | 'eye'
   | 'external'
-  | 'chevron-right';
+  | 'chevron-right'
+  | 'search'
+  | 'shield'
+  | 'flag'
+  | 'star'
+  | 'user'
+  | 'alert'
+  | 'scale'
+  | 'lock';
 
 export const ICON_PATHS: Record<IconName, string> = {
   moon: '<path d="M20.5 14.8A8.6 8.6 0 0 1 9.2 3.5a8.6 8.6 0 1 0 11.3 11.3Z"/><path d="M17 4.2v3.1M15.4 5.8h3.1"/>',
@@ -77,4 +85,12 @@ export const ICON_PATHS: Record<IconName, string> = {
   'chevron-right': '<path d="m9.5 5.5 6.5 6.5-6.5 6.5"/>',
   book:
     '<path d="M4.5 5.2c2.5-.7 5-.7 7.5 0v14.2c-2.5-.7-5-.7-7.5 0V5.2Z"/><path d="M19.5 5.2c-2.5-.7-5-.7-7.5 0v14.2c2.5-.7 5-.7 7.5 0V5.2Z"/>',
+  search: '<circle cx="10.8" cy="10.8" r="6.3"/><path d="m15.6 15.6 4.4 4.4"/>',
+  shield: '<path d="M12 3.4 5 6v5.4c0 4.3 2.9 7.6 7 9.2 4.1-1.6 7-4.9 7-9.2V6l-7-2.6Z"/><path d="m9 12 2.2 2.2L15.2 10"/>',
+  flag: '<path d="M5.5 20.5v-16"/><path d="M5.5 5.2c4.2-2.2 6.8 2 12.5 0v8.6c-5.7 2-8.3-2.2-12.5 0"/>',
+  star: '<path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8L12 3.8Z"/>',
+  user: '<circle cx="12" cy="8.4" r="3.6"/><path d="M4.8 19.8c.9-3.4 3.7-5.2 7.2-5.2s6.3 1.8 7.2 5.2"/>',
+  alert: '<path d="M12 4 3.4 19h17.2L12 4Z"/><path d="M12 10v4.2"/><path d="M12 16.8v.2"/>',
+  scale: '<path d="M12 4v16M7 20h10"/><path d="M5 7h14"/><path d="m5 7-2.4 6a2.6 2.6 0 0 0 4.8 0L5 7ZM19 7l-2.4 6a2.6 2.6 0 0 0 4.8 0L19 7Z"/>',
+  lock: '<rect x="5" y="10.6" width="14" height="9.4" rx="2"/><path d="M8.2 10.6V8a3.8 3.8 0 0 1 7.6 0v2.6"/>',
 };

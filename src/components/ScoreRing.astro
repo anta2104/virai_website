@@ -1,0 +1,41 @@
+---
+import { tierOf } from '../lib/trust';
+
+interface Props {
+  score: number | null;
+  size?: number;
+}
+
+const { score, size = 120 } = Astro.props;
+const tier = tierOf(score);
+const radius = 52;
+const circumference = 2 * Math.PI * radius;
+const filled = score === null ? 0 : (score / 100) * circumference;
+const label = score === null ? 'Chưa có điểm uy tín' : `Điểm uy tín ${score} trên 100, mức ${tier.label}`;
+---
+
+<div class="relative shrink-0" style={`width:${size}px;height:${size}px`} role="img" aria-label={label}>
+  <svg viewBox="0 0 120 120" width={size} height={size} class="-rotate-90">
+    <circle cx="60" cy="60" r={radius} fill="none" stroke="#e4dac6" stroke-width="9"></circle>
+    {
+      score !== null && (
+        <circle
+          cx="60"
+          cy="60"
+          r={radius}
+          fill="none"
+          stroke={tier.stroke}
+          stroke-width="9"
+          stroke-linecap="butt"
+          stroke-dasharray={`${filled} ${circumference}`}
+        />
+      )
+    }
+  </svg>
+  <div class="absolute inset-0 flex flex-col items-center justify-center leading-none">
+    <span class="font-serif font-black text-ink-900" style={`font-size:${Math.round(size * 0.3)}px`}>
+      {score ?? '–'}
+    </span>
+    {size >= 96 && <span class="mono mt-1 text-[0.625rem] tracking-wider text-ink-500">/ 100</span>}
+  </div>
+</div>

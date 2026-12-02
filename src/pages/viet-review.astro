@@ -1,0 +1,592 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import FlagList from '../components/FlagList.astro';
+import Icon from '../components/Icon.astro';
+import { getDb } from '../lib/db';
+import { isPlus } from '../lib/plus';
+import { isVerified } from '../lib/verify';
+import type { ExProfile } from '../lib/db/schema';
+import { env, waitUntil } from '../lib/env';
+import { notifyFollowers } from '../lib/follows';
+import { currentUser } from '../lib/guards';
+import type { Flag } from '../lib/moderation/rules';
+import { CITY_SUGGESTIONS } from '../lib/names';
+import {
+  CONTENT_MAX,
+  CONTENT_MIN,
+  DURATIONS,
+  PROS_MAX,
+  RELATIONSHIPS,
+  getProfileBySlug,
+  readReviewForm,
+  submitReview,
+  type SimilarProfile,
+  type ReviewInput,
+} from '../lib/reviews';
+import { profilePath } from '../lib/site';
+import { CRITERIA } from '../lib/trust';
+
+const user = currentUser(Astro.locals);
+
+// Chưa xác minh email thì chưa được viết
+if (!isVerified(user)) {
+  const back = encodeURIComponent(Astro.url.pathname + Astro.url.search);
+  return Astro.redirect(`/tai-khoan/xac-minh?next=${back}`);
+}
+const db = getDb(env.DB);
+const thisYear = new Date().getFullYear();
+
+let error: string | null = null;
+let flags: Flag[] = [];
+let similar: SimilarProfile[] = [];
+let values: ReviewInput = {
+  profileSlug: (Astro.url.searchParams.get('ho-so') ?? '').trim(),
+  name: (Astro.url.searchParams.get('ten') ?? '').trim().slice(0, 60),
+  birthYear: 0,
+  hometown: '',
+  school: '',
+  workplace: '',
+  gender: '',
+  anonymous: true,
+  relationship: '',
+  duration: '',
+  endedYear: null,
+  ratings: {},
+  pros: '',
+  content: '',
+  photo: '',
+  confirmNew: false,
+  confirmed: false,
+};
+
+if (Astro.request.method === 'POST') {
+  values = readReviewForm(await Astro.request.formData());
+  const result = await submitReview(db, env.AI, user, values);
+  if (result.ok) {
+    if (result.status === 'published') waitUntil(Astro.locals, notifyFollowers(db, env));
+    return Astro.redirect(
+      result.status === 'published'
+        ? `${profilePath(result.profile.slug)}?da-gui=dang`
+        : '/tai-khoan?da-gui=cho-duyet',
+    );
+  }
+  error = result.error;
+  flags = result.moderation?.flags ?? [];
+  similar = result.similar ?? [];
+}
+
+// Viết cho hồ sơ có sẵn thì khoá phần thông tin người được review
+let profile: ExProfile | null = null;
+if (values.profileSlug) {
+  profile = await getProfileBySlug(db, values.profileSlug);
+  if (!profile || profile.status !== 'active') {
+    profile = null;
+    values.profileSlug = '';
+    error ??= 'Không tìm thấy hồ sơ này. Bạn có thể tạo hồ sơ mới bên dưới.';
+  }
+}
+
+const plus = isPlus(user);
+const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất tốt'];
+---
+
+<SiteLayout title="Viết review" noindex>
+  <section class="section">
+    <div class="container-narrow">
+      <p class="eyebrow">Viết review</p>
+      <h1 class="mt-3 text-4xl sm:text-5xl">
+        {profile ? `Review về ${profile.displayName}` : 'Chia sẻ trải nghiệm của bạn'}
+      </h1>
+      <p class="measure mt-4 text-ink-500">
+        Kể việc đã xảy ra với chính bạn. Bài được kiểm tra bằng bộ lọc và AI trước khi lên trang; xem
+        <a class="link-quiet" href="/quy-tac" target="_blank" rel="noopener">quy tắc cộng đồng</a>.
+      </p>
+
+      {error && <p class="alert-error mt-8" role="alert">{error}</p>}
+      {flags.length > 0 && <div class="mt-4"><FlagList flags={flags} /></div>}
+
+      <form method="POST" class="mt-8 space-y-8" data-review-form>
+        <input type="hidden" name="profileSlug" value={profile?.slug ?? ''} />
+        {values.confirmNew && <input type="hidden" name="confirmNew" value="yes" />}
+
+        {
+          similar.length > 0 && (
+            <div class="card p-5 sm:p-6" data-similar>
+              <p class="eyebrow">Có phải người này không?</p>
+              <p class="mt-2 text-sm text-ink-700">
+                Chọn đúng hồ sơ để các review về cùng một người nằm chung một chỗ. Nội dung bạn đã viết được giữ nguyên.
+              </p>
+              <ul class="mt-4 divide-y divide-dashed divide-ink-900/30">
+                {similar.map(({ profile: candidate, percent }) => (
+                  <li class="flex flex-wrap items-center justify-between gap-3 py-3">
+                    <div class="min-w-0">
+                      <p class="font-semibold text-ink-900">
+                        {candidate.displayName}
+                        <span class="badge ml-1 bg-amber-100 text-amber-800">giống {percent}%</span>
+                      </p>
+                      <p class="text-sm text-ink-500">
+                        Sinh {candidate.birthYear} · {candidate.hometown}
+                        {candidate.school && ` · ${candidate.school}`} · {candidate.reviewCount} review
+                      </p>
+                    </div>
+                    <button type="submit" name="pickSlug" value={candidate.slug} class="btn-primary btn-sm" formnovalidate>
+                      Đúng, là người này
+                    </button>
+                  </li>
+                ))}
+              </ul>
+              <button type="submit" name="confirmNew" value="yes" class="btn-secondary btn-sm mt-4">
+                Không phải, tạo hồ sơ mới
+              </button>
+            </div>
+          )
+        }
+
+        <!-- ── Người được review ── -->
+        <fieldset class="card-flat p-5 sm:p-6">
+          <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">1. Người được review</legend>
+          {
+            profile ? (
+              <p class="clear-both text-ink-700">
+                <strong class="text-ink-900">{profile.displayName}</strong>
+                {` · Sinh ${profile.birthYear} · ${profile.hometown}`}
+                {profile.school ? ` · ${profile.school}` : ''}
+                <a class="link-quiet ml-2 text-sm" href="/viet-review">Chọn người khác</a>
+              </p>
+            ) : (
+              <div class="clear-both grid gap-4 sm:grid-cols-2">
+                <div class="sm:col-span-2">
+                  <label class="label" for="name">Họ và tên thật của người ấy</label>
+                  <input
+                    class="input"
+                    id="name"
+                    name="name"
+                    required
+                    maxlength="60"
+                    value={values.name}
+                    autocomplete="off"
+                    placeholder="Ví dụ: Nguyễn Văn Minh"
+                    data-name-input
+                  />
+                  <p class="hint">
+                    Họ tên này hiển thị công khai trên hồ sơ. Ghi đúng để người khác tra ra đúng người.
+                    <span data-name-preview class="font-medium text-ink-900" />
+                  </p>
+                </div>
+                <div>
+                  <label class="label" for="birthYear">Năm sinh</label>
+                  <input
+                    class="input"
+                    id="birthYear"
+                    name="birthYear"
+                    type="number"
+                    inputmode="numeric"
+                    required
+                    min="1950"
+                    max={thisYear - 18}
+                    value={values.birthYear || ''}
+                    placeholder="1996"
+                  />
+                </div>
+                <div>
+                  <label class="label" for="hometown">Quê quán</label>
+                  <input class="input" id="hometown" name="hometown" required maxlength="40" list="city-list" value={values.hometown} placeholder="Tỉnh / thành, ví dụ: Nam Định" />
+                  <datalist id="city-list">
+                    {CITY_SUGGESTIONS.map((city) => <option value={city} />)}
+                  </datalist>
+                </div>
+                <div>
+                  <label class="label" for="school">Trường học <span class="font-normal text-ink-500">(nếu biết)</span></label>
+                  <input class="input" id="school" name="school" maxlength="70" value={values.school} placeholder="Đại học Thương mại" />
+                  <p class="hint">Giúp phân biệt người trùng tên, cùng năm sinh, cùng quê.</p>
+                </div>
+                <div>
+                  <label class="label" for="workplace">Nơi làm việc hiện tại <span class="font-normal text-ink-500">(nếu biết)</span></label>
+                  <input class="input" id="workplace" name="workplace" maxlength="70" value={values.workplace} placeholder="FPT Software" autocomplete="off" />
+                  <p class="hint">Không hiển thị ở đâu cả. Chỉ dùng để nhận ra hồ sơ trùng người.</p>
+                </div>
+                <div>
+                  <label class="label" for="gender">Giới tính</label>
+                  <select class="input" id="gender" name="gender">
+                    <option value="">Không nêu</option>
+                    <option value="nam" selected={values.gender === 'nam'}>Nam</option>
+                    <option value="nu" selected={values.gender === 'nu'}>Nữ</option>
+                    <option value="khac" selected={values.gender === 'khac'}>Khác</option>
+                  </select>
+                </div>
+              </div>
+            )
+          }
+        </fieldset>
+
+        <!-- ── Mối quan hệ ── -->
+        <fieldset class="card-flat p-5 sm:p-6">
+          <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">2. Mối quan hệ của hai người</legend>
+          <div class="clear-both grid gap-4 sm:grid-cols-3">
+            <div>
+              <label class="label" for="relationship">Hai người từng là</label>
+              <select class="input" id="relationship" name="relationship" required>
+                <option value="">Chọn…</option>
+                {Object.entries(RELATIONSHIPS).map(([value, label]) => (
+                  <option value={value} selected={values.relationship === value}>{label}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label class="label" for="duration">Trong bao lâu</label>
+              <select class="input" id="duration" name="duration" required>
+                <option value="">Chọn…</option>
+                {Object.entries(DURATIONS).map(([value, label]) => (
+                  <option value={value} selected={values.duration === value}>{label}</option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label class="label" for="endedYear">Kết thúc năm <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
+              <input
+                class="input"
+                id="endedYear"
+                name="endedYear"
+                type="number"
+                inputmode="numeric"
+                min="1990"
+                max={thisYear}
+                value={values.endedYear ?? ''}
+                placeholder={String(thisYear - 1)}
+              />
+            </div>
+          </div>
+        </fieldset>
+
+        <!-- ── Chấm điểm ── -->
+        <fieldset class="card-flat p-5 sm:p-6">
+          <legend class="float-left mb-1 w-full font-serif text-2xl font-extrabold text-ink-900">3. Chấm 5 tiêu chí</legend>
+          <p class="clear-both text-sm text-ink-500">1 là rất tệ, 5 là rất tốt. Điểm uy tín của hồ sơ tính từ các điểm này.</p>
+          <div class="mt-5 divide-y divide-cream-200">
+            {
+              CRITERIA.map((criterion) => (
+                <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 py-4" role="radiogroup" aria-labelledby={`c-${criterion.key}`}>
+                  <div class="min-w-0 sm:max-w-[55%]">
+                    <p id={`c-${criterion.key}`} class="font-medium text-ink-900">{criterion.label}</p>
+                    <p class="text-sm text-ink-500">{criterion.hint}</p>
+                  </div>
+                  <div class="flex gap-1.5">
+                    {[1, 2, 3, 4, 5].map((score) => (
+                      <label class="cursor-pointer" title={RATING_WORDS[score - 1]}>
+                        <input
+                          class="peer sr-only"
+                          type="radio"
+                          name={`rating_${criterion.key}`}
+                          value={score}
+                          required
+                          checked={values.ratings[criterion.key] === score}
+                        />
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] border-ink-900 bg-paper text-sm font-semibold text-ink-900 transition peer-checked:border-clay-500 peer-checked:bg-clay-500 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-clay-500 hover:border-clay-300">
+                          {score}
+                          <span class="sr-only"> – {RATING_WORDS[score - 1]}</span>
+                        </span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <!-- ── Nội dung ── -->
+        <fieldset class="card-flat p-5 sm:p-6">
+          <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">4. Trải nghiệm của bạn</legend>
+          <div class="clear-both space-y-5">
+            <div>
+              <label class="label" for="content">Chuyện gì đã xảy ra?</label>
+              <textarea
+                class="input min-h-48"
+                id="content"
+                name="content"
+                required
+                minlength={CONTENT_MIN}
+                maxlength={CONTENT_MAX}
+                placeholder="Kể một hai việc cụ thể và nó ảnh hưởng tới bạn thế nào. Ví dụ: hay huỷ hẹn sát giờ, giấu chuyện vay tiền, chia tay qua tin nhắn…"
+                data-check>{values.content}</textarea>
+              <p class="hint flex justify-between gap-4">
+                <span>Ít nhất {CONTENT_MIN} ký tự. Đừng ghi số điện thoại, mạng xã hội, địa chỉ hay nơi làm việc.</span>
+                <span data-count-for="content" class="shrink-0 tabular-nums" />
+              </p>
+            </div>
+            <div>
+              <label class="label" for="pros">Điểm tốt của người ấy <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
+              <textarea
+                class="input min-h-24"
+                id="pros"
+                name="pros"
+                maxlength={PROS_MAX}
+                placeholder="Một review có cả hai mặt thì người đọc tin hơn."
+                data-check>{values.pros}</textarea>
+            </div>
+
+            <!-- Kết quả kiểm tra tức thì bằng bộ luật từ khoá; AI chấm khi gửi -->
+            <div data-live hidden aria-live="polite">
+              <p class="mb-2.5 flex items-center gap-2 text-sm font-semibold text-ink-900">
+                <Icon name="shield" size={16} weight={1.8} />
+                <span data-live-title />
+              </p>
+              <ul class="space-y-2.5" data-live-list></ul>
+            </div>
+            <p class="flex items-center gap-2 text-sm text-sage-700" data-live-ok hidden>
+              <Icon name="check" size={16} weight={2} />
+              Bộ lọc từ khoá chưa thấy vấn đề. AI sẽ đọc lại lần nữa khi bạn gửi.
+            </p>
+          </div>
+        </fieldset>
+
+        <!-- ── Danh tính người viết ── -->
+        <fieldset class="card-flat p-5 sm:p-6">
+          <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">5. Hiển thị tên bạn</legend>
+          <div class="clear-both grid gap-3 sm:grid-cols-2">
+            <label class="flex cursor-pointer gap-3 rounded-lg border-[1.5px] border-ink-900/40 p-4 transition has-checked:border-ink-900 has-checked:bg-clay-50">
+              <input class="mt-1 accent-clay-600" type="radio" name="anonymous" value="yes" checked={values.anonymous} />
+              <span>
+                <span class="block font-medium text-ink-900">Ẩn danh</span>
+                <span class="block text-sm text-ink-500">Trang công khai hiện "Người viết ẩn danh".</span>
+              </span>
+            </label>
+            <label class="flex cursor-pointer gap-3 rounded-lg border-[1.5px] border-ink-900/40 p-4 transition has-checked:border-ink-900 has-checked:bg-clay-50">
+              <input class="mt-1 accent-clay-600" type="radio" name="anonymous" value="no" checked={!values.anonymous} />
+              <span>
+                <span class="block font-medium text-ink-900">Để tên: {user.name}</span>
+                <span class="block text-sm text-ink-500">Tên tài khoản của bạn hiện cạnh bài.</span>
+              </span>
+            </label>
+          </div>
+          <p class="hint mt-3">
+            Ẩn danh với người đọc, không phải với chúng tôi: bài luôn gắn với tài khoản của bạn để xử lý
+            khi có khiếu nại.
+          </p>
+        </fieldset>
+
+        <!-- ── Ảnh đại diện (gói Plus) ── -->
+        <fieldset class="card-flat p-5 sm:p-6">
+          <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">
+            6. Ảnh đại diện <span class="font-sans text-sm font-normal text-ink-500">(tuỳ chọn · gói Plus)</span>
+          </legend>
+          {
+            plus ? (
+              <div class="clear-both" data-photo>
+                <input type="hidden" name="photo" value={values.photo} data-photo-value />
+                <div class="flex flex-wrap items-center gap-5">
+                  <div class="h-24 w-24 shrink-0 overflow-hidden rounded-full border-[1.5px] border-ink-900 bg-cream-200">
+                    <canvas width="12" height="12" class="h-full w-full scale-125 blur-[6px]" data-photo-preview hidden />
+                  </div>
+                  <div class="min-w-0 flex-1">
+                    {/* Không có thuộc tính name: file gốc không bao giờ nằm trong form gửi đi */}
+                    <input class="block w-full text-sm text-ink-700 file:mr-3 file:rounded-lg file:border-[1.5px] file:border-ink-900 file:bg-paper file:px-3.5 file:py-1.5 file:text-xs file:font-semibold file:text-ink-900" type="file" accept="image/*" data-photo-file aria-label="Chọn ảnh đại diện" />
+                    <button type="button" class="btn-ghost btn-sm mt-2" data-photo-clear hidden>Bỏ ảnh</button>
+                    <p class="hint" data-photo-note>
+                      Ảnh được làm mờ ngay trên máy bạn, ảnh gốc không được gửi lên. Trên trang, ảnh luôn mờ
+                      như hình bên với tất cả mọi người.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <p class="clear-both flex flex-wrap items-center gap-3 text-sm text-ink-700">
+                <Icon name="lock" size={18} class="shrink-0 text-clay-600" />
+                <span class="min-w-0 flex-1">Đính kèm một ảnh (luôn hiển thị ở dạng làm mờ) là quyền của gói Plus.</span>
+                <a href="/tai-khoan/plus" class="btn-secondary btn-sm" target="_blank" rel="noopener">Xem gói Plus</a>
+              </p>
+            )
+          }
+        </fieldset>
+
+        <label class="flex cursor-pointer items-start gap-3 text-sm text-ink-700">
+          <input class="mt-1 accent-clay-600" type="checkbox" name="confirmed" value="yes" required checked={values.confirmed} />
+          <span>
+            Tôi xác nhận đây là trải nghiệm của chính tôi, tôi chịu trách nhiệm về nội dung, và đã đọc
+            <a class="link-quiet" href="/quy-tac" target="_blank" rel="noopener">quy tắc cộng đồng</a>.
+          </span>
+        </label>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button type="submit" class="btn-accent" data-submit>Gửi review</button>
+          <p class="text-sm text-ink-500" data-submit-note>AI sẽ đọc bài của bạn, mất vài giây.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  import { checkText, FLAG_META, type Flag } from '../lib/moderation/rules';
+  import { isFullName, parseName } from '../lib/names';
+  import { GRID, isValidPhoto, pixelsToHex } from '../lib/photo';
+
+  const form = document.querySelector<HTMLFormElement>('[data-review-form]');
+
+  // ── Ảnh đại diện: thu về lưới màu 12×12 ngay trong trình duyệt ──
+  const photoBox = document.querySelector<HTMLElement>('[data-photo]');
+  if (photoBox) {
+    const value = photoBox.querySelector<HTMLInputElement>('[data-photo-value]')!;
+    const file = photoBox.querySelector<HTMLInputElement>('[data-photo-file]')!;
+    const preview = photoBox.querySelector<HTMLCanvasElement>('[data-photo-preview]')!;
+    const clear = photoBox.querySelector<HTMLButtonElement>('[data-photo-clear]')!;
+    const note = photoBox.querySelector<HTMLElement>('[data-photo-note]')!;
+    const context = preview.getContext('2d', { willReadFrequently: true })!;
+    const defaultNote = note.textContent ?? '';
+
+    const show = (on: boolean) => {
+      preview.hidden = !on;
+      clear.hidden = !on;
+    };
+
+    // Vẽ lại ảnh mờ khi form trả về kèm lỗi
+    if (isValidPhoto(value.value)) {
+      const pixels = context.createImageData(GRID, GRID);
+      for (let i = 0; i < GRID * GRID; i++) {
+        pixels.data[i * 4] = parseInt(value.value.slice(i * 6, i * 6 + 2), 16);
+        pixels.data[i * 4 + 1] = parseInt(value.value.slice(i * 6 + 2, i * 6 + 4), 16);
+        pixels.data[i * 4 + 2] = parseInt(value.value.slice(i * 6 + 4, i * 6 + 6), 16);
+        pixels.data[i * 4 + 3] = 255;
+      }
+      context.putImageData(pixels, 0, 0);
+      show(true);
+    } else {
+      value.value = '';
+    }
+
+    file.addEventListener('change', async () => {
+      const picked = file.files?.[0];
+      if (!picked) return;
+      try {
+        const bitmap = await createImageBitmap(picked);
+        // Cắt vuông ở giữa rồi thu nhỏ
+        const side = Math.min(bitmap.width, bitmap.height);
+        context.fillStyle = '#ffffff';
+        context.fillRect(0, 0, GRID, GRID);
+        context.imageSmoothingEnabled = true;
+        context.imageSmoothingQuality = 'high';
+        context.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, GRID, GRID);
+        bitmap.close();
+        value.value = pixelsToHex(context.getImageData(0, 0, GRID, GRID).data);
+        note.textContent = defaultNote;
+        show(true);
+      } catch {
+        value.value = '';
+        show(false);
+        note.textContent = 'Không đọc được ảnh này. Bạn thử ảnh JPG hoặc PNG khác nhé.';
+      }
+      // Xoá file khỏi ô chọn: chỉ giữ lại bản đã làm mờ
+      file.value = '';
+    });
+
+    clear.addEventListener('click', () => {
+      value.value = '';
+      context.clearRect(0, 0, GRID, GRID);
+      show(false);
+    });
+  }
+  if (form) {
+    // ── Xem trước tên sẽ được lưu ──
+    const nameInput = form.querySelector<HTMLInputElement>('[data-name-input]');
+    const namePreview = form.querySelector<HTMLElement>('[data-name-preview]');
+    const showName = () => {
+      if (!nameInput || !namePreview) return;
+      const value = nameInput.value.trim();
+      const name = value ? parseName(value) : null;
+      namePreview.textContent = !value
+        ? ''
+        : !name
+          ? 'Tên chỉ gồm chữ cái.'
+          : isFullName(name)
+            ? `Sẽ hiển thị là: ${name.display}`
+            : 'Cần cả họ và tên.';
+    };
+    nameInput?.addEventListener('input', showName);
+    showName();
+
+    // ── Đếm ký tự ──
+    const content = form.querySelector<HTMLTextAreaElement>('#content');
+    const counter = form.querySelector<HTMLElement>('[data-count-for="content"]');
+    const showCount = () => {
+      if (content && counter) counter.textContent = `${content.value.trim().length}/${content.maxLength}`;
+    };
+
+    // ── Kiểm tra vi phạm ngay khi gõ ──
+    const fields = [...form.querySelectorAll<HTMLTextAreaElement>('[data-check]')];
+    const live = form.querySelector<HTMLElement>('[data-live]');
+    const liveTitle = form.querySelector<HTMLElement>('[data-live-title]');
+    const liveList = form.querySelector<HTMLElement>('[data-live-list]');
+    const liveOk = form.querySelector<HTMLElement>('[data-live-ok]');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]');
+    const submitNote = form.querySelector<HTMLElement>('[data-submit-note]');
+    const defaultNote = submitNote?.textContent ?? '';
+
+    const STYLE: Record<Flag['severity'], { box: string; tag: string; label: string }> = {
+      block: { box: 'border-red-200 bg-red-50', tag: 'bg-red-100 text-red-800', label: 'Phải sửa' },
+      review: { box: 'border-amber-200 bg-amber-50', tag: 'bg-amber-100 text-amber-800', label: 'Sẽ chờ duyệt tay' },
+      warn: { box: 'border-clay-200 bg-clay-50', tag: 'bg-clay-100 text-clay-800', label: 'Lưu ý' },
+    };
+
+    // Dựng bằng textContent, không innerHTML: đoạn trích là chữ người dùng gõ
+    const el = (tag: string, className: string, text = ''): HTMLElement => {
+      const node = document.createElement(tag);
+      node.className = className;
+      node.textContent = text;
+      return node;
+    };
+
+    const render = () => {
+      showCount();
+      if (!live || !liveList || !liveTitle || !liveOk) return;
+      const text = fields.map((field) => field.value.trim()).filter(Boolean).join('\n\n');
+      const result = checkText(text);
+
+      liveList.replaceChildren(
+        ...result.flags.map((flag) => {
+          const style = STYLE[flag.severity];
+          const meta = FLAG_META[flag.code];
+          const item = el('li', `rounded-xl border px-4 py-3 text-sm ${style.box}`);
+          const head = el('p', 'flex flex-wrap items-center gap-2 font-medium text-ink-900');
+          head.appendChild(el('span', `badge ${style.tag}`, style.label));
+          head.appendChild(document.createTextNode(meta.label));
+          item.appendChild(head);
+          if (flag.excerpt) {
+            const quote = el('p', 'mt-1.5 text-ink-700');
+            quote.appendChild(el('span', 'text-ink-500', 'Đoạn bị bắt: '));
+            quote.appendChild(el('q', 'font-medium', flag.excerpt));
+            item.appendChild(quote);
+          }
+          item.appendChild(el('p', 'mt-1 text-ink-500', meta.advice));
+          return item;
+        }),
+      );
+
+      const blocked = result.verdict === 'block';
+      live.hidden = result.flags.length === 0;
+      liveOk.hidden = result.flags.length > 0 || text.length < 40;
+      liveTitle.textContent = blocked
+        ? 'Bài chưa gửi được — có chỗ cần sửa'
+        : result.verdict === 'review'
+          ? 'Bài sẽ phải chờ người duyệt trước khi đăng'
+          : 'Vài lưu ý về giọng văn';
+      if (submit) submit.disabled = blocked;
+      if (submitNote) submitNote.textContent = blocked ? 'Sửa các chỗ được đánh dấu "Phải sửa" để gửi.' : defaultNote;
+    };
+
+    let timer: number | undefined;
+    for (const field of fields) {
+      field.addEventListener('input', () => {
+        window.clearTimeout(timer);
+        timer = window.setTimeout(render, 250);
+      });
+    }
+    render();
+
+    form.addEventListener('submit', () => {
+      if (submit) {
+        submit.disabled = true;
+        submit.textContent = 'Đang kiểm duyệt…';
+      }
+    });
+  }
+</script>

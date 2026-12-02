@@ -1,0 +1,33 @@
+---
+import ScoreRing from './ScoreRing.astro';
+import type { ExProfile } from '../lib/db/schema';
+import { profilePath } from '../lib/site';
+import { tierOf } from '../lib/trust';
+
+interface Props {
+  profile: ExProfile;
+}
+
+const { profile } = Astro.props;
+const tier = tierOf(profile.score);
+---
+
+<a
+  href={profilePath(profile.slug)}
+  class="card-flat group flex items-center gap-4 p-4 transition hover:border-ink-900 hover:shadow-[4px_4px_0_0_var(--color-ink-900)]"
+>
+  <ScoreRing score={profile.score} size={68} />
+  <div class="min-w-0 flex-1">
+    <p class="truncate font-serif text-xl font-extrabold text-ink-900 group-hover:text-clay-600">
+      {profile.displayName}
+    </p>
+    <p class="mono truncate text-[0.6875rem] tracking-wide text-ink-500 uppercase">
+      {profile.birthYear} · {profile.hometown}
+    </p>
+    {profile.school && <p class="truncate text-sm text-ink-700">{profile.school}</p>}
+    <p class="mt-1.5 flex flex-wrap items-center gap-2 text-xs text-ink-500">
+      <span class:list={['badge', tier.badge]}>{tier.label}</span>
+      {profile.reviewCount} review
+    </p>
+  </div>
+</a>

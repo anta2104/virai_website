@@ -191,6 +191,8 @@ export async function registerUser(
     role,
     createdAt: Math.floor(Date.now() / 1000),
     googleId: null,
+    emailVerifiedAt: null,
+    plusAt: null,
   };
   await db.insert(users).values(user);
   return { ok: true, user };

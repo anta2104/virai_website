@@ -1,0 +1,45 @@
+---
+import { FLAG_META, type Flag } from '../lib/moderation/rules';
+
+interface Props {
+  flags: Flag[];
+  /** Hiện kèm lời khuyên sửa bài (cho người viết); admin thì không cần */
+  advice?: boolean;
+}
+
+const { flags, advice = true } = Astro.props;
+
+const STYLE = {
+  block: { box: 'border-red-200 bg-red-50', tag: 'bg-red-100 text-red-800', label: 'Phải sửa' },
+  review: { box: 'border-amber-200 bg-amber-50', tag: 'bg-amber-100 text-amber-800', label: 'Chờ duyệt tay' },
+  warn: { box: 'border-clay-200 bg-clay-50', tag: 'bg-clay-100 text-clay-800', label: 'Lưu ý' },
+} as const;
+---
+
+{
+  flags.length > 0 && (
+    <ul class="space-y-2.5">
+      {flags.map((flag) => {
+        const style = STYLE[flag.severity];
+        const meta = FLAG_META[flag.code];
+        return (
+          <li class:list={['rounded-xl border px-4 py-3 text-sm', style.box]}>
+            <p class="flex flex-wrap items-center gap-2 font-medium text-ink-900">
+              <span class:list={['badge', style.tag]}>{style.label}</span>
+              {meta?.label ?? flag.code}
+              {flag.source === 'ai' && <span class="text-xs font-normal text-ink-500">· AI phát hiện</span>}
+            </p>
+            {flag.excerpt && (
+              <p class="mt-1.5 text-ink-700">
+                <span class="text-ink-500">Đoạn bị bắt: </span>
+                <q class="font-medium">{flag.excerpt}</q>
+              </p>
+            )}
+            {flag.reason && <p class="mt-1 text-ink-700">{flag.reason}</p>}
+            {advice && meta && <p class="mt-1 text-ink-500">{meta.advice}</p>}
+          </li>
+        );
+      })}
+    </ul>
+  )
+}

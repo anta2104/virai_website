@@ -11,11 +11,6 @@
 		"enabled": true
 	},
 
-	// Cron chạy 01:00 UTC = 08:00 giờ Việt Nam, gửi email nhắc tưởng niệm
-	"triggers": {
-		"crons": ["0 1 * * *"]
-	},
-
 	"d1_databases": [
 		{
 			"binding": "DB",
@@ -25,6 +20,8 @@
 		}
 	],
 
+	// Bucket R2 của sản phẩm cũ. Code hiện không dùng; giữ binding để ảnh cũ
+	// không bị mồ côi cho tới khi chủ dự án quyết định xoá.
 	"r2_buckets": [
 		{
 			"binding": "BUCKET",

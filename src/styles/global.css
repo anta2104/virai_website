@@ -2,42 +2,51 @@
 
 @theme {
   /*
-   * Bảng màu sản phẩm công cụ: nền xám rất nhạt, chữ gần đen, một màu nhấn tím
-   * điện. Tên token giữ nguyên từ bản tưởng niệm (cream/clay/sage/ink) để không
-   * phải đổi hàng chục file; ý nghĩa giờ là: cream = nền, clay = màu nhấn,
-   * sage = thành công, ink = chữ. Trang /be giữ tông ấm riêng ở [data-memorial-theme].
+   * Hướng thiết kế: hồ sơ giấy và báo in. Nền giấy ngà, mực đen, một màu son đỏ
+   * để nhấn, viền cứng và bóng đổ lệch thay cho bo tròn và bóng mờ.
+   *
+   * Tên token giữ từ các bản trước (cream/clay/sage/ink) để không phải đổi tên
+   * class ở mọi file: cream = giấy, clay = son đỏ, sage = xanh "ổn", ink = mực.
    */
-  --color-cream-50: #fbfbfd;
-  --color-cream-100: #f4f4f8;
-  --color-cream-200: #e9e9f0;
-  --color-cream-300: #d9d9e3;
-  --color-cream-400: #b4b4c4;
+  --color-cream-50: #f8f3e9;
+  --color-cream-100: #f0e9da;
+  --color-cream-200: #e4dac6;
+  --color-cream-300: #cfc3aa;
+  --color-cream-400: #a89c84;
 
-  --color-clay-50: #f3f0ff;
-  --color-clay-100: #e6e0ff;
-  --color-clay-200: #cdc2ff;
-  --color-clay-300: #ab98ff;
-  --color-clay-400: #8a6cff;
-  --color-clay-500: #6d4aff;
-  --color-clay-600: #5a36ea;
-  --color-clay-700: #4a2ac4;
-  --color-clay-800: #392197;
-  --color-clay-900: #261661;
+  --color-clay-50: #fdf0ec;
+  --color-clay-100: #fbddd5;
+  --color-clay-200: #f6b8a9;
+  --color-clay-300: #ee8d76;
+  --color-clay-400: #e4644a;
+  --color-clay-500: #d6402b;
+  --color-clay-600: #b93220;
+  --color-clay-700: #96281a;
+  --color-clay-800: #731f15;
+  --color-clay-900: #4d150e;
 
-  --color-sage-100: #e4f7ee;
-  --color-sage-300: #9fe0c0;
-  --color-sage-500: #22a36a;
-  --color-sage-700: #176f48;
+  --color-sage-100: #e3efe2;
+  --color-sage-300: #a3c9a1;
+  --color-sage-500: #3f8a4a;
+  --color-sage-700: #2a5f33;
 
-  --color-ink-500: #6a6a80;
-  --color-ink-700: #3a3a4e;
-  --color-ink-900: #121221;
+  --color-ink-500: #6f675c;
+  --color-ink-700: #3b352e;
+  --color-ink-900: #1a1714;
 
-  --color-candle: #f5b73c;
+  --color-paper: #fffdf8;
+  --color-candle: #e0a100;
 
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
-  /* Tiêu đề dùng cùng họ chữ, nặng hơn — bỏ serif Lora của bản cũ */
-  --font-serif: "Be Vietnam Pro", system-ui, sans-serif;
+  /* Tiêu đề: serif tương phản cao kiểu tít báo */
+  --font-serif: "Playfair Display", "Times New Roman", serif;
+  --font-mono: "Roboto Mono", ui-monospace, monospace;
+
+  /* Góc gần vuông ở mọi nơi; rounded-full vẫn tròn cho ảnh đại diện, nút chấm điểm */
+  --radius-lg: 0.25rem;
+  --radius-xl: 0.3125rem;
+  --radius-2xl: 0.375rem;
+  --radius-3xl: 0.5rem;
 }
 
 @layer base {
@@ -48,6 +57,8 @@
   body {
     @apply bg-cream-50 text-ink-700 antialiased;
     font-family: var(--font-sans);
+    /* Tiếng Việt có dấu chồng hai tầng (ế, ộ, ữ) nên cần dòng thoáng hơn mặc định */
+    line-height: 1.7;
   }
 
   h1,
@@ -56,10 +67,26 @@
   h4 {
     font-family: var(--font-serif);
     @apply text-ink-900;
+    line-height: 1.18;
+    letter-spacing: -0.012em;
+    font-weight: 800;
+    text-wrap: balance;
+  }
+
+  /* Tít nhỏ trong thẻ đọc bằng chữ không chân cho gọn */
+  h3,
+  h4 {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   ::selection {
-    @apply bg-clay-200 text-ink-900;
+    @apply bg-clay-500 text-white;
   }
 
   :focus-visible {
@@ -69,47 +96,27 @@
 
 /* @utility (không phải @layer components) để các class khác @apply lại được */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold transition
-    disabled:cursor-not-allowed disabled:opacity-50;
-}
-
-/* ── Nền tảng chữ nghĩa ───────────────────────────────────────────────────── */
-
-@layer base {
-  /* Tiếng Việt có dấu chồng hai tầng (ế, ộ, ữ) nên cần dòng thoáng hơn mặc định,
-     không thì dấu của dòng dưới chạm chân chữ dòng trên. */
-  body {
-    line-height: 1.7;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-    font-weight: 700;
-    text-wrap: balance;
-  }
-
-  p {
-    text-wrap: pretty;
-  }
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border-[1.5px] border-ink-900 px-5 py-2.5
+    text-sm font-semibold transition-[transform,box-shadow,background-color,color]
+    disabled:cursor-not-allowed disabled:opacity-45;
 }
 
 @layer components {
-  /* Nhãn nhỏ in hoa giãn chữ — thay cho việc mục nào cũng mở đầu bằng một dòng
-     phụ đề cỡ vừa, kiểu rất dễ nhận ra là dựng nhanh. */
+  /* Nhãn mục kiểu số hồ sơ: chữ đơn cách, in hoa */
   .eyebrow {
-    @apply text-xs font-semibold tracking-[0.18em] text-clay-600 uppercase;
+    font-family: var(--font-mono);
+    @apply text-[0.6875rem] font-medium tracking-[0.16em] text-clay-600 uppercase;
   }
 
   .display {
     font-family: var(--font-serif);
-    @apply text-4xl leading-[1.08] font-bold tracking-[-0.03em] text-ink-900 sm:text-5xl lg:text-6xl;
+    @apply text-[2.75rem] leading-[1.04] font-black tracking-[-0.02em] text-ink-900 sm:text-6xl lg:text-7xl;
   }
 
-  /* Giới hạn độ dài dòng cho dễ đọc; văn xuôi dài không nên tràn hết bề ngang. */
+  .mono {
+    font-family: var(--font-mono);
+  }
+
   .measure {
     max-width: 62ch;
   }
@@ -118,75 +125,117 @@
     max-width: 48ch;
   }
 
-  /* Đường kẻ tóc — dùng thay cho việc bọc mọi thứ vào thẻ có viền và đổ bóng. */
   .rule {
-    @apply border-t border-cream-300;
+    @apply border-t border-ink-900;
   }
 
   .link-quiet {
-    @apply text-clay-700 underline decoration-clay-300 underline-offset-4 transition
-      hover:decoration-clay-600;
+    @apply text-ink-900 underline decoration-clay-500 decoration-2 underline-offset-4 transition
+      hover:text-clay-600;
   }
-}
 
-@layer components {
   .btn-primary {
-    @apply btn bg-ink-900 text-white shadow-sm hover:bg-clay-600;
+    @apply btn bg-ink-900 text-cream-50 shadow-[3px_3px_0_0_var(--color-clay-500)]
+      hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_0_var(--color-clay-500)]
+      active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
+  }
+
+  .btn-accent {
+    @apply btn bg-clay-500 text-white shadow-[3px_3px_0_0_var(--color-ink-900)]
+      hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-[2px_2px_0_0_var(--color-ink-900)]
+      active:translate-x-[3px] active:translate-y-[3px] active:shadow-none;
   }
 
   .btn-secondary {
-    @apply btn border border-cream-300 bg-white text-ink-900 hover:border-clay-300 hover:text-clay-700;
+    @apply btn bg-paper text-ink-900 hover:bg-cream-100;
   }
 
   .btn-ghost {
-    @apply btn text-ink-500 hover:bg-cream-200 hover:text-ink-900;
+    @apply btn border-transparent text-ink-700 hover:border-ink-900 hover:text-ink-900;
   }
 
   .btn-sm {
-    @apply px-4 py-2 text-xs;
+    @apply px-3.5 py-1.5 text-xs;
   }
 
+  /* Thẻ: tờ giấy có viền mực và bóng đổ lệch */
   .card {
-    @apply rounded-2xl border border-cream-200 bg-white shadow-[0_1px_2px_rgba(18,18,33,0.04),0_8px_24px_-16px_rgba(18,18,33,0.12)];
+    @apply rounded-2xl border-[1.5px] border-ink-900 bg-paper shadow-[4px_4px_0_0_var(--color-ink-900)];
+  }
+
+  /* Thẻ phẳng cho danh sách dày, nơi bóng đổ gây rối */
+  .card-flat {
+    @apply rounded-2xl border border-cream-300 bg-paper;
   }
 
   .label {
-    @apply mb-1.5 block text-sm font-medium text-ink-700;
+    @apply mb-1.5 block text-sm font-semibold text-ink-900;
   }
 
   .input {
-    @apply w-full rounded-xl border border-cream-300 bg-white px-4 py-2.5 text-ink-900
-      placeholder:text-ink-500/50 focus:border-clay-400 focus:ring-2 focus:ring-clay-200 focus:outline-none;
+    @apply w-full rounded-lg border-[1.5px] border-ink-900 bg-paper px-3.5 py-2.5 text-ink-900
+      placeholder:text-ink-500/60 focus:border-clay-500 focus:shadow-[3px_3px_0_0_var(--color-clay-500)] focus:outline-none;
   }
 
   .hint {
-    @apply mt-1 text-xs text-ink-500;
+    @apply mt-1.5 text-xs text-ink-500;
   }
 
   .alert-error {
-    @apply rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800;
+    @apply rounded-lg border-[1.5px] border-clay-600 bg-clay-50 px-4 py-3 text-sm text-clay-800;
   }
 
   .alert-success {
-    @apply rounded-xl border border-sage-300 bg-sage-100 px-4 py-3 text-sm text-sage-700;
+    @apply rounded-lg border-[1.5px] border-sage-700 bg-sage-100 px-4 py-3 text-sm text-sage-700;
   }
 
   .alert-info {
-    @apply rounded-xl border border-clay-200 bg-clay-50 px-4 py-3 text-sm text-clay-800;
+    @apply rounded-lg border-[1.5px] border-ink-900 bg-cream-100 px-4 py-3 text-sm text-ink-900;
   }
 
   .badge {
-    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    font-family: var(--font-mono);
+    @apply inline-flex items-center gap-1 rounded-[3px] px-2 py-0.5 text-[0.6875rem] font-medium tracking-wide uppercase;
+  }
+
+  /* Dấu mộc: nhãn xếp hạng đóng lệch trên hồ sơ */
+  .stamp {
+    font-family: var(--font-mono);
+    @apply inline-block -rotate-3 rounded-[3px] border-2 border-current px-2.5 py-1 text-xs font-bold tracking-[0.12em] uppercase;
   }
 
   .prose-story {
     @apply text-[1.0625rem] leading-[1.85] whitespace-pre-line;
   }
+
+  /* Dòng kẻ ngang mờ như giấy vở, dùng cho nền khối mở đầu */
+  .paper-lines {
+    background-image: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2.45rem,
+      color-mix(in srgb, var(--color-ink-900) 7%, transparent) 2.45rem,
+      color-mix(in srgb, var(--color-ink-900) 7%, transparent) 2.5rem
+    );
+  }
+
+  .table-plain {
+    @apply w-full text-sm;
+  }
+
+  .table-plain th {
+    font-family: var(--font-mono);
+    @apply border-b-[1.5px] border-ink-900 px-4 py-3 text-left text-[0.6875rem] font-medium tracking-wider text-ink-500 uppercase;
+  }
+
+  .table-plain td {
+    @apply border-b border-cream-200 px-4 py-3 align-top;
+  }
 }
 
 @layer utilities {
   .section {
-    @apply px-4 py-16 sm:px-6 lg:px-8 lg:py-24;
+    @apply px-4 py-14 sm:px-6 lg:px-8 lg:py-20;
   }
 
   .container-page {
@@ -195,282 +244,5 @@
 
   .container-narrow {
     @apply mx-auto w-full max-w-3xl;
-  }
-}
-
-/* ── Theme trang kỷ niệm ──────────────────────────────────────────────────── */
-
-/* Giá trị cứng theo bảng màu ấm của bản tưởng niệm, không theo token chung nữa */
-[data-memorial-theme] {
-  --m-bg: #faf5ec;
-  --m-panel: rgba(255, 255, 255, 0.75);
-  --m-border: #e8dac2;
-  --m-text: #4a3f38;
-  --m-heading: #2f2823;
-  --m-muted: #6b5f56;
-  --m-accent: #b06d48;
-  font-family: "Be Vietnam Pro", system-ui, sans-serif;
-}
-
-[data-memorial-theme='thanh-tinh'] {
-  --m-bg: #f4f7f8;
-  --m-panel: rgba(255, 255, 255, 0.85);
-  --m-border: #dbe4e7;
-  --m-text: #46555c;
-  --m-heading: #23343b;
-  --m-muted: #7b8d95;
-  --m-accent: #4f7f8b;
-}
-
-[data-memorial-theme='dem-sao'] {
-  --m-bg: #131625;
-  --m-panel: rgba(255, 255, 255, 0.06);
-  --m-border: rgba(255, 255, 255, 0.12);
-  --m-text: #cdd3e6;
-  --m-heading: #f2f3fa;
-  --m-muted: #8e97b5;
-  --m-accent: #f0b95c;
-}
-
-.memorial-surface {
-  background-color: var(--m-bg);
-  color: var(--m-text);
-}
-
-.memorial-panel {
-  background-color: var(--m-panel);
-  border-color: var(--m-border);
-}
-
-.memorial-heading {
-  color: var(--m-heading);
-}
-
-.memorial-muted {
-  color: var(--m-muted);
-}
-
-.memorial-accent {
-  color: var(--m-accent);
-}
-
-[data-memorial-theme='dem-sao'] .memorial-stars {
-  background-image:
-    radial-gradient(1px 1px at 20% 30%, rgba(255, 255, 255, 0.7) 50%, transparent 50%),
-    radial-gradient(1px 1px at 70% 15%, rgba(255, 255, 255, 0.55) 50%, transparent 50%),
-    radial-gradient(1.5px 1.5px at 45% 60%, rgba(255, 255, 255, 0.5) 50%, transparent 50%),
-    radial-gradient(1px 1px at 85% 70%, rgba(255, 255, 255, 0.45) 50%, transparent 50%),
-    radial-gradient(1px 1px at 10% 80%, rgba(255, 255, 255, 0.4) 50%, transparent 50%);
-}
-
-/* ── Ngọn nến ────────────────────────────────────────────────────────────── */
-
-.vm-candle {
-  position: relative;
-  display: inline-flex;
-  align-items: flex-end;
-  justify-content: center;
-  width: var(--vm-candle-width, 26px);
-  flex: none;
-}
-
-.vm-candle svg {
-  width: 100%;
-  height: auto;
-  position: relative;
-  z-index: 1;
-}
-
-/* Vầng sáng toả ra quanh ngọn lửa */
-.vm-candle-glow {
-  position: absolute;
-  left: 50%;
-  top: -22%;
-  width: 190%;
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(255, 198, 96, 0.5) 0%,
-    rgba(255, 176, 70, 0.2) 40%,
-    rgba(255, 170, 60, 0) 70%
-  );
-  opacity: 0;
-  pointer-events: none;
-  z-index: 0;
-}
-
-.vm-candle-flame,
-.vm-candle-wick {
-  transition: opacity 0.4s ease;
-}
-
-/* Nến chưa thắp: tắt lửa, chỉ còn thân và tim nến */
-.vm-candle:not(.is-lit) .vm-candle-flame {
-  opacity: 0;
-}
-
-.vm-candle.is-lit .vm-candle-flame {
-  transform-origin: 50% 100%;
-  animation: vm-flame 1.5s ease-in-out var(--vm-candle-delay, 0s) infinite alternate;
-}
-
-.vm-candle.is-lit .vm-candle-glow {
-  animation: vm-glow 1.5s ease-in-out var(--vm-candle-delay, 0s) infinite alternate;
-}
-
-@keyframes vm-flame {
-  0% {
-    transform: scale(1, 1) rotate(0deg);
-  }
-  30% {
-    transform: scale(0.94, 1.07) rotate(-2.5deg);
-  }
-  55% {
-    transform: scale(1.05, 0.95) rotate(1.5deg);
-  }
-  80% {
-    transform: scale(0.97, 1.04) rotate(-1deg);
-  }
-  100% {
-    transform: scale(1.02, 0.98) rotate(1.8deg);
-  }
-}
-
-@keyframes vm-glow {
-  0% {
-    opacity: 0.45;
-    transform: translateX(-50%) scale(0.9);
-  }
-  50% {
-    opacity: 0.75;
-    transform: translateX(-50%) scale(1.05);
-  }
-  100% {
-    opacity: 0.55;
-    transform: translateX(-50%) scale(0.96);
-  }
-}
-
-/* Nến mới được thắp: bùng lên rồi về nhịp bình thường */
-@keyframes vm-candle-bloom {
-  0% {
-    transform: translateY(6px) scale(0.5);
-    opacity: 0;
-  }
-  55% {
-    transform: translateY(-2px) scale(1.18);
-    opacity: 1;
-  }
-  100% {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-}
-
-.vm-candle-new {
-  animation: vm-candle-bloom 0.75s cubic-bezier(0.22, 1.2, 0.36, 1) both;
-}
-
-/* Dãy nến của mọi người đã ghé thăm */
-.vm-candle-wall {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 0.75rem 1.15rem;
-  min-height: 3.5rem;
-  padding-top: 0.75rem;
-}
-
-/* Nền tối: ngọn lửa cần sáng hơn một chút mới nổi */
-[data-memorial-theme='dem-sao'] .vm-candle-glow {
-  background: radial-gradient(
-    circle,
-    rgba(255, 205, 110, 0.62) 0%,
-    rgba(255, 180, 75, 0.26) 42%,
-    rgba(255, 170, 60, 0) 72%
-  );
-}
-
-/* ── Cánh hoa rơi ────────────────────────────────────────────────────────── */
-
-.vm-petal {
-  position: fixed;
-  top: 0;
-  left: 0;
-  pointer-events: none;
-  z-index: 60;
-  will-change: transform, opacity;
-  animation: vm-petal-fall var(--vm-fall, 6s) linear var(--vm-delay, 0s) forwards;
-}
-
-.vm-petal svg {
-  display: block;
-  width: var(--vm-size, 18px);
-  height: auto;
-  animation: vm-petal-spin var(--vm-spin, 2.4s) ease-in-out var(--vm-delay, 0s) infinite alternate;
-}
-
-@keyframes vm-petal-fall {
-  0% {
-    transform: translate3d(var(--vm-x, 50vw), -12vh, 0);
-    opacity: 0;
-  }
-  8% {
-    opacity: 1;
-  }
-  90% {
-    opacity: 1;
-  }
-  100% {
-    transform: translate3d(calc(var(--vm-x, 50vw) + var(--vm-drift, 0px)), 106vh, 0);
-    opacity: 0;
-  }
-}
-
-/* Cánh hoa lắc qua lắc lại khi rơi cho tự nhiên */
-@keyframes vm-petal-spin {
-  0% {
-    transform: rotate(calc(var(--vm-rot, 0deg) - 35deg)) skewX(-6deg);
-  }
-  100% {
-    transform: rotate(calc(var(--vm-rot, 0deg) + 40deg)) skewX(6deg);
-  }
-}
-
-/* Con số nhảy lên một nhịp khi vừa tăng */
-@keyframes vm-count-bump {
-  0% {
-    transform: scale(1);
-  }
-  40% {
-    transform: scale(1.28);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-
-/* Không đặt display:inline-block ở đây — thẻ <p> đang căn giữa sẽ co lại và
-   nhảy sang lề trái. Là block nên transform vẫn áp dụng bình thường. */
-.vm-count-bump {
-  animation: vm-count-bump 0.5s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vm-candle.is-lit .vm-candle-flame,
-  .vm-candle.is-lit .vm-candle-glow,
-  .vm-candle-new,
-  .vm-petal,
-  .vm-petal svg,
-  .vm-count-bump {
-    animation: none;
-  }
-
-  /* Vẫn cho thấy nến đang sáng, chỉ bỏ phần chuyển động */
-  .vm-candle.is-lit .vm-candle-glow {
-    opacity: 0.7;
   }
 }

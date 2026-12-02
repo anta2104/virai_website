@@ -12,16 +12,16 @@ import { googleAuthConfigured } from '../lib/google-auth';
 import { env } from '../lib/env';
 
 
-/** Chỉ nhận đường dẫn nội bộ; mặc định về luồng tạo trang kỷ niệm như trước. */
+/** Chỉ nhận đường dẫn nội bộ; mặc định sang bước xác minh email. */
 function safeNext(value: string | null): string {
-  if (!value) return '/tai-khoan/tao-trang';
-  return value.startsWith('/') && !value.startsWith('//') ? value : '/tai-khoan/tao-trang';
+  if (!value) return '/tai-khoan/xac-minh';
+  return value.startsWith('/') && !value.startsWith('//') ? value : '/tai-khoan/xac-minh';
 }
 
 const next = safeNext(Astro.url.searchParams.get('next'));
 
 if (Astro.locals.user) {
-  return Astro.redirect(next === '/tai-khoan/tao-trang' ? '/tai-khoan' : next);
+  return Astro.redirect(next === '/tai-khoan/xac-minh' ? '/tai-khoan' : next);
 }
 
 let error: string | null = null;
@@ -58,15 +58,15 @@ if (Astro.request.method === 'POST') {
 }
 ---
 
-<SiteLayout title="Tạo tài khoản" description="Tạo tài khoản miễn phí để dùng phân tích TikTok và studio người mẫu ảo.">
+<SiteLayout title="Tạo tài khoản" description="Tạo tài khoản để tra cứu và viết review người yêu cũ.">
   <section class="px-4 py-16 sm:px-6 lg:py-24">
     <div class="mx-auto w-full max-w-sm">
       <div>
         <p class="eyebrow">Bắt đầu</p>
         <h1 class="mt-3 font-serif text-3xl font-semibold">Tạo tài khoản</h1>
         <p class="mt-3 text-ink-500">
-          Miễn phí, không cần thẻ ngân hàng. Xong bước này là phân tích được kênh TikTok và thử
-          studio người mẫu ảo ngay.
+          Tra cứu thì không cần tài khoản. Để lập hồ sơ và viết review, bạn tạo tài khoản rồi xác
+          minh email bằng mã gửi về hộp thư ở bước kế tiếp.
         </p>
 
         {error && <p class="alert-error mt-6">{error}</p>}
@@ -125,7 +125,7 @@ if (Astro.request.method === 'POST') {
               value={values.email}
               autocomplete="email"
             />
-            <p class="hint">Dùng để đăng nhập và nhận email nhắc ngày tưởng niệm.</p>
+            <p class="hint">Dùng để đăng nhập và nhận mã xác minh. Không hiển thị công khai.</p>
           </div>
           <div>
             <label class="label" for="password">Mật khẩu</label>

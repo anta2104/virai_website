@@ -1,37 +1,34 @@
 # Copy sang .dev.vars để chạy local: cp .dev.vars.example .dev.vars
-# Production: đặt bằng `wrangler secret put <TÊN>`
+# Production: đặt bằng `wrangler secret put <TÊN>` hoặc trong dashboard Cloudflare
 #
 # Đây là toàn bộ secret mà code đọc. Hai thứ KHÔNG nằm ở đây:
 #  - PUBLIC_SITE_URL: là biến thường, khai trong `vars` của wrangler.jsonc
-#  - DB / BUCKET / AI / ASSETS: là binding, cũng khai trong wrangler.jsonc
+#  - DB / AI / ASSETS: là binding, cũng khai trong wrangler.jsonc
 
-# Chuỗi ngẫu nhiên dài để ký session cookie (tạo bằng: openssl rand -hex 32)
+# Chuỗi ngẫu nhiên dài (tạo bằng: openssl rand -hex 32). Ký session cookie và băm mã OTP.
 SESSION_SECRET=doi-thanh-chuoi-ngau-nhien-that-dai
 
-# Resend — gửi email nhắc ngày tưởng niệm (https://resend.com)
-RESEND_API_KEY=re_xxxxxxxxxxxx
+# Resend — gửi mã xác minh email và thư đặt lại mật khẩu (https://resend.com).
+# Bỏ trống khi dev: mã OTP hiện ngay trên trang và trong log của `astro dev`.
+# Bỏ trống trên production: tài khoản đăng ký bằng email không xác minh được.
+RESEND_API_KEY=
 
-# SePay — xác thực webhook biến động số dư (https://sepay.vn)
-PAYMENT_WEBHOOK_SECRET=chuoi-bi-mat-dat-trong-cau-hinh-webhook-sepay
+# Gói Plus — tài khoản nhận tiền hiện trên mã VietQR. Bỏ trống thì trang thanh toán báo chưa cấu hình.
+# BANK_CODE là mã BIN theo chuẩn VietQR, ví dụ Vietcombank 970436, MB 970422.
+BANK_CODE=
+BANK_ACCOUNT_NUMBER=
+BANK_ACCOUNT_NAME=
+# SePay — khoá xác thực webhook biến động số dư gọi vào /api/webhook/payment
+PAYMENT_WEBHOOK_SECRET=
+# Tuỳ chọn: nguồn ảnh QR (local | sepay) và tiền tố mã đơn trong nội dung chuyển khoản
+QR_PROVIDER=local
+PAYMENT_CODE_PREFIX=SEVQR
 
-# Bí mật để cron gọi vào /api/cron/reminders
-CRON_SECRET=chuoi-bi-mat-cho-cron
-
-# Tài khoản ngân hàng nhận tiền — hiện trên mã VietQR
-BANK_ACCOUNT_NUMBER=0123456789
-# Mã ngân hàng theo chuẩn VietQR (BIN), ví dụ Vietcombank 970436, MB 970422, TPBank 970423
-BANK_CODE=970436
-BANK_ACCOUNT_NAME=NGUYEN VAN A
+# Tuỳ chọn: cho bộ hẹn giờ gọi GET /api/queue/run (hàng đợi AI), header Authorization: Bearer <giá trị>
+QUEUE_SECRET=
 
 # Email này khi đăng ký sẽ tự động thành tài khoản admin
-ADMIN_EMAIL=tanvn@virai.com.vn
-
-# Nguồn sinh mã QR thanh toán: local (tự sinh trong Worker, mặc định) hoặc sepay
-QR_PROVIDER=local
-
-# Tiền tố mã đơn trong nội dung chuyển khoản — phải khớp tiền tố mà ngân hàng/
-# SePay nhận diện, nếu không ngân hàng sẽ không đẩy thông báo. Mặc định SEVQR.
-PAYMENT_CODE_PREFIX=SEVQR
+ADMIN_EMAIL=admin@example.com
 
 # Google OAuth — nút "Tiếp tục với Google". Bỏ trống thì nút tự ẩn, không lỗi.
 # Tạo OAuth Client (loại Web application) tại console.cloud.google.com,
@@ -40,11 +37,3 @@ PAYMENT_CODE_PREFIX=SEVQR
 #   http://localhost:4321/api/auth/google/callback   (cho lúc dev)
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
-
-# Phân tích TikTok — nguồn dữ liệu: mock (mặc định, dữ liệu giả để dev) hoặc apify
-TIKTOK_PROVIDER=mock
-# Token Apify khi TIKTOK_PROVIDER=apify (https://console.apify.com)
-APIFY_TOKEN=
-
-# Studio người mẫu ảo — nguồn sinh ảnh: workers-ai (mặc định) hoặc external
-IMAGE_PROVIDER=workers-ai

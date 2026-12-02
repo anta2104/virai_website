@@ -1,94 +1,69 @@
-# Virai Memorial
+# Virai — review người yêu cũ, có kiểm duyệt
 
-Nền tảng tạo trang tưởng niệm thú cưng: ảnh, câu chuyện (có AI viết giúp), sổ lưu bút, mã QR chia sẻ,
-ảnh Open Graph tự sinh, và email nhắc ngày 49 / ngày giỗ **theo âm lịch**.
+Người dùng tra tên để xem **điểm uy tín** của một người, hoặc viết review về người yêu cũ
+(để tên hoặc ẩn danh). Mọi bài qua hai lớp kiểm duyệt trước khi lên trang.
 
-Chạy trên Cloudflare Workers: Astro 6 (SSR) + Tailwind 4 + D1 + R2 + Workers AI.
+Astro 6 (SSR) trên Cloudflare Workers · D1 (Drizzle) · Workers AI · Tailwind 4.
+
+## Chức năng
+
+| Phần | Đường dẫn | Ghi chú |
+| --- | --- | --- |
+| Tra cứu | `/ho-so?q=` | Lọc theo tên, năm sinh, quê quán, trường học |
+| Hồ sơ | `/ho-so/[slug]` | Điểm uy tín, 5 tiêu chí, danh sách review. `noindex` |
+| Viết review | `/viet-review` | Cần đăng nhập và đã xác minh email |
+| Xác minh email | `/tai-khoan/xac-minh` | OTP 6 số gửi qua email; tài khoản Google được miễn |
+| Tài khoản | `/tai-khoan` | Review của tôi, trạng thái, xoá bài |
+| Báo cáo / yêu cầu gỡ | `/bao-cao` | Không cần tài khoản |
+| Quản trị | `/admin/*` | Hàng chờ duyệt, báo cáo, hồ sơ, người dùng |
+| Quy tắc | `/quy-tac` | Quy tắc cộng đồng và cách tính điểm |
+
+## Các quyết định thiết kế đáng biết
+
+- **Định danh hồ sơ**: họ tên thật đầy đủ, năm sinh, quê quán, trường học (`src/lib/names.ts`).
+  Không số điện thoại, không mạng xã hội.
+- **Chống hồ sơ trùng** (`src/lib/similar.ts`): khi lập hồ sơ mới, hồ sơ có sẵn giống từ 80% (tên
+  45%, năm sinh 20%, quê 20%, trường 10%, nơi làm việc 15%; nơi làm việc chỉ dùng để so trùng,
+  không hiển thị công khai) được đưa ra hỏi "có phải người này không?".
+- **Ảnh luôn mờ + gói Plus** (`src/lib/photo.ts`, `src/lib/plus.ts`): tài khoản Plus (30.000đ, trả
+  một lần qua VietQR/SePay) được đính kèm một ảnh. Trình duyệt thu ảnh về lưới màu 12×12 rồi mới
+  gửi; máy chủ không nhận ảnh gốc, nên không có bản rõ cho bất kỳ ai, kể cả người trả tiền.
+- **Quyền lợi Plus khác**: theo dõi tới 20 hồ sơ và nhận thư khi có review mới (`src/lib/follows.ts`),
+  review có hệ số 1,25 trong điểm uy tín (`PLUS_WEIGHT` trong `src/lib/trust.ts`), nhãn Plus cạnh tên.
+- **Hàng đợi AI ưu tiên Plus** (`processAiQueue`): bài gửi lúc AI không chạy được sẽ chờ chấm lại,
+  bài của tài khoản Plus đi trước.
+- **Kiểm duyệt hai lớp** (`src/lib/moderation/`):
+  - `rules.ts` — từ khoá và mẫu câu, chạy cả ở trình duyệt (báo ngay khi gõ) lẫn server.
+  - `ai.ts` — Workers AI, bắt miệt thị không dùng từ cấm, mỉa mai, chỉ trích quá đà.
+  - Kết quả: `block` (không lưu, phải sửa) · `review` (chờ admin) · `ok` (đăng ngay, **chỉ khi AI
+    đã chấm**; AI không chạy được thì mọi bài chờ admin).
+- **Điểm uy tín** (`src/lib/trust.ts`): trung bình Bayes của 5 tiêu chí, quy về 0–100; bài giọng
+  gay gắt tính nhẹ hơn. Công thức công bố ở `/quy-tac`.
+- **Xác minh email** (`src/lib/verify.ts`): OTP qua Resend. Email tạo được miễn phí nên không chặn
+  được một người lập nhiều tài khoản; chủ dự án chọn cách này thay cho SMS ngày 02/12/2026.
+- **Bảng của sản phẩm cũ** (tưởng niệm thú cưng, TikTok, người mẫu ảo) vẫn nằm trong D1; định
+  nghĩa giữ ở `src/lib/db/legacy.ts` để drizzle-kit không sinh `DROP TABLE`. Code không dùng nữa.
 
 ## Chạy local
 
 ```bash
+cp .dev.vars.example .dev.vars   # điền SESSION_SECRET, ADMIN_EMAIL
 npm install
-cp .dev.vars.example .dev.vars   # rồi điền giá trị, ít nhất SESSION_SECRET
-npm run db:migrate:local         # tạo bảng trong D1 local
-npm run db:seed:local            # (tuỳ chọn) 3 trang mẫu cho landing page
+npm run db:migrate:local
 npm run dev                      # http://localhost:4321
 ```
 
-Tài khoản admin: đăng ký bằng đúng email đặt ở `ADMIN_EMAIL` trong `.dev.vars` là tự có quyền admin.
+- Chưa đặt `RESEND_API_KEY` thì khi dev mã OTP hiện ngay trên trang xác minh.
+- Workers AI cần kết nối remote: `CF_REMOTE=1 npm run dev` (phải `wrangler login`). Không có thì
+  lớp AI bị bỏ qua và mọi review vào hàng chờ duyệt ở `/admin/kiem-duyet`.
+- Đăng ký bằng email trùng `ADMIN_EMAIL` để có tài khoản admin.
 
-**Workers AI ở local**: binding `AI` chỉ chạy qua kết nối remote. Mặc định remote binding bị tắt để
-`npm run dev` chạy được khi chưa đăng nhập Cloudflare. Muốn thử tính năng "Nhờ AI viết giúp" thật:
+## Kiểm tra
 
 ```bash
-npx wrangler login
-CF_REMOTE=1 npm run dev
+npm test         # names, trust, moderation, verify, auto-migrate
+npm run check    # kiểm kiểu Astro + TypeScript
+npm run build
 ```
 
-Không có AI thì mọi thứ khác vẫn chạy bình thường, nút "Nhờ AI viết giúp" chỉ báo lỗi nhẹ nhàng.
-
-## Hai tính năng mới (nhánh `tiktok-studio`)
-
-Xem `TIKTOK-STUDIO-PLAN.md` để biết kiến trúc, trạng thái và các quyết định còn chờ.
-
-- **Phân tích TikTok** (`/tiktok`): dán link kênh, hệ thống kéo video gần nhất, tính chỉ số
-  bằng code rồi nhờ LLM phân tích xu hướng. Nguồn dữ liệu chọn bằng `TIKTOK_PROVIDER`
-  (`mock` mặc định, không tốn phí; `apify` cần `APIFY_TOKEN`).
-- **Người mẫu ảo** (`/nguoi-mau-ao`): chọn 1 trong 5 người mẫu do AI tạo, nhập sản phẩm,
-  nhận ảnh người mẫu quảng cáo. Trả bằng tín chỉ, nạp qua VietQR như Premium.
-  Nguồn sinh ảnh chọn bằng `IMAGE_PROVIDER` (`workers-ai` mặc định, cần `CF_REMOTE=1` ở local).
-
-## Lệnh thường dùng
-
-| Lệnh | Việc |
-|---|---|
-| `npm run dev` | Dev server |
-| `npm run build` | Build + chèn handler cron vào output |
-| `npm run check` | Kiểm tra type (astro check) |
-| `npm run db:generate` | Sinh migration mới từ `src/lib/db/schema.ts` |
-| `npm run db:migrate:local` / `db:migrate` | Chạy migration local / production |
-| `npm run db:seed:local` / `db:seed` | Nạp 3 trang mẫu |
-| `npm run deploy` | Build và deploy lên Cloudflare |
-
-## Cấu trúc
-
-```
-src/
-  lib/
-    lunar.ts          Chuyển âm ⇄ dương lịch (thuật toán Hồ Ngọc Đức, không phụ thuộc thư viện)
-    memorial-dates.ts Mốc 49 ngày / 100 ngày / giỗ hằng năm
-    reminders.ts      Lịch nhắc và việc dời sang lần giỗ sau
-    email.ts          Gửi email qua Resend + nội dung email
-    ai.ts             "Nhờ AI viết giúp" (Workers AI) + hạn mức theo ngày
-    og.ts             Ảnh Open Graph 1200×630 (workers-og / satori + resvg)
-    qr.ts             Mã QR (uqr) và thẻ QR in sẵn dạng SVG
-    vietqr.ts         Chuỗi thanh toán VietQR chuẩn EMVCo
-    orders.ts         Đơn hàng, xác nhận thanh toán, nâng Premium
-    plans.ts          Giá và hạn mức từng gói — sửa giá ở đây
-    site.ts           Tên thương hiệu, email, URL — sửa brand ở đây
-    db/               Schema Drizzle + kết nối D1
-  pages/
-    index.astro                    Landing
-    be/[slug]/                     Trang kỷ niệm công khai, og.png, qr.svg
-    tai-khoan/                     Dashboard + wizard 5 bước + thanh toán
-    admin/                         Quản trị
-    api/                           upload, ai/bio, tribute, webhook/payment, cron/reminders
-migrations/                        SQL do drizzle-kit sinh
-scripts/postbuild.mjs              Chèn handler `scheduled` + rule WASM vào output
-scripts/seed-demo.sql              Dữ liệu mẫu
-```
-
-Xem [DEPLOY.md](./DEPLOY.md) để đưa lên production.
-
-## Ghi chú kỹ thuật
-
-- **Không dùng `Astro.locals.runtime.env`** — Astro 6 đã bỏ. Import `env` từ `src/lib/env.ts`.
-- **Cron**: adapter Cloudflare chỉ export `fetch`, nên `scripts/postbuild.mjs` bọc thêm handler
-  `scheduled` gọi vào `POST /api/cron/reminders` với header `x-cron-secret`.
-  Handler này **không chạy được ở local** (`wrangler dev` bọc Worker bằng asset-worker, lớp bọc
-  không chuyển tiếp `scheduled`) — xem cách kiểm tra và phương án dự phòng trong DEPLOY.md.
-  Ở local cứ gọi thẳng route bằng `x-cron-secret`, hoặc dùng nút trong `/admin`.
-- **Font cho OG image**: `public/fonts/BeVietnamPro-*.ttf` (giấy phép OFL, xem `public/fonts/OFL.txt`).
-  Cần font tiếng Việt vì satori không tự có glyph dấu.
-- **Ảnh**: nén phía client (canvas, cạnh dài tối đa 1600px) trước khi tải lên R2.
-- **Quy ước ngày 49**: tính ngày bé rời đi là ngày thứ nhất, nên ngày 49 = ngày mất + 48 ngày.
+Deploy: xem [DEPLOY.md](./DEPLOY.md).

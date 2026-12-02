@@ -9,50 +9,36 @@ const { user = null } = Astro.props;
 const path = Astro.url.pathname;
 
 const links = [
-  { href: '/tiktok', label: 'Phân tích TikTok' },
-  { href: '/nguoi-mau-ao', label: 'Người mẫu ảo' },
-  { href: '/bang-gia', label: 'Bảng giá' },
-  { href: '/tuong-niem', label: 'Tưởng niệm' },
+  { href: '/ho-so', label: 'Tra cứu' },
+  { href: '/viet-review', label: 'Viết review' },
+  { href: '/quy-tac', label: 'Quy tắc' },
 ];
 
-// /tuong-niem gom cả vườn tưởng niệm, cách hoạt động và trang /be
-const isActive = (href: string) =>
-  href === '/tuong-niem'
-    ? /^\/(tuong-niem|vuon-tuong-niem|cach-hoat-dong|be)(\/|$)/.test(path)
-    : path.startsWith(href);
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-<header class="sticky top-0 z-40 border-b border-cream-300/80 bg-cream-50/90 backdrop-blur">
+<header class="sticky top-0 z-40 border-b-[1.5px] border-ink-900 bg-cream-50">
   <div class="container-page flex items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-    <a href="/" class="flex min-w-0 items-center gap-2.5">
-      <!-- Logo: cùng hình với /favicon.svg -->
-      <svg class="h-9 w-9 shrink-0" viewBox="0 0 64 64" aria-hidden="true">
-        <defs>
-          <linearGradient id="logo-g" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#8a6cff" />
-            <stop offset="1" stop-color="#5a36ea" />
-          </linearGradient>
-        </defs>
-        <rect width="64" height="64" rx="16" fill="url(#logo-g)" />
-        <path d="M17 19h9l6 18 6-18h9L36 47h-8z" fill="#fff" />
-        <circle cx="47" cy="17" r="3.5" fill="#f5b73c" />
-      </svg>
-      <span class="truncate text-lg leading-tight font-bold tracking-tight text-ink-900">
-        {site.name}
+    <a href="/" class="flex min-w-0 items-baseline gap-2.5">
+      <span class="font-serif text-2xl leading-none font-black tracking-tight text-ink-900 italic">
+        {site.name}<span class="text-clay-500">.</span>
+      </span>
+      <span class="mono hidden text-[0.625rem] tracking-[0.16em] text-ink-500 uppercase sm:inline">
+        Sổ review người cũ
       </span>
     </a>
 
-    <nav class="hidden items-center gap-1 md:flex" aria-label="Điều hướng chính">
+    <nav class="hidden items-center gap-6 md:flex" aria-label="Điều hướng chính">
       {
         links.map((link) => (
           <a
             href={link.href}
             aria-current={isActive(link.href) ? 'page' : undefined}
             class:list={[
-              'rounded-full px-3.5 py-2 text-sm whitespace-nowrap transition',
+              'py-1 text-sm font-medium whitespace-nowrap transition',
               isActive(link.href)
-                ? 'bg-cream-200 text-ink-900'
-                : 'text-ink-500 hover:text-ink-900',
+                ? 'text-ink-900 underline decoration-clay-500 decoration-2 underline-offset-[6px]'
+                : 'text-ink-700 hover:text-clay-600',
             ]}
           >
             {link.label}
@@ -71,7 +57,7 @@ const isActive = (href: string) =>
               </a>
             )}
             <a href="/tai-khoan" class="btn-secondary btn-sm">
-              Trang của tôi
+              Tài khoản
             </a>
           </>
         ) : (
@@ -79,8 +65,8 @@ const isActive = (href: string) =>
             <a href="/dang-nhap" class="btn-ghost btn-sm hidden sm:inline-flex">
               Đăng nhập
             </a>
-            <a href="/tiktok" class="btn-primary btn-sm">
-              Phân tích kênh
+            <a href="/dang-ky" class="btn-primary btn-sm">
+              Tạo tài khoản
             </a>
           </>
         )
@@ -89,22 +75,13 @@ const isActive = (href: string) =>
       <!-- Nút mở menu — chỉ hiện trên màn hình hẹp, nơi nav ngang bị ẩn -->
       <button
         type="button"
-        class="group flex h-9 w-9 items-center justify-center rounded-full text-ink-700 transition hover:bg-cream-200 md:hidden"
+        class="group flex h-9 w-9 items-center justify-center rounded-lg border-[1.5px] border-ink-900 text-ink-900 md:hidden"
         aria-expanded="false"
         aria-controls="menu-di-dong"
         aria-label="Mở menu"
         data-menu-toggle
       >
-        <svg
-          width="20"
-          height="20"
-          viewBox="0 0 20 20"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="1.6"
-          stroke-linecap="round"
-          aria-hidden="true"
-        >
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true">
           <!-- Icon đổi theo aria-expanded của nút, không cần JS đụng vào SVG -->
           <g class="group-aria-expanded:hidden"><path d="M3 6h14M3 10h14M3 14h14" /></g>
           <g class="hidden group-aria-expanded:inline"><path d="m5 5 10 10M15 5 5 15" /></g>
@@ -114,54 +91,37 @@ const isActive = (href: string) =>
   </div>
 
   <!-- Menu di động: xổ xuống ngay dưới thanh, đóng khi bấm ra ngoài hoặc Esc -->
-  <div id="menu-di-dong" class="border-t border-cream-300/80 md:hidden" hidden>
-    <nav class="container-page px-4 py-3 sm:px-6" aria-label="Điều hướng chính (di động)">
-      <ul>
+  <div id="menu-di-dong" class="border-t border-ink-900 md:hidden" hidden>
+    <nav class="container-page px-4 py-2 sm:px-6" aria-label="Điều hướng chính (di động)">
+      <ul class="divide-y divide-cream-300">
         {
           links.map((link) => (
             <li>
               <a
                 href={link.href}
                 aria-current={isActive(link.href) ? 'page' : undefined}
-                class:list={[
-                  'block rounded-xl px-3.5 py-3 text-[0.9375rem] transition',
-                  isActive(link.href)
-                    ? 'bg-cream-200 font-medium text-ink-900'
-                    : 'text-ink-700 hover:bg-cream-100',
-                ]}
+                class:list={['block py-3 font-medium', isActive(link.href) ? 'text-clay-600' : 'text-ink-900']}
               >
                 {link.label}
               </a>
             </li>
           ))
         }
-      </ul>
-
-      <div class="mt-2 border-t border-cream-300/80 pt-3 pb-1">
         {
-          user ? (
-            <div class="flex flex-wrap gap-2">
-              <a href="/tai-khoan" class="btn-secondary btn-sm">
-                Trang của tôi
-              </a>
-              {user.role === 'admin' && (
-                <a href="/admin" class="btn-ghost btn-sm">
-                  Quản trị
-                </a>
-              )}
-            </div>
-          ) : (
-            <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <a href="/tiktok" class="btn-primary btn-sm">
-                Phân tích kênh
-              </a>
-              <a href="/dang-nhap" class="text-sm font-medium text-clay-700">
-                Đăng nhập
-              </a>
-            </div>
+          !user && (
+            <li>
+              <a href="/dang-nhap" class="block py-3 font-medium text-ink-900">Đăng nhập</a>
+            </li>
           )
         }
-      </div>
+        {
+          user?.role === 'admin' && (
+            <li>
+              <a href="/admin" class="block py-3 font-medium text-ink-900">Quản trị</a>
+            </li>
+          )
+        }
+      </ul>
     </nav>
   </div>
 </header>
