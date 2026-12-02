@@ -11,6 +11,12 @@
 		"enabled": true
 	},
 
+	// Mỗi 10 phút: chấm lại các bài đang chờ AI (Plus trước) và gửi thư báo review mới.
+	// Handler `scheduled` do scripts/postbuild.mjs gắn vào sau khi build.
+	"triggers": {
+		"crons": ["*/10 * * * *"]
+	},
+
 	"d1_databases": [
 		{
 			"binding": "DB",

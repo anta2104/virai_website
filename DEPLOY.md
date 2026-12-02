@@ -20,7 +20,7 @@ Variables and Secrets.
 | `BANK_CODE`, `BANK_ACCOUNT_NUMBER`, `BANK_ACCOUNT_NAME` | Có nếu bán Plus | Tài khoản nhận tiền trên mã VietQR |
 | `PAYMENT_WEBHOOK_SECRET` | Có nếu bán Plus | Xác thực webhook SePay ở `/api/webhook/payment` |
 | `QR_PROVIDER`, `PAYMENT_CODE_PREFIX` | Không | Nguồn ảnh QR (`local`/`sepay`), tiền tố mã đơn (mặc định theo SePay) |
-| `QUEUE_SECRET` | Không | Cho bộ hẹn giờ gọi `/api/queue/run` (hàng đợi AI) |
+| `QUEUE_SECRET` | Không | Khoá riêng cho `/api/queue/run`; không đặt thì dùng `SESSION_SECRET` |
 
 Secret của sản phẩm cũ (`CRON_SECRET`, `TIKTOK_PROVIDER`, `APIFY_TOKEN`, `IMAGE_PROVIDER`) không còn
 được đọc; có thể xoá.
@@ -49,8 +49,9 @@ Lớp kiểm duyệt AI dùng binding `AI` trong `wrangler.jsonc`. Nếu AI lỗ
 bị chặn oan mà chuyển sang hàng chờ duyệt ở `/admin/kiem-duyet`.
 
 Các bài đó nằm trong hàng đợi AI (`processAiQueue` trong `src/lib/reviews.ts`): bài của tài khoản
-Plus được chấm trước, rồi tới bài cũ nhất. Chạy hàng đợi bằng nút ở `/admin/kiem-duyet`, hoặc cho
-một bộ hẹn giờ gọi `GET /api/queue/run` kèm header `Authorization: Bearer <QUEUE_SECRET>`.
+Plus được chấm trước, rồi tới bài cũ nhất. Cron Trigger của Worker tự chạy hàng đợi mỗi 10
+phút (`triggers.crons` trong `wrangler.jsonc`, handler gắn bởi `scripts/postbuild.mjs`); nút ở
+`/admin/kiem-duyet` để chạy ngay không cần chờ.
 
 ## Hạn mức gói miễn phí và khi nào cần nâng
 

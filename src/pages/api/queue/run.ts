@@ -1,6 +1,7 @@
 /**
- * Chạy một lượt hàng đợi AI. Dành cho bộ hẹn giờ bên ngoài (Cron Trigger hoặc
- * dịch vụ gọi URL định kỳ). Xác thực bằng header `Authorization: Bearer <QUEUE_SECRET>`.
+ * Chạy một lượt hàng đợi AI. Cron Trigger của Worker gọi vào đây mỗi 10 phút
+ * (xem scripts/postbuild.mjs). Xác thực bằng `Authorization: Bearer <khoá>`, khoá
+ * là QUEUE_SECRET nếu có đặt, không thì SESSION_SECRET.
  */
 import type { APIRoute } from 'astro';
 import { getDb } from '../../../lib/db';
@@ -18,7 +19,7 @@ function sameSecret(given: string, expected: string): boolean {
 }
 
 export const GET: APIRoute = async ({ request }) => {
-  const secret = env.QUEUE_SECRET;
+  const secret = env.QUEUE_SECRET || env.SESSION_SECRET;
   const given = (request.headers.get('authorization') ?? '').replace(/^Bearer\s+/i, '');
   if (!secret || !sameSecret(given, secret)) return new Response('Unauthorized', { status: 401 });
   const db = getDb(env.DB);
