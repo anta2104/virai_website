@@ -300,15 +300,6 @@ export async function searchProfiles(db: DB, query: ProfileQuery, limit = 30): P
     .limit(limit);
 }
 
-export async function recentProfiles(db: DB, limit = 6): Promise<ExProfile[]> {
-  return db
-    .select()
-    .from(exProfiles)
-    .where(and(eq(exProfiles.status, 'active'), sql`${exProfiles.reviewCount} > 0`))
-    .orderBy(desc(exProfiles.updatedAt))
-    .limit(limit);
-}
-
 // ── Điểm uy tín ───────────────────────────────────────────────────────────────
 
 export function ratingsOf(review: Review): Ratings {

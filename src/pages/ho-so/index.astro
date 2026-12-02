@@ -6,7 +6,7 @@ import { getDb } from '../../lib/db';
 import type { ExProfile } from '../../lib/db/schema';
 import { env } from '../../lib/env';
 import { CITY_SUGGESTIONS, parseName } from '../../lib/names';
-import { recentProfiles, searchProfiles } from '../../lib/reviews';
+import { searchProfiles } from '../../lib/reviews';
 
 const params = Astro.url.searchParams;
 const q = (params.get('q') ?? '').trim().slice(0, 60);
@@ -17,9 +17,7 @@ const school = (params.get('truong') ?? '').trim().slice(0, 70);
 const db = getDb(env.DB);
 const parsed = q ? parseName(q) : null;
 let results: ExProfile[] = [];
-let recent: ExProfile[] = [];
 if (parsed) results = await searchProfiles(db, { name: q, birthYear, hometown, school });
-else if (!q) recent = await recentProfiles(db, 12);
 
 const filtered = Boolean(birthYear || hometown || school);
 const writeHref = parsed ? `/viet-review?ten=${encodeURIComponent(q)}` : '/viet-review';
@@ -99,17 +97,6 @@ const writeHref = parsed ? `/viet-review?ten=${encodeURIComponent(q)}` : '/viet-
                   : 'Bạn từng quen người này?'}
               </p>
               <a href={writeHref} class="btn-primary">Viết review</a>
-            </div>
-          </div>
-        )
-      }
-
-      {
-        !q && recent.length > 0 && (
-          <div class="mt-14">
-            <h2 class="text-2xl">Hồ sơ vừa có review</h2>
-            <div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {recent.map((profile) => <ProfileCard profile={profile} />)}
             </div>
           </div>
         )

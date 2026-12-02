@@ -1,18 +1,15 @@
 ---
 import SiteLayout from '../layouts/SiteLayout.astro';
 import Icon from '../components/Icon.astro';
-import ProfileCard from '../components/ProfileCard.astro';
 import ScoreRing from '../components/ScoreRing.astro';
 import { describeDbError, getDb } from '../lib/db';
-import type { ExProfile } from '../lib/db/schema';
 import { env } from '../lib/env';
-import { recentProfiles, siteStats } from '../lib/reviews';
+import { siteStats } from '../lib/reviews';
 
-let recent: ExProfile[] = [];
 let stats = { profiles: 0, published: 0, pending: 0, users: 0 };
 try {
   const db = getDb(env.DB);
-  [recent, stats] = await Promise.all([recentProfiles(db, 6), siteStats(db)]);
+  stats = await siteStats(db);
 } catch (error) {
   // Trang chủ vẫn phải hiện được khi database trục trặc
   console.error('[trang-chu] Không đọc được dữ liệu:', describeDbError(error));
@@ -186,20 +183,6 @@ const guards = [
       </a>
     </div>
   </section>
-
-  {
-    recent.length > 0 && (
-      <section class="section">
-        <div class="container-page">
-          <p class="eyebrow">Mới cập nhật</p>
-          <h2 class="mt-3 text-3xl sm:text-4xl">Hồ sơ vừa có review</h2>
-          <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {recent.map((profile) => <ProfileCard profile={profile} />)}
-          </div>
-        </div>
-      </section>
-    )
-  }
 
   <section class="section border-t-[1.5px] border-ink-900 bg-cream-100">
     <div class="container-page grid gap-8 lg:grid-cols-2">
