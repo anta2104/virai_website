@@ -9,6 +9,20 @@
  * Module thuần, không chạm database, để test được.
  */
 
+/**
+ * Email của admin tổng, đặt thẳng trong code theo yêu cầu của chủ dự án.
+ * Để chuỗi rỗng thì web dùng secret `ADMIN_EMAIL` như trước.
+ *
+ * Repo này công khai nên email này ai cũng đọc được. Biết email không đủ để có
+ * quyền: phải đăng nhập được vào tài khoản đó và đã xác minh email.
+ */
+export const OWNER_EMAIL = 'tanvn@virai.com.vn';
+
+/** Email admin tổng đang có hiệu lực: giá trị trong code thắng secret. */
+export function ownerEmail(secret: string | undefined | null): string | undefined {
+  return OWNER_EMAIL.trim() || secret?.trim() || undefined;
+}
+
 export interface RoleSubject {
   id: string;
   email: string;

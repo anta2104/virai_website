@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { isOwner, roleChangeError } from '../src/lib/owner.ts';
+import { OWNER_EMAIL, isOwner, ownerEmail, roleChangeError } from '../src/lib/owner.ts';
 
 const base = { emailVerifiedAt: null, googleId: null };
 const owner = { ...base, id: 'o', email: 'chu@example.com', emailVerifiedAt: 1 };
@@ -32,4 +32,10 @@ test('đổi quyền: chỉ admin tổng làm được', () => {
 test('đổi quyền: không ai đổi được quyền của admin tổng', () => {
   assert.match(roleChangeError(admin, owner, SECRET) ?? '', /Chỉ admin tổng/);
   assert.match(roleChangeError(owner, owner, SECRET) ?? '', /Không đổi được/);
+});
+
+test('email admin tổng trong code thắng secret', () => {
+  assert.equal(OWNER_EMAIL, 'tanvn@virai.com.vn');
+  assert.equal(ownerEmail('khac@example.com'), 'tanvn@virai.com.vn');
+  assert.equal(ownerEmail(undefined), 'tanvn@virai.com.vn');
 });

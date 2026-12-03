@@ -4,7 +4,7 @@ import { SESSION_COOKIE, resolveSession } from './lib/auth';
 import { env } from './lib/env';
 import { ensureMigrations } from './lib/db/auto-migrate';
 import { users } from './lib/db/schema';
-import { isOwner } from './lib/owner';
+import { isOwner, ownerEmail } from './lib/owner';
 import { eq } from 'drizzle-orm';
 
 /** Route cần đăng nhập. */
@@ -29,7 +29,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
         const user = await resolveSession(db, cookie, env.SESSION_SECRET);
         context.locals.user = user;
         // Admin tổng luôn có quyền quản trị, kể cả khi cột `role` từng bị đổi
-        if (user && isOwner(user, env.ADMIN_EMAIL)) {
+        if (user && isOwner(user, ownerEmail(env.ADMIN_EMAIL))) {
           context.locals.owner = true;
           if (user.role !== 'admin') {
             user.role = 'admin';

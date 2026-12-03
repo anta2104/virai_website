@@ -6,11 +6,12 @@ import { reviews, users } from '../../lib/db/schema';
 import { env } from '../../lib/env';
 import { formatDateTime } from '../../lib/format';
 import { currentUser } from '../../lib/guards';
-import { isOwner, roleChangeError } from '../../lib/owner';
+import { isOwner, ownerEmail, roleChangeError } from '../../lib/owner';
 
 const db = getDb(env.DB);
 const admin = currentUser(Astro.locals);
 const viewerIsOwner = Astro.locals.owner;
+const adminEmail = ownerEmail(env.ADMIN_EMAIL);
 let notice: string | null = null;
 let error: string | null = null;
 
@@ -20,7 +21,7 @@ if (Astro.request.method === 'POST') {
   const userId = String(form.get('userId') ?? '');
 
   const [target] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
-  const denied = target ? roleChangeError(admin, target, env.ADMIN_EMAIL) : 'Không tìm thấy tài khoản.';
+  const denied = target ? roleChangeError(admin, target, adminEmail) : 'Không tìm thấy tài khoản.';
 
   if (denied) {
     error = denied;
@@ -70,7 +71,7 @@ const rows = await db
               <td class="mono text-xs">{user.emailVerifiedAt ? 'Email' : user.googleId ? 'Google' : 'Chưa'}</td>
               <td class="mono">{Number(reviewCount)}</td>
               <td>
-                {isOwner(user, env.ADMIN_EMAIL) ? (
+                {isOwner(user, adminEmail) ? (
                   <span class="badge bg-ink-900 text-cream-50">Admin tổng</span>
                 ) : user.role === 'admin' ? (
                   <span class="badge bg-clay-100 text-clay-800">Admin</span>
@@ -80,7 +81,7 @@ const rows = await db
               </td>
               <td class="text-xs text-ink-500">{formatDateTime(user.createdAt)}</td>
               <td>
-                {viewerIsOwner && user.id !== admin.id && !isOwner(user, env.ADMIN_EMAIL) && (
+                {viewerIsOwner && user.id !== admin.id && !isOwner(user, adminEmail) && (
                   <form method="POST">
                     <input type="hidden" name="action" value={user.role === 'admin' ? 'removeAdmin' : 'makeAdmin'} />
                     <input type="hidden" name="userId" value={user.id} />
