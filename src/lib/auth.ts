@@ -172,7 +172,7 @@ export interface AuthResult {
 
 export async function registerUser(
   d1: D1Database,
-  input: { email: string; password: string; name: string; adminEmail?: string },
+  input: { email: string; password: string; name: string },
 ): Promise<AuthResult> {
   const db = getDb(d1);
   const email = input.email.trim().toLowerCase();
@@ -182,7 +182,9 @@ export async function registerUser(
     return { ok: false, error: 'Email này đã có tài khoản. Bạn thử đăng nhập nhé.' };
   }
 
-  const role = input.adminEmail && email === input.adminEmail.trim().toLowerCase() ? 'admin' : 'user';
+  // Không cấp admin lúc đăng ký: email chưa xác minh. Admin tổng nhận quyền ở
+  // middleware sau khi xác minh email (xem lib/owner.ts).
+  const role = 'user';
   const user: User = {
     id: newId(),
     email,

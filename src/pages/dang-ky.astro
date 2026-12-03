@@ -45,7 +45,6 @@ if (Astro.request.method === 'POST') {
       email,
       password,
       name,
-      adminEmail: env.ADMIN_EMAIL,
     });
     if (!result.ok || !result.user) {
       error = result.error ?? 'Không tạo được tài khoản, bạn thử lại nhé.';

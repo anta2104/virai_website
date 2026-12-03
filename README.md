@@ -50,7 +50,7 @@ npm run dev                      # http://localhost:4321
 - Chưa đặt `RESEND_API_KEY` thì khi dev mã OTP hiện ngay trên trang xác minh.
 - Workers AI cần kết nối remote: `CF_REMOTE=1 npm run dev` (phải `wrangler login`). Không có thì
   lớp AI bị bỏ qua và mọi review vào hàng chờ duyệt ở `/admin/kiem-duyet`.
-- Đăng ký bằng email trùng `ADMIN_EMAIL` để có tài khoản admin.
+- Đăng ký bằng email trùng `ADMIN_EMAIL` rồi xác minh email để thành admin tổng (quyền cao nhất, duy nhất được cấp/thu hồi admin).
 
 ## Kiểm tra
 

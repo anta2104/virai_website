@@ -14,7 +14,7 @@ Variables and Secrets.
 | Tên | Bắt buộc | Dùng cho |
 | --- | --- | --- |
 | `SESSION_SECRET` | Có | Ký session và băm mã OTP |
-| `ADMIN_EMAIL` | Có | Email này đăng ký sẽ thành admin |
+| `ADMIN_EMAIL` | Có | Email của admin tổng: tài khoản mang email này, sau khi xác minh, có quyền cao nhất và là người duy nhất cấp/thu hồi admin |
 | `RESEND_API_KEY` | Có | Email mã xác minh và đặt lại mật khẩu |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Không | Đăng nhập bằng Google |
 | `QUEUE_SECRET` | Không | Khoá riêng cho `/api/queue/run`; không đặt thì dùng `SESSION_SECRET` |

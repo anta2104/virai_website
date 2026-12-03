@@ -3,6 +3,9 @@ import { describeDbError, getDb } from './lib/db';
 import { SESSION_COOKIE, resolveSession } from './lib/auth';
 import { env } from './lib/env';
 import { ensureMigrations } from './lib/db/auto-migrate';
+import { users } from './lib/db/schema';
+import { isOwner } from './lib/owner';
+import { eq } from 'drizzle-orm';
 
 /** Route cần đăng nhập. */
 const PROTECTED = /^\/(tai-khoan|viet-review)(\/|$)/;
@@ -11,6 +14,7 @@ const ADMIN_ONLY = /^\/admin(\/|$)/;
 
 export const onRequest = defineMiddleware(async (context, next) => {
   context.locals.user = null;
+  context.locals.owner = false;
 
   // Bảng mới phải có trước khi bất kỳ truy vấn nào chạy (xem auto-migrate.ts)
   if (env.DB) {
@@ -21,7 +25,17 @@ export const onRequest = defineMiddleware(async (context, next) => {
     const cookie = context.cookies.get(SESSION_COOKIE)?.value;
     if (cookie) {
       try {
-        context.locals.user = await resolveSession(getDb(env.DB), cookie, env.SESSION_SECRET);
+        const db = getDb(env.DB);
+        const user = await resolveSession(db, cookie, env.SESSION_SECRET);
+        context.locals.user = user;
+        // Admin tổng luôn có quyền quản trị, kể cả khi cột `role` từng bị đổi
+        if (user && isOwner(user, env.ADMIN_EMAIL)) {
+          context.locals.owner = true;
+          if (user.role !== 'admin') {
+            user.role = 'admin';
+            await db.update(users).set({ role: 'admin' }).where(eq(users.id, user.id));
+          }
+        }
       } catch (error) {
         // Đọc cả `cause` để thấy thông báo thật của D1, không chỉ câu truy vấn
         console.error('[middleware] Không đọc được session:', describeDbError(error));

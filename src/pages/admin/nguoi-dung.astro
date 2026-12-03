@@ -6,9 +6,11 @@ import { reviews, users } from '../../lib/db/schema';
 import { env } from '../../lib/env';
 import { formatDateTime } from '../../lib/format';
 import { currentUser } from '../../lib/guards';
+import { isOwner, roleChangeError } from '../../lib/owner';
 
 const db = getDb(env.DB);
 const admin = currentUser(Astro.locals);
+const viewerIsOwner = Astro.locals.owner;
 let notice: string | null = null;
 let error: string | null = null;
 
@@ -17,8 +19,11 @@ if (Astro.request.method === 'POST') {
   const action = String(form.get('action') ?? '');
   const userId = String(form.get('userId') ?? '');
 
-  if (userId === admin.id) {
-    error = 'Bạn không tự đổi quyền của chính mình được.';
+  const [target] = await db.select().from(users).where(eq(users.id, userId)).limit(1);
+  const denied = target ? roleChangeError(admin, target, env.ADMIN_EMAIL) : 'Không tìm thấy tài khoản.';
+
+  if (denied) {
+    error = denied;
   } else if (action === 'makeAdmin') {
     await db.update(users).set({ role: 'admin' }).where(eq(users.id, userId));
     notice = 'Đã cấp quyền quản trị.';
@@ -41,6 +46,7 @@ const rows = await db
 <AdminLayout title="Người dùng">
   {notice && <p class="alert-success mb-6">{notice}</p>}
   {error && <p class="alert-error mb-6">{error}</p>}
+  {!viewerIsOwner && <p class="mb-6 text-sm text-ink-500">Chỉ admin tổng mới cấp hoặc thu hồi quyền quản trị.</p>}
 
   <div class="card-flat overflow-x-auto">
     <table class="table-plain min-w-[44rem]">
@@ -64,7 +70,9 @@ const rows = await db
               <td class="mono text-xs">{user.emailVerifiedAt ? 'Email' : user.googleId ? 'Google' : 'Chưa'}</td>
               <td class="mono">{Number(reviewCount)}</td>
               <td>
-                {user.role === 'admin' ? (
+                {isOwner(user, env.ADMIN_EMAIL) ? (
+                  <span class="badge bg-ink-900 text-cream-50">Admin tổng</span>
+                ) : user.role === 'admin' ? (
                   <span class="badge bg-clay-100 text-clay-800">Admin</span>
                 ) : (
                   <span class="badge bg-cream-200 text-ink-700">Người dùng</span>
@@ -72,7 +80,7 @@ const rows = await db
               </td>
               <td class="text-xs text-ink-500">{formatDateTime(user.createdAt)}</td>
               <td>
-                {user.id !== admin.id && (
+                {viewerIsOwner && user.id !== admin.id && !isOwner(user, env.ADMIN_EMAIL) && (
                   <form method="POST">
                     <input type="hidden" name="action" value={user.role === 'admin' ? 'removeAdmin' : 'makeAdmin'} />
                     <input type="hidden" name="userId" value={user.id} />

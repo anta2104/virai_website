@@ -5,6 +5,8 @@ declare namespace App {
   interface Locals {
     /** Người dùng của session hiện tại, do middleware gán. */
     user: import('./lib/db/schema').User | null;
+    /** Session hiện tại là admin tổng (xem lib/owner.ts). */
+    owner: boolean;
   }
 }
 
