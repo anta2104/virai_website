@@ -10,6 +10,7 @@ import { newReviewEmail, sendEmail } from './email';
 import { newId } from './ids';
 import { isPlus } from './plus';
 import { profilePath, site } from './site';
+import { shortName } from './names';
 
 export const FOLLOW_LIMIT = 20;
 
@@ -80,7 +81,7 @@ export async function notifyFollowers(db: DB, env: Env): Promise<number> {
     for (const follower of followers) {
       const message = newReviewEmail({
         userName: follower.name,
-        profileName: profile.displayName,
+        profileName: shortName(profile.displayName),
         profileUrl: `${site.url}${profilePath(profile.slug)}`,
       });
       const result = await sendEmail(env, { ...message, to: follower.email });

@@ -10,7 +10,7 @@ import { env, waitUntil } from '../lib/env';
 import { notifyFollowers } from '../lib/follows';
 import { currentUser } from '../lib/guards';
 import type { Flag } from '../lib/moderation/rules';
-import { CITY_SUGGESTIONS } from '../lib/names';
+import { CITY_SUGGESTIONS, shortName } from '../lib/names';
 import {
   CONTENT_MAX,
   CONTENT_MIN,
@@ -96,7 +96,7 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
     <div class="container-narrow">
       <p class="eyebrow">Viết review</p>
       <h1 class="mt-3 text-4xl sm:text-5xl">
-        {profile ? `Review về ${profile.displayName}` : 'Chia sẻ trải nghiệm của bạn'}
+        {profile ? `Review về ${shortName(profile.displayName)}` : 'Chia sẻ trải nghiệm của bạn'}
       </h1>
       <p class="measure mt-4 text-ink-500">
         Kể việc đã xảy ra với chính bạn. Bài được kiểm tra bằng bộ lọc và AI trước khi lên trang; xem
@@ -122,7 +122,7 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
                   <li class="flex flex-wrap items-center justify-between gap-3 py-3">
                     <div class="min-w-0">
                       <p class="font-semibold text-ink-900">
-                        {candidate.displayName}
+                        {shortName(candidate.displayName)}
                         <span class="badge ml-1 bg-amber-100 text-amber-800">giống {percent}%</span>
                       </p>
                       <p class="text-sm text-ink-500">
@@ -149,7 +149,7 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
           {
             profile ? (
               <p class="clear-both text-ink-700">
-                <strong class="text-ink-900">{profile.displayName}</strong>
+                <strong class="text-ink-900">{shortName(profile.displayName)}</strong>
                 {` · Sinh ${profile.birthYear} · ${profile.hometown}`}
                 {profile.school ? ` · ${profile.school}` : ''}
                 <a class="link-quiet ml-2 text-sm" href="/viet-review">Chọn người khác</a>
@@ -170,7 +170,8 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
                     data-name-input
                   />
                   <p class="hint">
-                    Họ tên này hiển thị công khai trên hồ sơ. Ghi đúng để người khác tra ra đúng người.
+                    Trang công khai chỉ hiện tên gọi và chữ cái đầu của họ (ví dụ "Minh N."). Họ tên đầy đủ chỉ dùng
+                    để người khác gõ đúng thì tra ra. Ghi đúng, và đừng nhắc nguyên họ tên trong bài.
                     <span data-name-preview class="font-medium text-ink-900" />
                   </p>
                 </div>

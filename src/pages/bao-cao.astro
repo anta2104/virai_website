@@ -8,6 +8,7 @@ import { truncate } from '../lib/format';
 import { DETAIL_MAX, REPORT_REASONS, createReport } from '../lib/reports';
 import { getProfileBySlug } from '../lib/reviews';
 import { profilePath } from '../lib/site';
+import { shortName } from '../lib/names';
 
 const db = getDb(env.DB);
 const params = Astro.url.searchParams;
@@ -87,7 +88,7 @@ if (form) {
         ) : (
           <>
             <p class="mt-4 text-ink-700">
-              Hồ sơ: <strong class="text-ink-900">{profile.displayName}</strong> · {profile.birthYear} · {profile.hometown}
+              Hồ sơ: <strong class="text-ink-900">{shortName(profile.displayName)}</strong> · {profile.birthYear} · {profile.hometown}
             </p>
             {review && (
               <blockquote class="mt-4 border-l-4 border-clay-500 bg-cream-100 px-4 py-3 text-sm text-ink-700">

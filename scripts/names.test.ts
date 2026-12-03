@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { cityKey, cleanCity, cleanSchool, isFullName, parseName, schoolKey } from '../src/lib/names.ts';
+import { mentionsFullName, shortName, slugStem, cityKey, cleanCity, cleanSchool, isFullName, parseName, schoolKey } from '../src/lib/names.ts';
 
 describe('parseName', () => {
   it('chuẩn hoá họ tên đầy đủ', () => {
@@ -49,5 +49,31 @@ describe('trường học', () => {
     assert.equal(cleanSchool(' THPT  Việt Đức '), 'THPT Việt Đức');
     assert.equal(cleanSchool('fb.com/abc?x=1'), null);
     assert.equal(cleanSchool('ab'), null);
+  });
+});
+
+describe('tên rút gọn', () => {
+  it('shortName: tên gọi kèm chữ cái đầu của họ', () => {
+    assert.equal(shortName('Đinh Quốc Hưng'), 'Hưng Đ.');
+    assert.equal(shortName('Nguyễn Văn Minh'), 'Minh N.');
+    assert.equal(shortName('Lê An'), 'An L.');
+    assert.equal(shortName('Minh'), 'Minh');
+  });
+
+  it('slugStem: không chứa họ tên đầy đủ', () => {
+    assert.equal(slugStem('dinh quoc hung'), 'hung-d');
+    assert.equal(slugStem('nguyen van nguyen'), 'nguyen-n');
+    assert.equal(slugStem('le an'), 'an-l');
+  });
+
+  it('mentionsFullName: bắt nguyên họ tên dù viết khác dấu, hoa thường, xuống dòng', () => {
+    const key = 'dinh quoc hung';
+    assert.equal(mentionsFullName('Quen Đinh Quốc Hưng được hai năm.', key), true);
+    assert.equal(mentionsFullName('quen dinh quoc hung duoc hai nam', key), true);
+    assert.equal(mentionsFullName('ĐINH QUỐC\nHƯNG nói dối suốt', key), true);
+    assert.equal(mentionsFullName('Hưng hay trễ hẹn, anh ấy ít khi báo trước.', key), false);
+    assert.equal(mentionsFullName('Anh Quốc Hưng hay trễ hẹn.', key), false);
+    assert.equal(mentionsFullName('Đinh Quốc Hưngg', key), false);
+    assert.equal(mentionsFullName('Minh hay trễ hẹn', 'minh'), false);
   });
 });

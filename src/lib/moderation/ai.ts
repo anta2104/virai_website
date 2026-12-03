@@ -34,7 +34,7 @@ VI PHẠM, xếp vào đúng một mã:
 - miet-thi: lăng mạ, hạ nhục, gọi người kia bằng từ xúc phạm, mỉa mai nhằm làm nhục.
 - ky-thi: chê ngoại hình, vùng miền, gia cảnh, giới tính, xu hướng tính dục, bệnh tật, khuyết tật.
 - de-doa: đe doạ, kêu gọi người khác tìm, tẩy chay, tấn công, trả thù.
-- thong-tin-ca-nhan: số điện thoại, tài khoản mạng xã hội, địa chỉ, nơi làm việc, biển số, họ tên của người thân hay người thứ ba. (Họ tên của chính người được review đã hiện trên hồ sơ nên không tính.)
+- thong-tin-ca-nhan: số điện thoại, tài khoản mạng xã hội, địa chỉ, nơi làm việc, biển số, họ tên đầy đủ của bất kỳ ai, kể cả người được review (trang công khai chỉ hiện tên gọi, nên bài không được nhắc nguyên họ tên).
 - cao-buoc: cáo buộc phạm pháp, bạo lực, lừa đảo, nghiện ngập, bệnh tật mà không thể kiểm chứng.
 - nhay-cam: chi tiết tình dục, ảnh hoặc clip riêng tư, chuyện thai sản.
 - qua-da: bài chủ yếu là trút giận, quy kết toàn bộ nhân cách ("tồi tệ nhất", "không xứng làm người"), nguyền rủa, khuyên mọi người xa lánh mà không nêu việc cụ thể.

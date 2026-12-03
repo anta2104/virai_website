@@ -10,6 +10,7 @@ import { isPlus } from '../../lib/plus';
 import { isVerified } from '../../lib/verify';
 import { deleteOwnReview, myReviews, parseFlags } from '../../lib/reviews';
 import { profilePath } from '../../lib/site';
+import { shortName } from '../../lib/names';
 
 const user = currentUser(Astro.locals);
 const db = getDb(env.DB);
@@ -125,9 +126,9 @@ const STATUS: Record<string, { label: string; badge: string; note: string }> = {
                   <div>
                     <p class="font-serif text-xl font-extrabold text-ink-900">
                       {profile.status === 'active' && review.status === 'published' ? (
-                        <a class="hover:text-clay-600" href={profilePath(profile.slug)}>{profile.displayName}</a>
+                        <a class="hover:text-clay-600" href={profilePath(profile.slug)}>{shortName(profile.displayName)}</a>
                       ) : (
-                        profile.displayName
+                        shortName(profile.displayName)
                       )}
                     </p>
                     <p class="mono text-[0.6875rem] tracking-wide text-ink-500 uppercase">

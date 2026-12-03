@@ -7,19 +7,27 @@ import ScoreRing from '../../components/ScoreRing.astro';
 import Stars from '../../components/Stars.astro';
 import { getDb } from '../../lib/db';
 import { env } from '../../lib/env';
-import { GENDER_LABEL } from '../../lib/names';
+import { GENDER_LABEL, shortName } from '../../lib/names';
 import { isFollowing } from '../../lib/follows';
 import { isPlus } from '../../lib/plus';
-import { getProfileBySlug, listPublished, trustOf } from '../../lib/reviews';
+import { getProfileByOldSlug, getProfileBySlug, listPublished, trustOf } from '../../lib/reviews';
+import { profilePath } from '../../lib/site';
 import { CONFIDENCE_LABEL, CRITERIA, tierOf } from '../../lib/trust';
 
 const db = getDb(env.DB);
 const profile = await getProfileBySlug(db, Astro.params.slug ?? '');
 
+// Link kiểu cũ (chứa họ tên đầy đủ) chuyển sang link mới
+if (!profile) {
+  const moved = await getProfileByOldSlug(db, Astro.params.slug ?? '');
+  if (moved && moved.status === 'active') return Astro.redirect(profilePath(moved.slug), 301);
+}
+
 // Hồ sơ đã gỡ trả 404 như chưa từng có
 if (!profile || profile.status !== 'active') {
   return Astro.rewrite('/404');
 }
+const publicName = shortName(profile.displayName);
 
 const published = await listPublished(db, profile.id);
 // Ảnh đại diện: lấy từ review mới nhất có ảnh. Luôn là bản mờ, không tồn tại bản rõ.
@@ -42,7 +50,7 @@ const reportBase = `/bao-cao?ho-so=${profile.slug}`;
 ---
 
 <!-- noindex: tên người không nên xuất hiện trên công cụ tìm kiếm -->
-<SiteLayout title={`${profile.displayName} — điểm uy tín và review`} noindex>
+<SiteLayout title={`${publicName} — điểm uy tín và review`} noindex>
   <section class="section">
     <div class="container-page">
       {
@@ -78,7 +86,7 @@ const reportBase = `/bao-cao?ho-so=${profile.slug}`;
             </div>
             <div class="mt-3 flex items-center gap-5">
               <ScoreRing score={trust.score} size={108} />
-              <h1 class="min-w-0 text-4xl break-words">{profile.displayName}</h1>
+              <h1 class="min-w-0 text-4xl break-words">{publicName}</h1>
             </div>
             {
               photo && (

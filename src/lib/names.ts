@@ -49,6 +49,31 @@ export function parseName(raw: string): ParsedName | null {
   return { display, key: stripDiacritics(display).toLowerCase(), words: tokens.length };
 }
 
+/**
+ * Tên hiện ở trang công khai: tên gọi kèm chữ cái đầu của họ.
+ * "Đinh Quốc Hưng" → "Hưng Đ.". Họ tên đầy đủ chỉ dùng để khớp khi tra cứu và
+ * chỉ admin xem được, để người đọc không nhận ra một người cụ thể từ hồ sơ.
+ */
+export function shortName(display: string): string {
+  const tokens = display.trim().split(/\s+/).filter(Boolean);
+  if (tokens.length < 2) return tokens[0] ?? '';
+  return `${tokens[tokens.length - 1]} ${tokens[0]!.charAt(0)}.`;
+}
+
+/** Phần đầu của slug hồ sơ: "dinh quoc hung" → "hung-d". Không chứa họ tên đầy đủ. */
+export function slugStem(nameKey: string): string {
+  const tokens = nameKey.trim().split(/\s+/).filter(Boolean);
+  if (tokens.length < 2) return tokens[0] ?? 'ho-so';
+  return `${tokens[tokens.length - 1]}-${tokens[0]!.charAt(0)}`;
+}
+
+/** Văn bản có chứa nguyên họ tên này không (không phân biệt dấu, hoa thường, khoảng trắng). */
+export function mentionsFullName(text: string, nameKey: string): boolean {
+  if (!nameKey.includes(' ')) return false;
+  const haystack = stripDiacritics(text.normalize('NFC')).toLowerCase().replace(/[^a-z]+/g, ' ');
+  return ` ${haystack} `.includes(` ${nameKey} `);
+}
+
 /** Lập hồ sơ cần cả họ và tên (ít nhất hai từ). */
 export function isFullName(name: ParsedName): boolean {
   return name.words >= 2;

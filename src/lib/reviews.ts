@@ -14,7 +14,9 @@ import {
   cleanSchool,
   cleanWorkplace,
   isFullName,
+  mentionsFullName,
   parseName,
+  slugStem,
   schoolKey,
   workplaceKey,
 } from './names';
@@ -137,6 +139,9 @@ export function validateReview(input: ReviewInput): string | null {
 
 export type ProfileResult = { ok: true; profile: ExProfile } | { ok: false; error: string };
 
+const FULL_NAME_MESSAGE =
+  'Bài có nhắc nguyên họ tên của người được review. Trang công khai không hiện họ tên đầy đủ, nên bạn thay bằng "anh ấy", "cô ấy" hoặc tên gọi rồi gửi lại nhé.';
+
 export const PROFILE_REMOVED_MESSAGE =
   'Hồ sơ này đã được gỡ theo yêu cầu nên không nhận review mới.';
 
@@ -189,7 +194,8 @@ export async function ensureProfile(
     .insert(exProfiles)
     .values({
       id,
-      slug: `${name.key.replace(/ /g, '-')}-${shortSuffix(6)}`,
+      // Slug không chứa họ tên đầy đủ, để link hồ sơ không làm lộ tên
+      slug: `${slugStem(name.key)}-${shortSuffix(6)}`,
       displayName: name.display,
       nameKey: name.key,
       birthYear: input.birthYear,
@@ -265,6 +271,16 @@ export async function getProfileBySlug(db: DB, slug: string): Promise<ExProfile 
   return (await db.select().from(exProfiles).where(eq(exProfiles.slug, slug)).get()) ?? null;
 }
 
+/**
+ * Link hồ sơ kiểu cũ chứa họ tên đầy đủ ("dinh-quoc-hung-abc123"). Slug mới giữ
+ * nguyên 6 ký tự đuôi, nên tìm lại được hồ sơ để chuyển hướng sang link mới.
+ */
+export async function getProfileByOldSlug(db: DB, slug: string): Promise<ExProfile | null> {
+  const match = /^[a-z]+(?:-[a-z]+)+-([a-z0-9]{6})$/.exec(slug);
+  if (!match) return null;
+  return (await db.select().from(exProfiles).where(like(exProfiles.slug, `%-${match[1]}`)).get()) ?? null;
+}
+
 export interface ProfileQuery {
   name: string;
   birthYear?: number;
@@ -273,19 +289,20 @@ export interface ProfileQuery {
 }
 
 /**
- * Tìm hồ sơ theo tên, thu hẹp bằng năm sinh, quê quán, trường học.
+ * Tìm hồ sơ theo họ tên, thu hẹp bằng năm sinh, quê quán, trường học.
  *
- * Khớp theo phần đuôi của họ tên: "Minh" và "Văn Minh" đều ra "Nguyễn Văn Minh",
- * còn "Trần Minh" thì không. Trùng nguyên họ tên được xếp lên đầu.
+ * Chỉ khớp khi gõ đúng nguyên họ tên (không phân biệt dấu, hoa thường). Gõ mỗi
+ * tên gọi thì không ra gì: người tra phải biết sẵn họ tên, trang không tự liệt
+ * kê ai cả.
  */
 export async function searchProfiles(db: DB, query: ProfileQuery, limit = 30): Promise<ExProfile[]> {
   const name = parseName(query.name);
-  if (!name) return [];
+  if (!name || !isFullName(name)) return [];
 
   const conditions = [
     eq(exProfiles.status, 'active'),
     sql`${exProfiles.reviewCount} > 0`,
-    sql`(${exProfiles.nameKey} = ${name.key} or ${like(exProfiles.nameKey, `% ${name.key}`)})`,
+    eq(exProfiles.nameKey, name.key),
   ];
   if (query.birthYear) conditions.push(eq(exProfiles.birthYear, query.birthYear));
   const hometownKey = query.hometown ? cityKey(query.hometown) : '';
@@ -298,7 +315,7 @@ export async function searchProfiles(db: DB, query: ProfileQuery, limit = 30): P
     .select()
     .from(exProfiles)
     .where(and(...conditions))
-    .orderBy(sql`(${exProfiles.nameKey} = ${name.key}) desc`, desc(exProfiles.reviewCount))
+    .orderBy(desc(exProfiles.reviewCount))
     .limit(limit);
 }
 
@@ -441,6 +458,8 @@ export async function submitReview(
     }
   }
 
+  const writtenText = joinReviewText({ pros: input.pros, content: input.content });
+
   // Kiểm duyệt trước khi chạm vào hồ sơ: bài bị chặn thì không để lại dấu vết gì
   // Bài có lời lẽ công kích được AI viết lại đúng các đoạn đó; bản gốc lưu riêng
   const moderated = await moderateReview({ pros: input.pros, content: input.content }, ai, REWRITE_LIMITS);
@@ -458,6 +477,7 @@ export async function submitReview(
     const found = await getProfileBySlug(db, input.profileSlug);
     if (!found) return { ok: false, error: 'Không tìm thấy hồ sơ này.' };
     if (found.status !== 'active') return { ok: false, error: PROFILE_REMOVED_MESSAGE };
+    if (mentionsFullName(writtenText, found.nameKey)) return { ok: false, error: FULL_NAME_MESSAGE };
     profile = found;
     // Hồ sơ chưa có nơi làm việc thì bổ sung, để lần so trùng sau chính xác hơn
     const workplace = cleanWorkplace(input.workplace);
@@ -468,6 +488,9 @@ export async function submitReview(
         .where(eq(exProfiles.id, found.id));
     }
   } else {
+    // Kiểm trước khi tạo hồ sơ: bài bị trả về thì không để lại hồ sơ rỗng
+    const typed = parseName(input.name);
+    if (typed && mentionsFullName(writtenText, typed.key)) return { ok: false, error: FULL_NAME_MESSAGE };
     const ensured = await ensureProfile(db, input, user.id);
     if (!ensured.ok) return { ok: false, error: ensured.error };
     profile = ensured.profile;
