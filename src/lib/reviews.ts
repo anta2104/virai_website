@@ -18,7 +18,7 @@ import {
   schoolKey,
   workplaceKey,
 } from './names';
-import { moderate, statusFor, type Flag, type FullModeration, type ReviewStatus } from './moderation';
+import { joinReviewText, moderate, moderateReview, statusFor, type Flag, type FullModeration, type ReviewStatus } from './moderation';
 import { isValidPhoto } from './photo';
 import { isPlus } from './plus';
 import { SIMILAR_THRESHOLD, similarity } from './similar';
@@ -110,6 +110,8 @@ export function readReviewForm(form: FormData): ReviewInput {
 }
 
 /** Trả về lỗi đầu tiên của phần review (không gồm phần hồ sơ), hoặc null. */
+const REWRITE_LIMITS = { contentMin: CONTENT_MIN, contentMax: CONTENT_MAX, prosMax: PROS_MAX };
+
 export function validateReview(input: ReviewInput): string | null {
   const year = new Date().getFullYear();
   if (!RELATIONSHIPS[input.relationship]) return 'Bạn chọn giúp mối quan hệ giữa hai người.';
@@ -390,7 +392,15 @@ export async function listPublished(db: DB, profileId: string): Promise<PublicRe
 }
 
 export type SubmitResult =
-  | { ok: true; review: Review; profile: ExProfile; status: ReviewStatus; moderation: FullModeration }
+  | {
+      ok: true;
+      review: Review;
+      profile: ExProfile;
+      status: ReviewStatus;
+      moderation: FullModeration;
+      /** AI đã viết lại các đoạn công kích trước khi lưu */
+      rewritten: boolean;
+    }
   | { ok: false; error: string; moderation?: FullModeration; similar?: SimilarProfile[] };
 
 export async function submitReview(
@@ -432,7 +442,9 @@ export async function submitReview(
   }
 
   // Kiểm duyệt trước khi chạm vào hồ sơ: bài bị chặn thì không để lại dấu vết gì
-  const moderation = await moderate([input.pros, input.content].filter(Boolean).join('\n\n'), ai);
+  // Bài có lời lẽ công kích được AI viết lại đúng các đoạn đó; bản gốc lưu riêng
+  const moderated = await moderateReview({ pros: input.pros, content: input.content }, ai, REWRITE_LIMITS);
+  const { moderation } = moderated;
   if (moderation.verdict === 'block') {
     return {
       ok: false,
@@ -489,8 +501,10 @@ export async function submitReview(
     ratingLoyalty: ratings.loyalty,
     ratingCommunication: ratings.communication,
     ratingBreakup: ratings.breakup,
-    pros: input.pros,
-    content: input.content,
+    pros: moderated.text.pros,
+    content: moderated.text.content,
+    originalPros: moderated.original ? moderated.original.pros : null,
+    originalContent: moderated.original ? moderated.original.content : null,
     photo: input.photo || null,
     status,
     tone: moderation.tone,
@@ -501,7 +515,7 @@ export async function submitReview(
   if (status === 'published') await recomputeProfile(db, profile.id);
 
   const review = (await db.select().from(reviews).where(eq(reviews.id, id)).get())!;
-  return { ok: true, review, profile, status, moderation };
+  return { ok: true, review, profile, status, moderation, rewritten: Boolean(moderated.original) };
 }
 
 export interface QueueResult {
@@ -537,7 +551,11 @@ export async function processAiQueue(db: DB, ai: Ai | undefined, limit = 5): Pro
 
   const result: QueueResult = { processed: 0, published: 0, remaining: 0, stopped: false };
   for (const { review } of rows) {
-    const moderation = await moderate([review.pros, review.content].filter(Boolean).join('\n\n'), ai);
+    // Bài đã từng được viết lại thì không viết lại lần nữa, để bản gốc lưu lại luôn là lời người viết
+    const moderated = review.originalContent
+      ? { moderation: await moderate(joinReviewText(review), ai), text: review, original: null }
+      : await moderateReview({ pros: review.pros, content: review.content }, ai, REWRITE_LIMITS);
+    const { moderation } = moderated;
     if (!moderation.aiChecked) {
       result.stopped = true;
       break;
@@ -546,7 +564,20 @@ export async function processAiQueue(db: DB, ai: Ai | undefined, limit = 5): Pro
     const status: ReviewStatus = moderation.verdict === 'ok' ? 'published' : 'pending';
     await db
       .update(reviews)
-      .set({ status, tone: moderation.tone, flags: JSON.stringify(moderation.flags), aiChecked: 1 })
+      .set({
+        status,
+        tone: moderation.tone,
+        flags: JSON.stringify(moderation.flags),
+        aiChecked: 1,
+        ...(moderated.original
+          ? {
+              pros: moderated.text.pros,
+              content: moderated.text.content,
+              originalPros: moderated.original.pros,
+              originalContent: moderated.original.content,
+            }
+          : {}),
+      })
       .where(eq(reviews.id, review.id));
     result.processed++;
     if (status === 'published') {

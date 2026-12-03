@@ -182,6 +182,13 @@ export const reviews = sqliteTable(
     photo: text('photo'),
     pros: text('pros').notNull().default(''),
     content: text('content').notNull(),
+    /**
+     * Bản gốc của người viết khi AI đã viết lại các đoạn công kích (xem
+     * lib/moderation/rewrite.ts). Null = bài chưa bị viết lại. Chỉ người viết và
+     * admin xem được.
+     */
+    originalPros: text('original_pros'),
+    originalContent: text('original_content'),
 
     /** 'published' | 'pending' (chờ admin) | 'rejected' | 'hidden' */
     status: text('status').notNull().default('pending'),

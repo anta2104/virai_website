@@ -34,6 +34,7 @@ if (profile.school) facts.push(['Trường', profile.school]);
 if (GENDER_LABEL[profile.gender]) facts.push(['Giới tính', GENDER_LABEL[profile.gender]!]);
 
 const justSent = Astro.url.searchParams.get('da-gui');
+const aiEdited = Astro.url.searchParams.get('ai-sua') === '1';
 const viewer = Astro.locals.user;
 const following = viewer ? await isFollowing(db, viewer.id, profile.id) : false;
 const justFollowed = Astro.url.searchParams.get('theo-doi') === 'ok';
@@ -46,7 +47,17 @@ const reportBase = `/bao-cao?ho-so=${profile.slug}`;
     <div class="container-page">
       {
         justSent === 'dang' && (
-          <p class="alert-success mb-8">Review của bạn đã được đăng. Cảm ơn bạn đã chia sẻ một cách tử tế.</p>
+          <p class="alert-success mb-8">
+            Review của bạn đã được đăng.
+            {aiEdited ? (
+              <>
+                AI đã viết lại các đoạn có lời lẽ công kích, phần còn lại giữ nguyên. Bạn xem bản gốc hoặc xoá bài ở
+                <a class="link-quiet font-medium" href="/tai-khoan">Review của tôi</a>.
+              </>
+            ) : (
+              'Cảm ơn bạn đã chia sẻ một cách tử tế.'
+            )}
+          </p>
         )
       }
       {

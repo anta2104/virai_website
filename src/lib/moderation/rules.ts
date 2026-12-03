@@ -408,6 +408,16 @@ export function verdictOf(flags: Flag[], tone: Tone): Verdict {
   return 'ok';
 }
 
+/** Nhóm lời lẽ AI được phép viết lại. Các nhóm khác là vấn đề nội dung, người viết phải tự bỏ. */
+export const REWRITABLE = new Set<FlagCode>(['tho-tuc', 'miet-thi', 'ky-thi']);
+
+/** Có đoạn công kích cần viết lại, và không có vi phạm mức chặn nào thuộc nhóm không được viết lại. */
+export function shouldRewrite(flags: Flag[]): boolean {
+  const offensive = flags.some((flag) => REWRITABLE.has(flag.code) && flag.severity !== 'warn');
+  const hardBlock = flags.some((flag) => flag.severity === 'block' && !REWRITABLE.has(flag.code));
+  return offensive && !hardBlock;
+}
+
 export function harsherTone(a: Tone, b: Tone): Tone {
   return TONE_RANK[a] >= TONE_RANK[b] ? a : b;
 }

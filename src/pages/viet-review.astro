@@ -64,10 +64,11 @@ if (Astro.request.method === 'POST') {
   const result = await submitReview(db, env.AI, user, values);
   if (result.ok) {
     if (result.status === 'published') waitUntil(Astro.locals, notifyFollowers(db, env));
+    const edited = result.rewritten ? '&ai-sua=1' : '';
     return Astro.redirect(
       result.status === 'published'
-        ? `${profilePath(result.profile.slug)}?da-gui=dang`
-        : '/tai-khoan?da-gui=cho-duyet',
+        ? `${profilePath(result.profile.slug)}?da-gui=dang${edited}`
+        : `/tai-khoan?da-gui=cho-duyet${edited}`,
     );
   }
   error = result.error;
@@ -417,7 +418,7 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
 </SiteLayout>
 
 <script>
-  import { checkText, FLAG_META, type Flag } from '../lib/moderation/rules';
+  import { checkText, FLAG_META, shouldRewrite, type Flag } from '../lib/moderation/rules';
   import { isFullName, parseName } from '../lib/names';
   import { GRID, isValidPhoto, pixelsToHex } from '../lib/photo';
 
@@ -561,16 +562,26 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
         }),
       );
 
-      const blocked = result.verdict === 'block';
+      // Lời lẽ công kích không chặn việc gửi: AI viết lại các đoạn đó khi nhận bài
+      const rewrite = shouldRewrite(result.flags);
+      const blocked = result.verdict === 'block' && !rewrite;
       live.hidden = result.flags.length === 0;
       liveOk.hidden = result.flags.length > 0 || text.length < 40;
       liveTitle.textContent = blocked
         ? 'Bài chưa gửi được — có chỗ cần sửa'
-        : result.verdict === 'review'
+        : rewrite
+          ? 'AI sẽ viết lại các đoạn công kích khi bạn gửi'
+          : result.verdict === 'review'
           ? 'Bài sẽ phải chờ người duyệt trước khi đăng'
           : 'Vài lưu ý về giọng văn';
       if (submit) submit.disabled = blocked;
-      if (submitNote) submitNote.textContent = blocked ? 'Sửa các chỗ được đánh dấu "Phải sửa" để gửi.' : defaultNote;
+      if (submitNote) {
+        submitNote.textContent = blocked
+          ? 'Sửa các chỗ được đánh dấu "Phải sửa" để gửi.'
+          : rewrite
+            ? 'Bạn tự sửa các đoạn được đánh dấu, hoặc cứ gửi: AI chỉ viết lại đúng các đoạn đó, phần còn lại giữ nguyên.'
+            : defaultNote;
+      }
     };
 
     let timer: number | undefined;
