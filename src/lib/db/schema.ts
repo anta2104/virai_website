@@ -33,7 +33,7 @@ export const users = sqliteTable(
      * như đã xác minh (Google đã xác thực email) — xem `isVerified` ở lib/verify.ts.
      */
     emailVerifiedAt: integer('email_verified_at'),
-    /** Thời điểm nâng gói Plus (trả một lần). Null = tài khoản thường */
+    /** Gói Plus đã gỡ ngày 03/12/2026. Cột giữ lại để không mất dữ liệu cũ; code không còn đọc. */
     plusAt: integer('plus_at'),
   },
   (t) => [
@@ -176,8 +176,8 @@ export const reviews = sqliteTable(
 
     /** Điểm tốt của người kia — không bắt buộc */
     /**
-     * Ảnh đại diện đã làm mờ: lưới màu 12×12 dạng hex (xem lib/photo.ts). Ảnh gốc
-     * không bao giờ được gửi lên server. Null = không có ảnh.
+     * Ảnh đã làm mờ (lưới màu 12×12 dạng hex) của tính năng đính ảnh, đã gỡ ngày
+     * 03/12/2026 cùng gói Plus. Cột giữ lại; code không còn đọc hay hiển thị.
      */
     photo: text('photo'),
     pros: text('pros').notNull().default(''),
@@ -241,7 +241,7 @@ export const reports = sqliteTable(
   ],
 );
 
-/** Đơn nâng gói Plus, thanh toán bằng chuyển khoản (VietQR + webhook SePay). */
+/** Đơn nâng gói Plus. Gói Plus đã gỡ ngày 03/12/2026; bảng giữ lại làm sổ các đơn cũ, code không còn đọc. */
 export const plusOrders = sqliteTable(
   'plus_orders',
   {
@@ -265,7 +265,7 @@ export const plusOrders = sqliteTable(
   ],
 );
 
-/** Tài khoản Plus theo dõi một hồ sơ để nhận thư khi có review mới được đăng. */
+/** Theo dõi hồ sơ (quyền lợi Plus, đã gỡ ngày 03/12/2026). Bảng giữ lại, code không còn đọc. */
 export const profileFollows = sqliteTable(
   'profile_follows',
   {

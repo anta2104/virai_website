@@ -3,8 +3,7 @@
  *
  * Adapter Cloudflare chỉ export `fetch`, không export `scheduled`, nên Cron Trigger
  * không gọi được gì. Ta bọc entry của Astro bằng một entry nhỏ có thêm `scheduled`,
- * handler này gọi thẳng vào route /api/queue/run trong cùng Worker (hàng đợi AI
- * và thư báo review mới).
+ * handler này gọi thẳng vào route /api/queue/run trong cùng Worker (hàng đợi AI).
  */
 import { readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';

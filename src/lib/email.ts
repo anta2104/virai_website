@@ -154,31 +154,3 @@ export function verificationCodeEmail(input: {
   };
 }
 
-/** Thư báo hồ sơ đang theo dõi có review mới. Không chép nội dung review vào thư. */
-export function newReviewEmail(input: { userName: string; profileName: string; profileUrl: string }): EmailMessage {
-  const body = `
-    <p style="margin:0 0 14px;">Chào ${escapeHtml(input.userName)},</p>
-    <p style="margin:0 0 14px;">Hồ sơ <strong>${escapeHtml(input.profileName)}</strong> mà bạn theo dõi vừa có một review mới được đăng.</p>
-    <p style="margin:0 0 14px;">Review là trải nghiệm một phía của người viết. Bạn đọc với sự dè dặt nhé.</p>
-  `;
-  return {
-    to: '',
-    subject: `Hồ sơ ${input.profileName} có review mới`,
-    html: layout({
-      heading: 'Có review mới',
-      body,
-      ctaLabel: 'Xem hồ sơ',
-      ctaHref: input.profileUrl,
-      footerNote: 'Bạn nhận thư này vì đang theo dõi hồ sơ. Bỏ theo dõi ở trang Tài khoản → Hồ sơ theo dõi.',
-    }),
-    text: [
-      `Chào ${input.userName},`,
-      '',
-      `Hồ sơ ${input.profileName} mà bạn theo dõi vừa có một review mới được đăng.`,
-      `Xem tại: ${input.profileUrl}`,
-      '',
-      'Bỏ theo dõi ở trang Tài khoản → Hồ sơ theo dõi.',
-      `${site.name} — vận hành bởi ${site.company}.`,
-    ].join('\n'),
-  };
-}

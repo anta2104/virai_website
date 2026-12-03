@@ -13,17 +13,6 @@ SESSION_SECRET=doi-thanh-chuoi-ngau-nhien-that-dai
 # Bỏ trống trên production: tài khoản đăng ký bằng email không xác minh được.
 RESEND_API_KEY=
 
-# Gói Plus — tài khoản nhận tiền hiện trên mã VietQR. Bỏ trống thì trang thanh toán báo chưa cấu hình.
-# BANK_CODE là mã BIN theo chuẩn VietQR, ví dụ Vietcombank 970436, MB 970422.
-BANK_CODE=
-BANK_ACCOUNT_NUMBER=
-BANK_ACCOUNT_NAME=
-# SePay — khoá xác thực webhook biến động số dư gọi vào /api/webhook/payment
-PAYMENT_WEBHOOK_SECRET=
-# Tuỳ chọn: nguồn ảnh QR (local | sepay) và tiền tố mã đơn trong nội dung chuyển khoản
-QR_PROVIDER=local
-PAYMENT_CODE_PREFIX=SEVQR
-
 # Tuỳ chọn: cho bộ hẹn giờ gọi GET /api/queue/run (hàng đợi AI), header Authorization: Bearer <giá trị>
 QUEUE_SECRET=
 

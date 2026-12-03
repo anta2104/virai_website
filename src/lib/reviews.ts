@@ -21,8 +21,6 @@ import {
   workplaceKey,
 } from './names';
 import { joinReviewText, moderate, moderateReview, statusFor, type Flag, type FullModeration, type ReviewStatus } from './moderation';
-import { isValidPhoto } from './photo';
-import { isPlus } from './plus';
 import { SIMILAR_THRESHOLD, similarity } from './similar';
 import { isVerified } from './verify';
 import { CRITERIA, isValidRating, trustScore, type Ratings, type Tone } from './trust';
@@ -70,7 +68,6 @@ export interface ReviewInput {
   pros: string;
   content: string;
   /** Ảnh đã làm mờ ở trình duyệt (lưới màu dạng hex), rỗng nếu không đính kèm */
-  photo: string;
   /** Người viết đã xem các hồ sơ gần giống và khẳng định đây là người khác */
   confirmNew: boolean;
   /** Người viết xác nhận đây là trải nghiệm của chính mình */
@@ -105,7 +102,6 @@ export function readReviewForm(form: FormData): ReviewInput {
     ratings,
     pros: String(form.get('pros') ?? '').trim(),
     content: String(form.get('content') ?? '').trim(),
-    photo: String(form.get('photo') ?? '').trim().toLowerCase(),
     confirmNew: form.get('confirmNew') === 'yes',
     confirmed: form.get('confirmed') === 'yes',
   };
@@ -342,33 +338,20 @@ export function parseFlags(json: string): Flag[] {
 
 export interface WeightedReview {
   review: Review;
-  /** Người viết có gói Plus: bài được tính nặng hơn trong điểm uy tín */
-  plus: boolean;
 }
 
 async function publishedOf(db: DB, profileId: string): Promise<WeightedReview[]> {
   const rows = await db
-    .select({ review: reviews, plusAt: users.plusAt })
+    .select({ review: reviews })
     .from(reviews)
     .innerJoin(users, eq(users.id, reviews.userId))
     .where(and(eq(reviews.profileId, profileId), eq(reviews.status, 'published')))
     .orderBy(desc(reviews.createdAt));
-  return rows.map((row) => ({ review: row.review, plus: Boolean(row.plusAt) }));
+  return rows.map((row) => ({ review: row.review }));
 }
 
 export function trustOf(published: WeightedReview[]) {
-  return trustScore(
-    published.map(({ review, plus }) => ({ ratings: ratingsOf(review), tone: review.tone as Tone, plus })),
-  );
-}
-
-/** Tính lại điểm mọi hồ sơ mà tài khoản này có bài đang hiển thị (gọi khi tài khoản lên Plus). */
-export async function recomputeForUser(db: DB, userId: string): Promise<void> {
-  const rows = await db
-    .select({ profileId: reviews.profileId })
-    .from(reviews)
-    .where(and(eq(reviews.userId, userId), eq(reviews.status, 'published')));
-  for (const row of rows) await recomputeProfile(db, row.profileId);
+  return trustScore(published.map(({ review }) => ({ ratings: ratingsOf(review), tone: review.tone as Tone })));
 }
 
 /** Tính lại điểm và số review của hồ sơ từ các review đang hiển thị. */
@@ -386,15 +369,11 @@ export interface PublicReview {
   review: Review;
   /** Tên người viết, hoặc null nếu ẩn danh */
   authorName: string | null;
-  /** Người viết để tên và có gói Plus */
-  authorPlus: boolean;
-  /** Có gói Plus (kể cả khi ẩn danh) — chỉ dùng để tính điểm, không hiển thị */
-  plus: boolean;
 }
 
 export async function listPublished(db: DB, profileId: string): Promise<PublicReview[]> {
   const rows = await db
-    .select({ review: reviews, name: users.name, plusAt: users.plusAt })
+    .select({ review: reviews, name: users.name })
     .from(reviews)
     .innerJoin(users, eq(users.id, reviews.userId))
     .where(and(eq(reviews.profileId, profileId), eq(reviews.status, 'published')))
@@ -403,8 +382,6 @@ export async function listPublished(db: DB, profileId: string): Promise<PublicRe
   return rows.map((row) => ({
     review: row.review,
     authorName: row.review.anonymous ? null : row.name,
-    authorPlus: !row.review.anonymous && Boolean(row.plusAt),
-    plus: Boolean(row.plusAt),
   }));
 }
 
@@ -431,12 +408,6 @@ export async function submitReview(
   }
   const invalid = validateReview(input);
   if (invalid) return { ok: false, error: invalid };
-  if (input.photo) {
-    if (!isPlus(user)) return { ok: false, error: 'Đính kèm ảnh là quyền của gói Plus.' };
-    // Chỉ nhận đúng định dạng lưới màu đã làm mờ; không bao giờ nhận ảnh gốc
-    if (!isValidPhoto(input.photo)) return { ok: false, error: 'Ảnh không hợp lệ. Bạn chọn lại ảnh nhé.' };
-  }
-
   const recent = await db
     .select({ n: sql<number>`count(*)` })
     .from(reviews)
@@ -528,7 +499,6 @@ export async function submitReview(
     content: moderated.text.content,
     originalPros: moderated.original ? moderated.original.pros : null,
     originalContent: moderated.original ? moderated.original.content : null,
-    photo: input.photo || null,
     status,
     tone: moderation.tone,
     flags: JSON.stringify(moderation.flags),
@@ -560,7 +530,7 @@ export async function countAiQueue(db: DB): Promise<number> {
 
 /**
  * Hàng đợi chấm lại bằng AI. Bài vào hàng đợi khi lúc gửi AI không chạy được
- * (hết hạn mức ngày, quá tải, lỗi). Thứ tự: tài khoản Plus trước, rồi bài cũ
+ * (hết hạn mức ngày, quá tải, lỗi). Thứ tự: bài cũ
  * trước. AI vẫn chưa chạy được thì dừng ngay để không đốt request.
  */
 export async function processAiQueue(db: DB, ai: Ai | undefined, limit = 5): Promise<QueueResult> {
@@ -569,7 +539,7 @@ export async function processAiQueue(db: DB, ai: Ai | undefined, limit = 5): Pro
     .from(reviews)
     .innerJoin(users, eq(users.id, reviews.userId))
     .where(waitingForAi)
-    .orderBy(sql`${users.plusAt} is null`, asc(reviews.createdAt))
+    .orderBy(asc(reviews.createdAt))
     .limit(limit);
 
   const result: QueueResult = { processed: 0, published: 0, remaining: 0, stopped: false };

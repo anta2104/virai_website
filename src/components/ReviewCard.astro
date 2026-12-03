@@ -10,12 +10,11 @@ interface Props {
   review: Review;
   /** null = ẩn danh */
   authorName: string | null;
-  authorPlus?: boolean;
   /** Hiện nút báo cáo (trang công khai) */
   reportHref?: string;
 }
 
-const { review, authorName, authorPlus = false, reportHref } = Astro.props;
+const { review, authorName, reportHref } = Astro.props;
 const ratings = ratingsOf(review);
 const average = Math.round(reviewAverage(ratings) * 10) / 10;
 const tone = review.tone as Tone;
@@ -35,7 +34,6 @@ const context = [
       <div>
         <p class="font-medium text-ink-900">
           {authorName ?? 'Người viết ẩn danh'}
-          {authorPlus && <span class="badge ml-1 bg-clay-100 text-clay-800">Plus</span>}
         </p>
         <p class="text-xs text-ink-500">{context.join(' · ')}</p>
       </div>

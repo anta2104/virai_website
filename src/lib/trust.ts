@@ -6,8 +6,6 @@
  *    bình 5 tiêu chí.
  * 2. Review giọng gay gắt được tính nhẹ hơn (hệ số 0,6): người viết lúc đang
  *    giận thường chấm thấp hơn thực tế.
- * 2b. Review của tài khoản Plus được tính nặng hơn (hệ số 1,25). Hệ số nhân với
- *    hệ số giọng văn, nên bài Plus gay gắt (0,75) vẫn nhẹ hơn bài thường cân bằng (1).
  * 3. Trung bình có "điểm đệm" (Bayes): coi như hồ sơ nào cũng có sẵn 2 review
  *    trung tính 3 sao. Nhờ vậy một review duy nhất không kéo điểm về 0 hay 100;
  *    càng nhiều review thì điểm đệm càng mất ảnh hưởng.
@@ -30,8 +28,6 @@ export type Tone = 'can-bang' | 'gay-gat' | 'qua-da';
 
 export const PRIOR_MEAN = 3;
 export const PRIOR_WEIGHT = 2;
-/** Hệ số cho review của tài khoản Plus. Giữ nhỏ để tiền không lấn át số đông. */
-export const PLUS_WEIGHT = 1.25;
 
 const TONE_WEIGHT: Record<Tone, number> = {
   'can-bang': 1,
@@ -43,8 +39,6 @@ const TONE_WEIGHT: Record<Tone, number> = {
 export interface ScoredReview {
   ratings: Ratings;
   tone: Tone;
-  /** Người viết có gói Plus */
-  plus?: boolean;
 }
 
 export type Confidence = 'chua-co' | 'thap' | 'vua' | 'cao';
@@ -85,7 +79,7 @@ export function trustScore(reviews: ScoredReview[]): TrustResult {
   const criteriaSum = Object.fromEntries(CRITERIA.map((c) => [c.key, 0])) as Record<CriterionKey, number>;
 
   for (const review of reviews) {
-    const weight = (TONE_WEIGHT[review.tone] ?? 1) * (review.plus ? PLUS_WEIGHT : 1);
+    const weight = TONE_WEIGHT[review.tone] ?? 1;
     weightedSum += reviewAverage(review.ratings) * weight;
     weightTotal += weight;
     for (const criterion of CRITERIA) {

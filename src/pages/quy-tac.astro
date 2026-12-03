@@ -4,7 +4,7 @@ import { FLAG_META } from '../lib/moderation/rules';
 import { AUTO_HIDE_THRESHOLD } from '../lib/reports';
 import { DAILY_LIMIT } from '../lib/reviews';
 import { site } from '../lib/site';
-import { CRITERIA, PLUS_WEIGHT, PRIOR_MEAN, PRIOR_WEIGHT } from '../lib/trust';
+import { CRITERIA, PRIOR_MEAN, PRIOR_WEIGHT } from '../lib/trust';
 
 const blocked = (['tho-tuc', 'miet-thi', 'ky-thi', 'de-doa', 'thong-tin-ca-nhan', 'nhay-cam'] as const).map(
   (code) => FLAG_META[code],
@@ -85,11 +85,6 @@ const tiers = [
           Khi bạn lập hồ sơ mới mà đã có hồ sơ giống từ 80% trở lên (tên, năm sinh, quê, trường, nơi làm việc), chúng
           tôi hỏi lại để các review về cùng một người nằm chung một hồ sơ.
         </li>
-        <li>
-          Tài khoản <a class="link-quiet" href="/tai-khoan/plus">Plus</a> được đính kèm một ảnh. Ảnh bị
-          làm mờ ngay trên máy người gửi, ảnh gốc không được tải lên, và không ai xem được bản rõ, kể
-          cả người trả tiền.
-        </li>
       </ul>
 
       <h2 id="diem-uy-tin" class="mt-14 scroll-mt-24 text-3xl">Điểm uy tín tính thế nào</h2>
@@ -103,10 +98,6 @@ const tiers = [
           duy nhất không kéo điểm về 0 hay lên 100; càng nhiều review, phần đệm này càng ít ảnh hưởng.
         </li>
         <li>Bài có giọng gay gắt được tính nhẹ hơn bài cân bằng (hệ số 0,6).</li>
-        <li>
-          Bài của tài khoản Plus được tính nặng hơn một chút (hệ số {PLUS_WEIGHT.toLocaleString('vi-VN')}), vì
-          tài khoản đã thanh toán khó lập hàng loạt hơn. Bài Plus vẫn qua kiểm duyệt như mọi bài khác.
-        </li>
         <li>Trung bình được quy đổi sang thang 0 – 100. Chỉ review đang hiển thị mới được tính.</li>
       </ol>
       <table class="table-plain mt-6 max-w-md">

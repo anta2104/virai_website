@@ -1,4 +1,3 @@
-import { PLUS_WEIGHT } from '../src/lib/trust.ts';
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { confidenceOf, reviewAverage, tierOf, trustScore, type Ratings, type ScoredReview } from '../src/lib/trust.ts';
@@ -70,20 +69,4 @@ describe('phụ trợ', () => {
     assert.equal(tierOf(40).label, 'Cần cân nhắc');
     assert.equal(tierOf(39).label, 'Nhiều cảnh báo');
   });
-});
-
-it('review của tài khoản Plus kéo điểm mạnh hơn, nhưng không lấn át số đông', () => {
-  const low = { respect: 1, honesty: 1, loyalty: 1, communication: 1, breakup: 1 };
-  const high = { respect: 5, honesty: 5, loyalty: 5, communication: 5, breakup: 5 };
-  const normal = trustScore([{ ratings: low, tone: 'can-bang' }]).score!;
-  const plus = trustScore([{ ratings: low, tone: 'can-bang', plus: true }]).score!;
-  assert.ok(plus < normal);
-  assert.ok(PLUS_WEIGHT <= 1.5);
-  // Một bài Plus 1 sao không thắng được hai bài thường 5 sao
-  const mixed = trustScore([
-    { ratings: low, tone: 'can-bang', plus: true },
-    { ratings: high, tone: 'can-bang' },
-    { ratings: high, tone: 'can-bang' },
-  ]).score!;
-  assert.ok(mixed > 50);
 });

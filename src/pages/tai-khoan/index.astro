@@ -6,7 +6,6 @@ import { getDb } from '../../lib/db';
 import { env } from '../../lib/env';
 import { formatDateTime } from '../../lib/format';
 import { currentUser } from '../../lib/guards';
-import { isPlus } from '../../lib/plus';
 import { isVerified } from '../../lib/verify';
 import { deleteOwnReview, myReviews, parseFlags } from '../../lib/reviews';
 import { profilePath } from '../../lib/site';
@@ -91,18 +90,6 @@ const STATUS: Record<string, { label: string; badge: string; note: string }> = {
           )
         }
       </div>
-
-      <p class="mt-4 flex flex-wrap items-center gap-3 text-sm text-ink-700">
-        <span class="badge bg-cream-200 text-ink-900">{isPlus(user) ? 'Plus' : 'Miễn phí'}</span>
-        {isPlus(user) ? (
-          <span>
-            Đính kèm ảnh khi viết review ·
-            <a class="link-quiet" href="/tai-khoan/theo-doi">Hồ sơ theo dõi</a>
-          </span>
-        ) : (
-          <a class="link-quiet" href="/tai-khoan/plus">Nâng Plus: đính ảnh, theo dõi hồ sơ, được AI duyệt trước</a>
-        )}
-      </p>
 
       <h2 class="mt-12 text-2xl">Review của tôi</h2>
       {

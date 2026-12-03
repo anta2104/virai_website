@@ -3,7 +3,6 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 import FlagList from '../../components/FlagList.astro';
 import { getDb } from '../../lib/db';
 import { env } from '../../lib/env';
-import { notifyFollowers } from '../../lib/follows';
 import { formatDateTime } from '../../lib/format';
 import type { ReviewStatus } from '../../lib/moderation';
 import {
@@ -48,8 +47,6 @@ if (Astro.request.method === 'POST') {
   }
 }
 
-if (Astro.request.method === 'POST') await notifyFollowers(db, env);
-
 const items = await reviewsByStatus(db, view);
 const aiQueue = await countAiQueue(db);
 ---
@@ -70,7 +67,7 @@ const aiQueue = await countAiQueue(db);
   {
     aiQueue > 0 && (
       <form method="POST" class="alert-info mb-6 flex flex-wrap items-center justify-between gap-3">
-        <span>{aiQueue} bài đang chờ AI chấm (lúc gửi AI không chạy được). Bài của tài khoản Plus được chấm trước.</span>
+        <span>{aiQueue} bài đang chờ AI chấm (lúc gửi AI không chạy được).</span>
         <button class="btn-primary btn-sm" name="action" value="run-queue">Cho AI chấm 5 bài</button>
       </form>
     )

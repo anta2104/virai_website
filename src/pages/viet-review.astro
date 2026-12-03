@@ -3,11 +3,9 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 import FlagList from '../components/FlagList.astro';
 import Icon from '../components/Icon.astro';
 import { getDb } from '../lib/db';
-import { isPlus } from '../lib/plus';
 import { isVerified } from '../lib/verify';
 import type { ExProfile } from '../lib/db/schema';
-import { env, waitUntil } from '../lib/env';
-import { notifyFollowers } from '../lib/follows';
+import { env } from '../lib/env';
 import { currentUser } from '../lib/guards';
 import type { Flag } from '../lib/moderation/rules';
 import { CITY_SUGGESTIONS, shortName } from '../lib/names';
@@ -54,7 +52,6 @@ let values: ReviewInput = {
   ratings: {},
   pros: '',
   content: '',
-  photo: '',
   confirmNew: false,
   confirmed: false,
 };
@@ -63,7 +60,6 @@ if (Astro.request.method === 'POST') {
   values = readReviewForm(await Astro.request.formData());
   const result = await submitReview(db, env.AI, user, values);
   if (result.ok) {
-    if (result.status === 'published') waitUntil(Astro.locals, notifyFollowers(db, env));
     const edited = result.rewritten ? '&ai-sua=1' : '';
     return Astro.redirect(
       result.status === 'published'
@@ -87,7 +83,6 @@ if (values.profileSlug) {
   }
 }
 
-const plus = isPlus(user);
 const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất tốt'];
 ---
 
@@ -367,40 +362,6 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
           </p>
         </fieldset>
 
-        <!-- ── Ảnh đại diện (gói Plus) ── -->
-        <fieldset class="card-flat p-5 sm:p-6">
-          <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">
-            6. Ảnh đại diện <span class="font-sans text-sm font-normal text-ink-500">(tuỳ chọn · gói Plus)</span>
-          </legend>
-          {
-            plus ? (
-              <div class="clear-both" data-photo>
-                <input type="hidden" name="photo" value={values.photo} data-photo-value />
-                <div class="flex flex-wrap items-center gap-5">
-                  <div class="h-24 w-24 shrink-0 overflow-hidden rounded-full border-[1.5px] border-ink-900 bg-cream-200">
-                    <canvas width="12" height="12" class="h-full w-full scale-125 blur-[6px]" data-photo-preview hidden />
-                  </div>
-                  <div class="min-w-0 flex-1">
-                    {/* Không có thuộc tính name: file gốc không bao giờ nằm trong form gửi đi */}
-                    <input class="block w-full text-sm text-ink-700 file:mr-3 file:rounded-lg file:border-[1.5px] file:border-ink-900 file:bg-paper file:px-3.5 file:py-1.5 file:text-xs file:font-semibold file:text-ink-900" type="file" accept="image/*" data-photo-file aria-label="Chọn ảnh đại diện" />
-                    <button type="button" class="btn-ghost btn-sm mt-2" data-photo-clear hidden>Bỏ ảnh</button>
-                    <p class="hint" data-photo-note>
-                      Ảnh được làm mờ ngay trên máy bạn, ảnh gốc không được gửi lên. Trên trang, ảnh luôn mờ
-                      như hình bên với tất cả mọi người.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            ) : (
-              <p class="clear-both flex flex-wrap items-center gap-3 text-sm text-ink-700">
-                <Icon name="lock" size={18} class="shrink-0 text-clay-600" />
-                <span class="min-w-0 flex-1">Đính kèm một ảnh (luôn hiển thị ở dạng làm mờ) là quyền của gói Plus.</span>
-                <a href="/tai-khoan/plus" class="btn-secondary btn-sm" target="_blank" rel="noopener">Xem gói Plus</a>
-              </p>
-            )
-          }
-        </fieldset>
-
         <label class="flex cursor-pointer items-start gap-3 text-sm text-ink-700">
           <input class="mt-1 accent-clay-600" type="checkbox" name="confirmed" value="yes" required checked={values.confirmed} />
           <span>
@@ -420,73 +381,10 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
 
 <script>
   import { checkText, FLAG_META, shouldRewrite, type Flag } from '../lib/moderation/rules';
-  import { isFullName, parseName } from '../lib/names';
-  import { GRID, isValidPhoto, pixelsToHex } from '../lib/photo';
+  import { isFullName, parseName, shortName } from '../lib/names';
 
   const form = document.querySelector<HTMLFormElement>('[data-review-form]');
 
-  // ── Ảnh đại diện: thu về lưới màu 12×12 ngay trong trình duyệt ──
-  const photoBox = document.querySelector<HTMLElement>('[data-photo]');
-  if (photoBox) {
-    const value = photoBox.querySelector<HTMLInputElement>('[data-photo-value]')!;
-    const file = photoBox.querySelector<HTMLInputElement>('[data-photo-file]')!;
-    const preview = photoBox.querySelector<HTMLCanvasElement>('[data-photo-preview]')!;
-    const clear = photoBox.querySelector<HTMLButtonElement>('[data-photo-clear]')!;
-    const note = photoBox.querySelector<HTMLElement>('[data-photo-note]')!;
-    const context = preview.getContext('2d', { willReadFrequently: true })!;
-    const defaultNote = note.textContent ?? '';
-
-    const show = (on: boolean) => {
-      preview.hidden = !on;
-      clear.hidden = !on;
-    };
-
-    // Vẽ lại ảnh mờ khi form trả về kèm lỗi
-    if (isValidPhoto(value.value)) {
-      const pixels = context.createImageData(GRID, GRID);
-      for (let i = 0; i < GRID * GRID; i++) {
-        pixels.data[i * 4] = parseInt(value.value.slice(i * 6, i * 6 + 2), 16);
-        pixels.data[i * 4 + 1] = parseInt(value.value.slice(i * 6 + 2, i * 6 + 4), 16);
-        pixels.data[i * 4 + 2] = parseInt(value.value.slice(i * 6 + 4, i * 6 + 6), 16);
-        pixels.data[i * 4 + 3] = 255;
-      }
-      context.putImageData(pixels, 0, 0);
-      show(true);
-    } else {
-      value.value = '';
-    }
-
-    file.addEventListener('change', async () => {
-      const picked = file.files?.[0];
-      if (!picked) return;
-      try {
-        const bitmap = await createImageBitmap(picked);
-        // Cắt vuông ở giữa rồi thu nhỏ
-        const side = Math.min(bitmap.width, bitmap.height);
-        context.fillStyle = '#ffffff';
-        context.fillRect(0, 0, GRID, GRID);
-        context.imageSmoothingEnabled = true;
-        context.imageSmoothingQuality = 'high';
-        context.drawImage(bitmap, (bitmap.width - side) / 2, (bitmap.height - side) / 2, side, side, 0, 0, GRID, GRID);
-        bitmap.close();
-        value.value = pixelsToHex(context.getImageData(0, 0, GRID, GRID).data);
-        note.textContent = defaultNote;
-        show(true);
-      } catch {
-        value.value = '';
-        show(false);
-        note.textContent = 'Không đọc được ảnh này. Bạn thử ảnh JPG hoặc PNG khác nhé.';
-      }
-      // Xoá file khỏi ô chọn: chỉ giữ lại bản đã làm mờ
-      file.value = '';
-    });
-
-    clear.addEventListener('click', () => {
-      value.value = '';
-      context.clearRect(0, 0, GRID, GRID);
-      show(false);
-    });
-  }
   if (form) {
     // ── Xem trước tên sẽ được lưu ──
     const nameInput = form.querySelector<HTMLInputElement>('[data-name-input]');
@@ -500,7 +398,7 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
         : !name
           ? 'Tên chỉ gồm chữ cái.'
           : isFullName(name)
-            ? `Sẽ hiển thị là: ${name.display}`
+            ? `Trang công khai sẽ hiện: ${shortName(name.display)}`
             : 'Cần cả họ và tên.';
     };
     nameInput?.addEventListener('input', showName);

@@ -6,7 +6,6 @@
 import type { APIRoute } from 'astro';
 import { getDb } from '../../../lib/db';
 import { env } from '../../../lib/env';
-import { notifyFollowers } from '../../../lib/follows';
 import { processAiQueue } from '../../../lib/reviews';
 
 export const prerender = false;
@@ -24,6 +23,5 @@ export const GET: APIRoute = async ({ request }) => {
   if (!secret || !sameSecret(given, secret)) return new Response('Unauthorized', { status: 401 });
   const db = getDb(env.DB);
   const result = await processAiQueue(db, env.AI, 5);
-  const emailed = await notifyFollowers(db, env);
-  return Response.json({ ...result, emailed });
+  return Response.json(result);
 };

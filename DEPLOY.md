@@ -17,22 +17,12 @@ Variables and Secrets.
 | `ADMIN_EMAIL` | Có | Email này đăng ký sẽ thành admin |
 | `RESEND_API_KEY` | Có | Email mã xác minh và đặt lại mật khẩu |
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Không | Đăng nhập bằng Google |
-| `BANK_CODE`, `BANK_ACCOUNT_NUMBER`, `BANK_ACCOUNT_NAME` | Có nếu bán Plus | Tài khoản nhận tiền trên mã VietQR |
-| `PAYMENT_WEBHOOK_SECRET` | Có nếu bán Plus | Xác thực webhook SePay ở `/api/webhook/payment` |
-| `QR_PROVIDER`, `PAYMENT_CODE_PREFIX` | Không | Nguồn ảnh QR (`local`/`sepay`), tiền tố mã đơn (mặc định theo SePay) |
 | `QUEUE_SECRET` | Không | Khoá riêng cho `/api/queue/run`; không đặt thì dùng `SESSION_SECRET` |
 
-Secret của sản phẩm cũ (`CRON_SECRET`, `TIKTOK_PROVIDER`, `APIFY_TOKEN`, `IMAGE_PROVIDER`) không còn
-được đọc; có thể xoá.
-
-## Gói Plus (30.000đ, trả một lần)
-
-Plus cho phép đính kèm một ảnh vào review. Ảnh được trình duyệt thu về lưới màu 12×12 trước khi
-gửi; máy chủ chỉ nhận đúng định dạng đó (`src/lib/photo.ts`), không lưu ảnh gốc, nên không có bản
-rõ để hiển thị cho bất kỳ ai.
-
-Thanh toán: `/tai-khoan/plus` tạo đơn → trang QR → SePay gọi webhook → `users.plus_at` được ghi.
-Tiền vào mà webhook không khớp thì xác nhận tay ở `/admin/don-hang`.
+Các secret sau không còn được đọc; có thể xoá khỏi Worker: của sản phẩm cũ (`CRON_SECRET`,
+`TIKTOK_PROVIDER`, `APIFY_TOKEN`, `IMAGE_PROVIDER`) và của gói Plus đã gỡ (`BANK_CODE`,
+`BANK_ACCOUNT_NUMBER`, `BANK_ACCOUNT_NAME`, `PAYMENT_WEBHOOK_SECRET`, `QR_PROVIDER`,
+`PAYMENT_CODE_PREFIX`).
 
 ## Email xác minh (OTP)
 
@@ -48,8 +38,8 @@ cảnh báo khi thiếu.
 Lớp kiểm duyệt AI dùng binding `AI` trong `wrangler.jsonc`. Nếu AI lỗi hoặc quá 15 giây, bài không
 bị chặn oan mà chuyển sang hàng chờ duyệt ở `/admin/kiem-duyet`.
 
-Các bài đó nằm trong hàng đợi AI (`processAiQueue` trong `src/lib/reviews.ts`): bài của tài khoản
-Plus được chấm trước, rồi tới bài cũ nhất. Cron Trigger của Worker tự chạy hàng đợi mỗi 10
+Các bài đó nằm trong hàng đợi AI (`processAiQueue` trong `src/lib/reviews.ts`): bài cũ nhất được
+chấm trước. Cron Trigger của Worker tự chạy hàng đợi mỗi 10
 phút (`triggers.crons` trong `wrangler.jsonc`, handler gắn bởi `scripts/postbuild.mjs`); nút ở
 `/admin/kiem-duyet` để chạy ngay không cần chờ.
 
@@ -71,7 +61,6 @@ tác thanh toán trong dashboard Cloudflare, code không tự làm được.
 
 - `/admin/kiem-duyet` — duyệt hoặc từ chối bài đang chờ.
 - `/admin/bao-cao` — xử lý báo cáo; yêu cầu gỡ hồ sơ nằm trên cùng.
-- `/admin/don-hang` — đơn Plus; xác nhận tay khi tiền đã vào mà đơn chưa tự chuyển trạng thái.
 
 ## Dữ liệu của sản phẩm cũ
 

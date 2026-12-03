@@ -2,14 +2,11 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import Icon from '../../components/Icon.astro';
 import ReviewCard from '../../components/ReviewCard.astro';
-import BlurAvatar from '../../components/BlurAvatar.astro';
 import ScoreRing from '../../components/ScoreRing.astro';
 import Stars from '../../components/Stars.astro';
 import { getDb } from '../../lib/db';
 import { env } from '../../lib/env';
 import { GENDER_LABEL, shortName } from '../../lib/names';
-import { isFollowing } from '../../lib/follows';
-import { isPlus } from '../../lib/plus';
 import { getProfileByOldSlug, getProfileBySlug, listPublished, trustOf } from '../../lib/reviews';
 import { profilePath } from '../../lib/site';
 import { CONFIDENCE_LABEL, CRITERIA, tierOf } from '../../lib/trust';
@@ -30,8 +27,6 @@ if (!profile || profile.status !== 'active') {
 const publicName = shortName(profile.displayName);
 
 const published = await listPublished(db, profile.id);
-// Ảnh đại diện: lấy từ review mới nhất có ảnh. Luôn là bản mờ, không tồn tại bản rõ.
-const photo = published.find((item) => item.review.photo)?.review.photo ?? null;
 const trust = trustOf(published);
 const tier = tierOf(trust.score);
 const facts: Array<[string, string]> = [
@@ -44,8 +39,6 @@ if (GENDER_LABEL[profile.gender]) facts.push(['Giới tính', GENDER_LABEL[profi
 const justSent = Astro.url.searchParams.get('da-gui');
 const aiEdited = Astro.url.searchParams.get('ai-sua') === '1';
 const viewer = Astro.locals.user;
-const following = viewer ? await isFollowing(db, viewer.id, profile.id) : false;
-const justFollowed = Astro.url.searchParams.get('theo-doi') === 'ok';
 const reportBase = `/bao-cao?ho-so=${profile.slug}`;
 ---
 
@@ -88,17 +81,6 @@ const reportBase = `/bao-cao?ho-so=${profile.slug}`;
               <ScoreRing score={trust.score} size={108} />
               <h1 class="min-w-0 text-4xl break-words">{publicName}</h1>
             </div>
-            {
-              photo && (
-                <div class="mt-5 flex items-center gap-4 border-t border-dashed border-ink-900/40 pt-4">
-                  <BlurAvatar photo={photo} size={72} />
-                  <p class="text-xs text-ink-500">
-                    Ảnh do người viết review đính kèm, đã làm mờ từ lúc gửi. Trang không lưu và không ai xem
-                    được bản rõ.
-                  </p>
-                </div>
-              )
-            }
 
             <dl class="mt-5 space-y-1.5 border-t border-dashed border-ink-900/40 pt-4 text-sm">
               {facts.map(([label, value]) => (
@@ -137,22 +119,6 @@ const reportBase = `/bao-cao?ho-so=${profile.slug}`;
               <Icon name="pencil" size={16} />
               Viết review về người này
             </a>
-            {
-              viewer && isPlus(viewer) ? (
-                <form method="POST" action="/tai-khoan/theo-doi" class="mt-3">
-                  <input type="hidden" name="slug" value={profile.slug} />
-                  <button class="btn-secondary w-full" name="action" value={following ? 'unfollow' : 'follow'}>
-                    {following ? 'Đang theo dõi · Bỏ theo dõi' : 'Theo dõi hồ sơ này'}
-                  </button>
-                  {justFollowed && <p class="hint">Bạn sẽ nhận thư khi hồ sơ có review mới.</p>}
-                </form>
-              ) : (
-                <a href="/tai-khoan/plus" class="btn-secondary mt-3 w-full">
-                  <Icon name="lock" size={16} />
-                  Theo dõi hồ sơ · Plus
-                </a>
-              )
-            }
           </div>
 
           <div class="rounded-2xl border border-ink-900/40 bg-cream-100 p-5 text-sm text-ink-700">
@@ -188,7 +154,6 @@ const reportBase = `/bao-cao?ho-so=${profile.slug}`;
                 <ReviewCard
                   review={item.review}
                   authorName={item.authorName}
-                  authorPlus={item.authorPlus}
                   reportHref={`${reportBase}&review=${item.review.id}`}
                 />
               ))

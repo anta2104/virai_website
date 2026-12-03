@@ -25,13 +25,7 @@ Astro 6 (SSR) trên Cloudflare Workers · D1 (Drizzle) · Workers AI · Tailwind
 - **Chống hồ sơ trùng** (`src/lib/similar.ts`): khi lập hồ sơ mới, hồ sơ có sẵn giống từ 80% (tên
   45%, năm sinh 20%, quê 20%, trường 10%, nơi làm việc 15%; nơi làm việc chỉ dùng để so trùng,
   không hiển thị công khai) được đưa ra hỏi "có phải người này không?".
-- **Ảnh luôn mờ + gói Plus** (`src/lib/photo.ts`, `src/lib/plus.ts`): tài khoản Plus (30.000đ, trả
-  một lần qua VietQR/SePay) được đính kèm một ảnh. Trình duyệt thu ảnh về lưới màu 12×12 rồi mới
-  gửi; máy chủ không nhận ảnh gốc, nên không có bản rõ cho bất kỳ ai, kể cả người trả tiền.
-- **Quyền lợi Plus khác**: theo dõi tới 20 hồ sơ và nhận thư khi có review mới (`src/lib/follows.ts`),
-  review có hệ số 1,25 trong điểm uy tín (`PLUS_WEIGHT` trong `src/lib/trust.ts`), nhãn Plus cạnh tên.
-- **Hàng đợi AI ưu tiên Plus** (`processAiQueue`): bài gửi lúc AI không chạy được sẽ chờ chấm lại,
-  bài của tài khoản Plus đi trước.
+- **Hàng đợi AI** (`processAiQueue`): bài gửi lúc AI không chạy được sẽ chờ chấm lại, bài cũ đi trước.
 - **Kiểm duyệt hai lớp** (`src/lib/moderation/`):
   - `rules.ts` — từ khoá và mẫu câu, chạy cả ở trình duyệt (báo ngay khi gõ) lẫn server.
   - `ai.ts` — Workers AI, bắt miệt thị không dùng từ cấm, mỉa mai, chỉ trích quá đà.
