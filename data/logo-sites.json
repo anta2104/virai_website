@@ -870,5 +870,13 @@
   "host": "ptemagic.com.vn",
   "url": "https://ptemagic.com.vn/",
   "evidence": "Official PTE MAGIC site lists Hà Nội branch 'Số 19, Ngách 3, Ngõ 99 Nguyễn Chí Thanh' — exact match to input address."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ American Study",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "americanstudy.edu.vn",
+  "url": "https://americanstudy.edu.vn/",
+  "evidence": "Fetched site footer lists Số 9 Vũ Phạm Hàm, Yên Hòa and hotline 0964 102 268, matching input address and phone."
  }
 ]

@@ -5,6 +5,12 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
+ "americanstudy.edu.vn": {
+  "image": "https://americanstudy.edu.vn/wp-content/uploads/2019/11/cropped-LOGOAMERICANSTUDY-final-new-180x180.jpg",
+  "page": "https://americanstudy.edu.vn/",
+  "kind": "touch-icon",
+  "found": "tìm theo tên"
+ },
  "aplus.ac.vn": {
   "image": "https://aplus.ac.vn/wp-content/uploads/2023/07/logo2.png",
   "page": "https://aplus.ac.vn/",
