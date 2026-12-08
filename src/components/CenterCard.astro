@@ -1,46 +1,65 @@
 ---
-import ScoreRing from './ScoreRing.astro';
+import Icon from './Icon.astro';
+import Stars from './Stars.astro';
 import type { Center } from '../lib/db/schema';
-import { CATEGORIES, centerPath, centerPlace, isCategory } from '../lib/centers';
-import { tierOf } from '../lib/trust';
+import { CATEGORIES, centerPath, isCategory } from '../lib/centers';
+import { starsOf, tierOf } from '../lib/trust';
 
 interface Props {
   center: Center;
-  /** Ẩn nhãn ngành khi cả danh sách cùng một ngành */
+  /** Ẩn dòng ngành khi cả danh sách cùng một ngành */
   hideCategory?: boolean;
 }
 
 const { center, hideCategory = false } = Astro.props;
+const stars = starsOf(center.score);
 const tier = tierOf(center.score);
-const category = isCategory(center.category) ? CATEGORIES[center.category].short : '';
+const category = isCategory(center.category) ? CATEGORIES[center.category] : null;
+const icon = { 'lai-xe': 'car', 'tieng-anh': 'chat', 'day-nghe': 'wrench' }[center.category] ?? 'grid';
+const tint =
+  { 'lai-xe': 'bg-clay-50 text-clay-600', 'tieng-anh': 'bg-sage-100 text-sage-700', 'day-nghe': 'bg-amber-50 text-amber-700' }[
+    center.category
+  ] ?? 'bg-cream-100 text-ink-700';
 ---
 
-<a
-  href={centerPath(center.slug)}
-  class="card-flat group flex items-start gap-4 p-4 transition hover:border-ink-900 hover:shadow-[4px_4px_0_0_var(--color-ink-900)]"
->
-  <ScoreRing score={center.score} size={64} />
-  <div class="min-w-0 flex-1">
-    <p class="mono truncate text-[0.6875rem] tracking-[0.12em] text-clay-600 uppercase">
-      {!hideCategory && category && `${category} · `}{centerPlace(center)}
-    </p>
-    <p class="mt-0.5 line-clamp-2 font-serif text-lg leading-snug font-extrabold text-ink-900 group-hover:text-clay-600">
-      {center.brand}
-    </p>
-    {center.branchName && <p class="truncate text-sm font-medium text-ink-700">{center.branchName}</p>}
-    <p class="mt-0.5 line-clamp-2 text-sm text-ink-500">{center.address}</p>
-    <p class="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-500">
+<a href={centerPath(center.slug)} class="group flex items-start gap-4 px-1 py-5 sm:px-3">
+  <span class:list={['flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl sm:h-[4.5rem] sm:w-[4.5rem]', tint]}>
+    <Icon name={icon as 'car'} size={30} weight={1.6} />
+  </span>
+  <span class="min-w-0 flex-1">
+    <span class="block text-[1.0625rem] leading-snug font-bold text-ink-900 group-hover:text-clay-600">
+      {center.brand}{center.branchName && <span class="font-medium text-ink-500"> · {center.branchName}</span>}
+    </span>
+    <span class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
       {
-        center.reviewCount > 0 ? (
+        stars !== null ? (
           <>
+            <Stars value={stars} size={17} />
+            <span class="font-semibold text-ink-900">{stars.toLocaleString('vi-VN')} sao</span>
+            <span class="h-4 w-px bg-cream-300" />
+            <span class="text-ink-700">{center.reviewCount} review</span>
             <span class:list={['badge', tier.badge]}>{tier.label}</span>
-            <span>{center.reviewCount} review</span>
           </>
         ) : (
-          <span class="badge bg-cream-200 text-ink-700">Chưa có review</span>
+          <>
+            <Stars value={0} size={17} />
+            <span class="text-ink-500">Chưa có review</span>
+          </>
         )
       }
-      {center.licenseNumber && <span class="badge bg-sage-100 text-sage-700">Có trong danh sách cấp phép</span>}
-    </p>
-  </div>
+    </span>
+    {
+      !hideCategory && category && (
+        <span class="mt-1.5 flex items-center gap-2 text-sm text-ink-700">
+          <Icon name="grid" size={16} class="shrink-0 text-ink-500" />
+          {category.short}
+          {center.licenseNumber && <span class="badge bg-sage-100 text-sage-700">Có giấy phép trong nguồn</span>}
+        </span>
+      )
+    }
+    <span class="mt-1 flex items-start gap-2 text-sm text-ink-700">
+      <Icon name="pin" size={16} class="mt-0.5 shrink-0 text-ink-500" />
+      <span class="line-clamp-2">{center.address}</span>
+    </span>
+  </span>
 </a>

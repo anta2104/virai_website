@@ -17,7 +17,7 @@ const links = [
 const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
-<header class="sticky top-0 z-40 border-b-[1.5px] border-ink-900 bg-cream-50">
+<header class="sticky top-0 z-40 border-b border-cream-200 bg-paper/95 backdrop-blur">
   <div class="container-page flex items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
     <a href="/" class="flex min-w-0 items-baseline gap-2.5">
       <span class="font-serif text-2xl leading-none font-black tracking-tight text-ink-900 italic">
@@ -75,7 +75,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
       <!-- Nút mở menu — chỉ hiện trên màn hình hẹp, nơi nav ngang bị ẩn -->
       <button
         type="button"
-        class="group flex h-9 w-9 items-center justify-center rounded-lg border-[1.5px] border-ink-900 text-ink-900 md:hidden"
+        class="group flex h-9 w-9 items-center justify-center rounded-lg border border-cream-300 text-ink-900 md:hidden"
         aria-expanded="false"
         aria-controls="menu-di-dong"
         aria-label="Mở menu"
@@ -91,7 +91,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
   </div>
 
   <!-- Menu di động: xổ xuống ngay dưới thanh, đóng khi bấm ra ngoài hoặc Esc -->
-  <div id="menu-di-dong" class="border-t border-ink-900 md:hidden" hidden>
+  <div id="menu-di-dong" class="border-t border-cream-300 md:hidden" hidden>
     <nav class="container-page px-4 py-2 sm:px-6" aria-label="Điều hướng chính (di động)">
       <ul class="divide-y divide-cream-300">
         {

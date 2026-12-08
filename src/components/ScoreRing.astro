@@ -16,7 +16,7 @@ const label = score === null ? 'Chưa có điểm uy tín' : `Điểm uy tín ${
 
 <div class="relative shrink-0" style={`width:${size}px;height:${size}px`} role="img" aria-label={label}>
   <svg viewBox="0 0 120 120" width={size} height={size} class="-rotate-90">
-    <circle cx="60" cy="60" r={radius} fill="none" stroke="#e4dac6" stroke-width="9"></circle>
+    <circle cx="60" cy="60" r={radius} fill="none" stroke="#e3e6f0" stroke-width="9"></circle>
     {
       score !== null && (
         <circle
@@ -26,7 +26,7 @@ const label = score === null ? 'Chưa có điểm uy tín' : `Điểm uy tín ${
           fill="none"
           stroke={tier.stroke}
           stroke-width="9"
-          stroke-linecap="butt"
+          stroke-linecap="round"
           stroke-dasharray={`${filled} ${circumference}`}
         />
       )

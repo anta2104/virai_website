@@ -124,7 +124,7 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
         <!-- ── Cơ sở ── -->
         <fieldset class="card-flat p-5 sm:p-6">
           <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">1. Cơ sở bạn đã học</legend>
-          <div class="clear-both rounded-lg border-[1.5px] border-ink-900 bg-cream-100 p-4">
+          <div class="clear-both rounded-lg border border-cream-300 bg-cream-100 p-4">
             <p class="mono text-[0.6875rem] tracking-[0.14em] text-clay-600 uppercase">{category?.short} · {centerPlace(center)}</p>
             <p class="mt-1 font-serif text-xl font-extrabold text-ink-900">{centerTitle(center)}</p>
             <p class="mt-1 text-sm text-ink-700">{center.address}</p>
@@ -185,7 +185,7 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
                           required
                           checked={values.ratings[criterion.key] === score}
                         />
-                        <span class="flex h-10 w-10 items-center justify-center rounded-full border-[1.5px] border-ink-900 bg-paper text-sm font-semibold text-ink-900 transition peer-checked:border-clay-500 peer-checked:bg-clay-500 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-clay-500 hover:border-clay-300">
+                        <span class="flex h-10 w-10 items-center justify-center rounded-full border border-cream-300 bg-paper text-sm font-semibold text-ink-900 transition peer-checked:border-clay-500 peer-checked:bg-clay-500 peer-checked:text-white peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-clay-500 hover:border-clay-300">
                           {score}
                           <span class="sr-only"> – {RATING_WORDS[score - 1]}</span>
                         </span>
@@ -248,14 +248,14 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
         <fieldset class="card-flat p-5 sm:p-6">
           <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">5. Hiển thị tên bạn</legend>
           <div class="clear-both grid gap-3 sm:grid-cols-2">
-            <label class="flex cursor-pointer gap-3 rounded-lg border-[1.5px] border-ink-900/40 p-4 transition has-checked:border-ink-900 has-checked:bg-clay-50">
+            <label class="flex cursor-pointer gap-3 rounded-lg border border-cream-300 p-4 transition has-checked:border-cream-300 has-checked:bg-clay-50">
               <input class="mt-1 accent-clay-600" type="radio" name="anonymous" value="yes" checked={values.anonymous} />
               <span>
                 <span class="block font-medium text-ink-900">Ẩn danh</span>
                 <span class="block text-sm text-ink-500">Trang công khai hiện "Người viết ẩn danh".</span>
               </span>
             </label>
-            <label class="flex cursor-pointer gap-3 rounded-lg border-[1.5px] border-ink-900/40 p-4 transition has-checked:border-ink-900 has-checked:bg-clay-50">
+            <label class="flex cursor-pointer gap-3 rounded-lg border border-cream-300 p-4 transition has-checked:border-cream-300 has-checked:bg-clay-50">
               <input class="mt-1 accent-clay-600" type="radio" name="anonymous" value="no" checked={!values.anonymous} />
               <span>
                 <span class="block font-medium text-ink-900">Để tên: {shortName(user.name)}</span>

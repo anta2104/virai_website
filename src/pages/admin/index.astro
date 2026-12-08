@@ -31,7 +31,7 @@ const mailReady = Boolean(env.RESEND_API_KEY?.trim());
   <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
     {
       tiles.map((tile) => (
-        <a href={tile.href} class:list={['card-flat block p-5 transition hover:border-ink-900', tile.urgent && 'border-clay-500 bg-clay-50']}>
+        <a href={tile.href} class:list={['card-flat block p-5 transition hover:border-cream-300', tile.urgent && 'border-clay-500 bg-clay-50']}>
           <p class="mono text-[0.6875rem] tracking-wide text-ink-500 uppercase">{tile.label}</p>
           <p class="mt-2 font-serif text-4xl font-black text-ink-900">{tile.value.toLocaleString('vi-VN')}</p>
         </a>

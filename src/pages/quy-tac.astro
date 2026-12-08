@@ -47,10 +47,10 @@ const tiers = [
         lại. Bản đã sửa phải qua kiểm duyệt lần nữa mới được đăng. Bạn xem lại bản gốc của mình ở trang Tài khoản và
         xoá bài bất kỳ lúc nào. Khi AI không viết lại được thì bài bị trả về để bạn tự sửa.
       </p>
-      <dl class="mt-5 border-t-[1.5px] border-ink-900">
+      <dl class="mt-5 border-t border-cream-300">
         {
           blocked.map((item) => (
-            <div class="grid gap-1 border-b border-ink-900/25 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
+            <div class="grid gap-1 border-b border-cream-300 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
               <dt class="font-semibold text-ink-900">{item.label}</dt>
               <dd class="text-ink-700">{item.advice}</dd>
             </div>
@@ -59,10 +59,10 @@ const tiers = [
       </dl>
 
       <h2 class="mt-14 text-3xl">Phải chờ người duyệt</h2>
-      <dl class="mt-5 border-t-[1.5px] border-ink-900">
+      <dl class="mt-5 border-t border-cream-300">
         {
           queued.map((item) => (
-            <div class="grid gap-1 border-b border-ink-900/25 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
+            <div class="grid gap-1 border-b border-cream-300 py-4 sm:grid-cols-[16rem_1fr] sm:gap-6">
               <dt class="font-semibold text-ink-900">{item.label}</dt>
               <dd class="text-ink-700">{item.advice}</dd>
             </div>

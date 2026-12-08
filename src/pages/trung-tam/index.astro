@@ -57,8 +57,8 @@ const categoryLabel = isCategory(category) ? CATEGORIES[category].label : 'Trung
 const cityLabel = isCity(city) ? CITIES[city] : 'TP. Hồ Chí Minh và Hà Nội';
 const heading = `${categoryLabel} tại ${district ? `${district}, ` : ''}${cityLabel}`;
 const chip = (active: boolean) => [
-  'rounded-full border-[1.5px] px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition',
-  active ? 'border-ink-900 bg-ink-900 text-cream-50' : 'border-ink-900/30 bg-paper text-ink-700 hover:border-ink-900',
+  'rounded-full border px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition',
+  active ? 'border-clay-500 bg-clay-500 text-white' : 'border-cream-300 bg-paper text-ink-700 hover:border-clay-300 hover:text-clay-600',
 ];
 ---
 
@@ -67,7 +67,7 @@ const chip = (active: boolean) => [
   description={`Review của học viên về ${categoryLabel.toLowerCase()} tại ${cityLabel}: chất lượng dạy, học phí thực trả, có đúng cam kết không.`}
   noindex={Boolean(q) || result.page > 1}
 >
-  <section class="border-b-[1.5px] border-ink-900 bg-cream-100 px-4 py-8 sm:px-6 lg:px-8">
+  <section class="border-b border-cream-300 bg-cream-100 px-4 py-8 sm:px-6 lg:px-8">
     <div class="container-page">
       <p class="eyebrow">Tra cứu</p>
       <h1 class="mt-2 text-3xl sm:text-4xl">{heading}</h1>
@@ -145,13 +145,15 @@ const chip = (active: boolean) => [
         )
       }
 
-      <div class="mt-6 grid gap-4 md:grid-cols-2">
-        {result.rows.map((center) => <CenterCard center={center} hideCategory={Boolean(category)} />)}
-      </div>
+      {result.rows.length > 0 && (
+        <div class="card mt-6 divide-y divide-cream-200 px-3 sm:px-5">
+          {result.rows.map((center) => <CenterCard center={center} hideCategory={Boolean(category)} />)}
+        </div>
+      )}
 
       {
         result.pages > 1 && (
-          <nav class="mt-10 flex items-center justify-between gap-4 border-t-[1.5px] border-ink-900 pt-5" aria-label="Phân trang">
+          <nav class="mt-10 flex items-center justify-between gap-4 border-t border-cream-300 pt-5" aria-label="Phân trang">
             {result.page > 1 ? (
               <a class="btn-secondary btn-sm" href={href({ trang: result.page - 1 })} rel="prev">← Trang trước</a>
             ) : <span />}

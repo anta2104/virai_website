@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
-import { confidenceOf, reviewAverage, tierOf, trustScore, type Ratings, type ScoredReview } from '../src/lib/trust.ts';
+import { confidenceOf, reviewAverage, starsOf, tierOf, trustScore, type Ratings, type ScoredReview } from '../src/lib/trust.ts';
 
 const all = (value: number): Ratings => ({
   teaching: value,
@@ -68,5 +68,15 @@ describe('phụ trợ', () => {
     assert.equal(tierOf(60).label, 'Khá ổn');
     assert.equal(tierOf(40).label, 'Cần cân nhắc');
     assert.equal(tierOf(39).label, 'Nhiều cảnh báo');
+  });
+});
+
+describe('starsOf', () => {
+  it('quy điểm 0-100 về thang 1-5 sao', () => {
+    assert.equal(starsOf(null), null);
+    assert.equal(starsOf(0), 1);
+    assert.equal(starsOf(100), 5);
+    assert.equal(starsOf(50), 3);
+    assert.equal(starsOf(74), 4);
   });
 });

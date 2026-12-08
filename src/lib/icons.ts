@@ -41,7 +41,15 @@ export type IconName =
   | 'user'
   | 'alert'
   | 'scale'
-  | 'lock';
+  | 'lock'
+  | 'grid'
+  | 'car'
+  | 'chat'
+  | 'wrench'
+  | 'pin'
+  | 'trend'
+  | 'thumb-up'
+  | 'thumb-down';
 
 export const ICON_PATHS: Record<IconName, string> = {
   moon: '<path d="M20.5 14.8A8.6 8.6 0 0 1 9.2 3.5a8.6 8.6 0 1 0 11.3 11.3Z"/><path d="M17 4.2v3.1M15.4 5.8h3.1"/>',
@@ -93,4 +101,12 @@ export const ICON_PATHS: Record<IconName, string> = {
   alert: '<path d="M12 4 3.4 19h17.2L12 4Z"/><path d="M12 10v4.2"/><path d="M12 16.8v.2"/>',
   scale: '<path d="M12 4v16M7 20h10"/><path d="M5 7h14"/><path d="m5 7-2.4 6a2.6 2.6 0 0 0 4.8 0L5 7ZM19 7l-2.4 6a2.6 2.6 0 0 0 4.8 0L19 7Z"/>',
   lock: '<rect x="5" y="10.6" width="14" height="9.4" rx="2"/><path d="M8.2 10.6V8a3.8 3.8 0 0 1 7.6 0v2.6"/>',
+  grid: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/>',
+  car: '<path d="M4 13.2 5.8 8.4A2.2 2.2 0 0 1 7.9 7h8.2a2.2 2.2 0 0 1 2.1 1.4l1.8 4.8"/><rect x="3" y="13.2" width="18" height="4.6" rx="1.6"/><path d="M6 17.8V19.5M18 17.8V19.5"/><path d="M6.8 15.5h.4M16.8 15.5h.4"/>',
+  chat: '<path d="M4 6.6A2.6 2.6 0 0 1 6.6 4h10.8A2.6 2.6 0 0 1 20 6.6v6.8a2.6 2.6 0 0 1-2.6 2.6H11l-4.4 3.6V16A2.6 2.6 0 0 1 4 13.4V6.6Z"/><path d="M9.2 12.4 12 7.2l2.8 5.2M10.1 10.8h3.8"/>',
+  wrench: '<path d="M14.6 5.2a4.2 4.2 0 0 0-5.2 5.4L4 16a2 2 0 0 0 2.8 2.8l5.4-5.4a4.2 4.2 0 0 0 5.4-5.2l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/>',
+  pin: '<path d="M12 20.4s6.2-5.2 6.2-10.2a6.2 6.2 0 0 0-12.4 0c0 5 6.2 10.2 6.2 10.2Z"/><circle cx="12" cy="10.2" r="2.2"/>',
+  trend: '<path d="m4 16.5 5-5 3.4 3.4L20 7.2"/><path d="M15 7.2h5v5"/>',
+  'thumb-up': '<path d="M8 10.6v8.6M8 10.6l3.2-6.2a1.9 1.9 0 0 1 3.5 1.2l-.5 3.6h3.6a2 2 0 0 1 2 2.4l-1 5.2a2.6 2.6 0 0 1-2.6 2.2H8"/><rect x="3.8" y="10.6" width="4.2" height="8.6" rx="1.2"/>',
+  'thumb-down': '<path d="M8 13.4V4.8M8 13.4l3.2 6.2a1.9 1.9 0 0 0 3.5-1.2l-.5-3.6h3.6a2 2 0 0 0 2-2.4l-1-5.2a2.6 2.6 0 0 0-2.6-2.2H8"/><rect x="3.8" y="4.8" width="4.2" height="8.6" rx="1.2"/>',
 };

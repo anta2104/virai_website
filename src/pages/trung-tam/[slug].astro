@@ -135,18 +135,18 @@ const jsonLd = {
               </span>
             </p>
 
-            <dl class="mt-4 space-y-2 border-t border-dashed border-ink-900/40 pt-4 text-sm">
+            <dl class="mt-4 space-y-2 border-t border-dashed border-cream-300 pt-4 text-sm">
               {facts.map(([label, value]) => (
                 <div class="flex items-baseline gap-2">
                   <dt class="mono shrink-0 text-[0.6875rem] tracking-wide text-ink-500 uppercase">{label}</dt>
-                  <span class="min-w-4 flex-1 border-b border-dotted border-ink-900/40" />
+                  <span class="min-w-4 flex-1 border-b border-dotted border-cream-300" />
                   <dd class="max-w-[62%] text-right font-medium text-ink-900">{value}</dd>
                 </div>
               ))}
               {tuitionRange && (
                 <div class="flex items-baseline gap-2">
                   <dt class="mono shrink-0 text-[0.6875rem] tracking-wide text-ink-500 uppercase">Học phí thực trả</dt>
-                  <span class="min-w-4 flex-1 border-b border-dotted border-ink-900/40" />
+                  <span class="min-w-4 flex-1 border-b border-dotted border-cream-300" />
                   <dd class="max-w-[62%] text-right font-medium text-ink-900">{tuitionRange}</dd>
                 </div>
               )}
@@ -159,7 +159,7 @@ const jsonLd = {
               </a>
             )}
 
-            <p class="mt-5 border-t border-dashed border-ink-900/40 pt-4 text-sm text-ink-700">
+            <p class="mt-5 border-t border-dashed border-cream-300 pt-4 text-sm text-ink-700">
               <strong class="text-ink-900">Điểm uy tín</strong> · {trust.count} review · {CONFIDENCE_LABEL[trust.confidence]}
             </p>
             {trust.criteria && (
@@ -232,7 +232,7 @@ const jsonLd = {
             <div class="mt-12">
               <h2 class="text-2xl">Cơ sở khác của {center.brand}</h2>
               <p class="mt-1 text-sm text-ink-500">Mỗi cơ sở có trang và điểm riêng.</p>
-              <div class="mt-4 grid gap-4 md:grid-cols-2">
+              <div class="card-flat mt-4 divide-y divide-cream-200 px-3 sm:px-5">
                 {siblings.map((sibling) => <CenterCard center={sibling} hideCategory />)}
               </div>
             </div>

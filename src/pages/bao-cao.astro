@@ -108,7 +108,7 @@ if (form) {
                 <legend class="label">Lý do</legend>
                 <div class="space-y-2">
                   {Object.entries(REPORT_REASONS).map(([value, label]) => (
-                      <label class="flex cursor-pointer items-start gap-3 rounded-lg border-[1.5px] border-ink-900/30 px-3.5 py-2.5 text-sm text-ink-900 has-checked:border-ink-900 has-checked:bg-clay-50">
+                      <label class="flex cursor-pointer items-start gap-3 rounded-lg border border-cream-300 px-3.5 py-2.5 text-sm text-ink-900 has-checked:border-cream-300 has-checked:bg-clay-50">
                         <input class="mt-1 accent-clay-600" type="radio" name="reason" value={value} required checked={values.reason === value} />
                         {label}
                       </label>

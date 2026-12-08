@@ -101,6 +101,12 @@ export function trustScore(reviews: ScoredReview[]): TrustResult {
   };
 }
 
+/** Điểm uy tín 0-100 quy ngược về thang 1-5 sao, một chữ số thập phân. Null khi chưa có điểm. */
+export function starsOf(score: number | null): number | null {
+  if (score === null) return null;
+  return Math.round((1 + (score / 100) * 4) * 10) / 10;
+}
+
 export interface Tier {
   label: string;
   /** Class Tailwind cho chữ và nền của nhãn */
@@ -111,12 +117,12 @@ export interface Tier {
 
 export function tierOf(score: number | null): Tier {
   if (score === null) {
-    return { label: 'Chưa có điểm', badge: 'bg-cream-200 text-ink-500', stroke: '#a89c84' };
+    return { label: 'Chưa có điểm', badge: 'bg-cream-200 text-ink-500', stroke: '#98a1b6' };
   }
-  if (score >= 80) return { label: 'Đáng tin cậy', badge: 'bg-sage-100 text-sage-700', stroke: '#3f8a4a' };
-  if (score >= 60) return { label: 'Khá ổn', badge: 'bg-sky-100 text-sky-800', stroke: '#2f6f8f' };
-  if (score >= 40) return { label: 'Cần cân nhắc', badge: 'bg-amber-100 text-amber-800', stroke: '#c98a04' };
-  return { label: 'Nhiều cảnh báo', badge: 'bg-clay-100 text-clay-800', stroke: '#d6402b' };
+  if (score >= 80) return { label: 'Đáng tin cậy', badge: 'bg-sage-100 text-sage-700', stroke: '#2f9950' };
+  if (score >= 60) return { label: 'Khá ổn', badge: 'bg-sky-100 text-sky-800', stroke: '#4c5ae0' };
+  if (score >= 40) return { label: 'Cần cân nhắc', badge: 'bg-amber-100 text-amber-800', stroke: '#f59e0b' };
+  return { label: 'Nhiều cảnh báo', badge: 'bg-red-100 text-red-800', stroke: '#e5484d' };
 }
 
 export const CONFIDENCE_LABEL: Record<Confidence, string> = {
