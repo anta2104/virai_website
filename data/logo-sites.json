@@ -838,5 +838,37 @@
   "host": "aplus.ac.vn",
   "url": "https://aplus.ac.vn",
   "evidence": "Site lists branch A+ Mỗ Lao at Số 26, Ngõ 1/1 Vũ Trọng Khánh, Hà Đông with hotline 090 6236 048 — exact address and phone match."
+ },
+ {
+  "brand": "TRUNG TÂM GDNN LÁI XE TRƯỜNG VINH",
+  "category": "lai-xe",
+  "city": "ho-chi-minh",
+  "host": "laixetruongvinh.com",
+  "url": "https://laixetruongvinh.com",
+  "evidence": "Site titled 'Trung Tâm GDNN Lái Xe Trường Vinh' lists HQ 34/12 ấp 3, xã Phước Vĩnh An, Củ Chi, matching the input address (input phone not shown on site)."
+ },
+ {
+  "brand": "TRƯỜNG TRUNG CẤP KINH TẾ KỸ THUẬT QUẬN 12",
+  "category": "lai-xe",
+  "city": "ho-chi-minh",
+  "host": "dttec.edu.vn",
+  "url": "https://dttec.edu.vn",
+  "evidence": "Site of 'Trường Trung cấp Kỹ thuật - Kinh tế Quận 12' lists Cơ sở 1 at 592 Nguyễn Ảnh Thủ, P. Trung Mỹ Tây (address match; phone differs). BORDERLINE: page says the school was merged into Trường Cao đẳng Trần Đại Nghĩa, so check the logo is the Q.12 school's."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ AMES - cơ sở Linh Đàm",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ames.edu.vn",
+  "url": "https://ames.edu.vn/",
+  "evidence": "Official AMES site lists the Linh Đàm branch phone 0243 5 335 566 (matches input); listed Linh Đàm address is Rice City, not TT4A (possible relocation)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ \\n PTE MAGIC Hà Nội",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ptemagic.com.vn",
+  "url": "https://ptemagic.com.vn/",
+  "evidence": "Official PTE MAGIC site lists Hà Nội branch 'Số 19, Ngách 3, Ngõ 99 Nguyễn Chí Thanh' — exact match to input address."
  }
 ]

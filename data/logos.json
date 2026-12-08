@@ -311,6 +311,12 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
+ "dttec.edu.vn": {
+  "image": "https://dttec.edu.vn/images/logo.png",
+  "page": "https://dttec.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
  "dulichsaigon.edu.vn": {
   "image": "https://dulichsaigon.edu.vn/wp-content/uploads/2024/01/logo-pri.png",
   "page": "https://dulichsaigon.edu.vn/",
@@ -573,7 +579,7 @@
   "image": "https://laixetruongvinh.com/wp-content/uploads/2024/10/logoweb-1.png",
   "page": "https://laixetruongvinh.com/",
   "kind": "img-logo",
-  "found": "danh sách gốc"
+  "found": "tìm theo tên"
  },
  "langgo.edu.vn": {
   "image": "https://langgo.edu.vn/images/svg/logo-langgo.webp",
@@ -664,6 +670,12 @@
   "page": "https://pingusenglish.vn/",
   "kind": "img-logo",
   "found": "danh sách gốc"
+ },
+ "ptemagic.com.vn": {
+  "image": "https://ptemagic.com.vn/wp-content/uploads/2023/10/logo-pte-magic.webp",
+  "page": "https://ptemagic.com.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
  },
  "pvcollege.edu.vn": {
   "image": "https://pvcollege.edu.vn/wp-content/uploads/2025/04/logo-vs-ten-1400x282.png",
