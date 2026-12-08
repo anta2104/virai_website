@@ -119,6 +119,13 @@ const jsonLd = {
               <p class="mono text-[0.6875rem] tracking-[0.16em] text-ink-500 uppercase">Cơ sở</p>
               {trust.count > 0 && <span class:list={['stamp', tier.badge.split(' ').find((c) => c.startsWith('text-'))]}>{tier.label}</span>}
             </div>
+            {
+              center.logo && (
+                <div class:list={['mt-3 flex h-24 items-center justify-center rounded-lg border border-cream-200 p-3', center.logo.endsWith('.dark.png') ? 'bg-ink-900' : 'bg-white']}>
+                  <img src={center.logo} alt={`Logo ${center.brand}`} width="200" height="72" class="max-h-full max-w-full object-contain" />
+                </div>
+              )
+            }
             <div class="mt-3 flex items-center gap-4">
               <ScoreRing score={trust.score} size={96} />
               <div class="min-w-0">

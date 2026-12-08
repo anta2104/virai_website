@@ -313,6 +313,8 @@ export const centers = sqliteTable(
     addressKey: text('address_key').notNull(),
     phone: text('phone').notNull().default(''),
     website: text('website').notNull().default(''),
+    /** Đường dẫn logo trong /public/logos, rỗng nếu chưa có. Nguồn từng ảnh ghi ở data/logos.json */
+    logo: text('logo').notNull().default(''),
     licenseNumber: text('license_number').notNull().default(''),
     licenseIssuer: text('license_issuer').notNull().default(''),
     /** YYYY-MM-DD hoặc rỗng */

@@ -1,0 +1,842 @@
+[
+ {
+  "brand": "Trung tâm Anh văn Hội Việt Mỹ",
+  "category": "tieng-anh",
+  "city": "ho-chi-minh",
+  "host": "vus.edu.vn",
+  "url": "https://vus.edu.vn",
+  "evidence": "Exact name match: site logo alt text reads 'Anh Văn Hội Việt Mỹ VUS' (the 72bis Võ Thị Sáu branch itself was not visible in the truncated branch list)."
+ },
+ {
+  "brand": "Trung tâm Anh ngữ Đông Đô",
+  "category": "tieng-anh",
+  "city": "ho-chi-minh",
+  "host": "dongdogroup.edu.vn",
+  "url": "https://dongdogroup.edu.vn",
+  "evidence": "Address match: page titled 'Trung Tâm Anh Ngữ Đông Đô' gives head office '1014 Hương Lộ 2, P. Bình Trị Đông, TP.HCM'."
+ },
+ {
+  "brand": "Trung tâm Anh ngữ Việt Úc",
+  "category": "tieng-anh",
+  "city": "ho-chi-minh",
+  "host": "ielts.com.vn",
+  "url": "https://ielts.com.vn/",
+  "evidence": "Name and address match: page names 'Trung Tâm Anh Ngữ Việt Úc' with 'Cơ sở Quận 10: 372-374 Đường 3 Tháng 2, Phường Hòa Hưng, TP. HCM'."
+ },
+ {
+  "brand": "Trung tâm Anh ngữ Âu Việt",
+  "category": "tieng-anh",
+  "city": "ho-chi-minh",
+  "host": "auvietschool.edu.vn",
+  "url": "https://www.auvietschool.edu.vn/",
+  "evidence": "Name and address match: page names 'TRUNG TÂM ANH NGỮ ÂU VIỆT' with branch 1 at '143/4 Nguyễn Ảnh Thủ, P. Trung Chánh, H. Hóc Môn, TP. HCM'."
+ },
+ {
+  "brand": "Trung tâm Ngoại ngữ\\n IELTS Fighter - Cơ 185 Minh Khai",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ielts-fighter.com",
+  "url": "https://ielts-fighter.com/",
+  "evidence": "Unique brand; site is IELTS Fighter's own and lists a Minh Khai (Hai Bà Trưng) branch, though at 205 Minh Khai rather than ngõ 185."
+ },
+ {
+  "brand": "Cty HonDa Việt Nam - Trung tâm đào tạo lái xe an toàn tại TP.HCM",
+  "category": "lai-xe",
+  "city": "ho-chi-minh",
+  "host": "honda.com.vn",
+  "url": "https://www.honda.com.vn/trung-tam-dao-tao-lai-xe/gioi-thieu/mien-nam",
+  "evidence": "Honda Vietnam's own page gives the southern training centre address 228D Man Thiện, Thủ Đức - exact match."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English - cơ sở Times City",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "https://scotsenglish.edu.vn/about-us-2",
+  "evidence": "Unique brand; Scots English's own site lists a 'SE Times City' branch under Hà Nội."
+ },
+ {
+  "brand": "TRƯỜNG ĐẠI HỌC GTVT TP. HỒ CHÍ MINH",
+  "category": "lai-xe",
+  "city": "ho-chi-minh",
+  "host": "ut.edu.vn",
+  "url": "https://ut.edu.vn/articles/co-so-vat-chat-17.html",
+  "evidence": "Search snippets from ut.edu.vn show 'Trường Đại học Giao Thông Vận Tải thành phố Hồ Chí Minh', Cơ sở 1 at 2 Võ Oanh, P.25, Bình Thạnh; direct fetch of homepage returned 403."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Linh Đàm",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "https://ocean.edu.vn/",
+  "evidence": "Ocean Edu's own site lists Ocean Edu Linh Đàm at Tòa D2CT2 KĐT Tây Nam Linh Đàm, phone 0243.205.0000 - matches."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Tata English - cơ sở Timescity",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "tata.edu.vn",
+  "url": "https://tata.edu.vn/",
+  "evidence": "TATA English's own site lists 'Cơ sở Times City' at Số 61 Dương Văn Bé and has tel:0706 826 826 - address and phone match."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS Fighter - cơ sở 107 Xuân La",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ielts-fighter.com",
+  "url": "https://ielts-fighter.com/",
+  "evidence": "IELTS Fighter's own site lists branch '107 Xuân La - Số nhà D21, P. Xuân Đỉnh', phone 02466543760 - address and phone match."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Gia Lâm",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "https://ocean.edu.vn/",
+  "evidence": "Ocean Edu's own site lists Ocean Edu Gia Lâm at Số 73 Ngô Xuân Quảng, phone 0243 352 5678 - matches."
+ },
+ {
+  "brand": "Trung tâm Ngoại ngữ Ocean Edu - Cơ sở Mê Linh",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "https://ocean.edu.vn/",
+  "evidence": "Ocean Edu's own site lists Ocean Edu Mê Linh at Ngã 3 Thường Lệ, Quang Minh, phones 0243.3655.333 - 0243.3655.222 - matches."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English Australia - cơ sở Kim Giang",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "https://scotsenglish.edu.vn/",
+  "evidence": "Site of Scots English Vietnam; its Hà Nội branch list includes 'SE Kim Giang' (street address not shown on the page)."
+ },
+ {
+  "brand": "TRƯỜNG CAO ĐẲNG GIAO THÔNG VẬN TẢI TW III",
+  "category": "lai-xe",
+  "city": "ho-chi-minh",
+  "host": "cvct3.edu.vn",
+  "url": "https://cvct3.edu.vn/",
+  "evidence": "Site names Trường Cao đẳng GTVT Trung ương III with main campus at 73 Văn Cao, Phú Thọ Hòa - same address as input."
+ },
+ {
+  "brand": "Trường Cao đẳng nghề Việt Nam - Singapore",
+  "category": "day-nghe",
+  "city": "ho-chi-minh",
+  "host": "vsvc.edu.vn",
+  "url": "https://vsvc.edu.vn/",
+  "evidence": "Site names Trường Cao đẳng nghề Việt Nam - Singapore, Thuận Giao, phone (0274) 3820655 - same phone as input."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ VIA English - cơ sở Khai Sơn",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "viaenglish.edu.vn",
+  "url": "https://viaenglish.edu.vn/",
+  "evidence": "VIA English Academy site lists a 'VIA Khai Sơn' branch and footer phone 02888898979 - same phone as input."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Dream Sky – Cơ sở Khu đô thị Văn Khê",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "dreamsky.edu.vn",
+  "url": "https://dreamsky.edu.vn/lien-he",
+  "evidence": "Contact page lists DreamSky Văn Khê at Lô 3+4 Liền kề 5 KĐT Văn Khê, phone 0392028585 - same address and phone as input."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS FIGHTER - cơ sở Liễu Giai",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ielts-fighter.com",
+  "url": "https://ielts-fighter.com/",
+  "evidence": "IELTS Fighter site lists a branch at 07 Liễu Giai, Ba Đình - same address as input."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Dream Sky - cơ sở Tân Mai",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "dreamsky.edu.vn",
+  "url": "https://dreamsky.edu.vn/lien-he",
+  "evidence": "Contact page lists DreamSky Tân Mai at 130 Tân Mai, Hoàng Mai, phone 0392028585 - same address and phone as input."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Five-Star E-Learning",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "fsel.edu.vn",
+  "url": "https://fsel.edu.vn/",
+  "evidence": "Footer names Công ty Cổ phần Five-Star E-Learning at 35 Lạc Trung, Vĩnh Tuy (input says 33 Lạc Trung; third-party sources place the group at 33-35 Lạc Trung); fsel.vn redirects here."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ True Colors - cơ sở Ngoại Giao Đoàn",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "truecolors.edu.vn",
+  "url": "https://truecolors.edu.vn/",
+  "evidence": "Site lists 'Cơ sở Ngoại Giao Đoàn' at 9N2 ngõ 40 Xuân La, Xuân Đỉnh - same address as input; input phone 0981178489 also appears on the site (Tô Ngọc Vân branch)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS Mentor - csGia Lâm",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "https://ieltsmentor.edu.vn/",
+  "evidence": "Footer names Công ty TNHH Giáo dục IELTS Mentor, 40+ branches nationwide; distinctive brand match only - the Gia Lâm branch address was not seen on the page."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS MENTOR - cơ sở Thanh Trì",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "https://ieltsmentor.edu.vn/",
+  "evidence": "Footer names Công ty TNHH Giáo dục IELTS Mentor; distinctive brand match, and a job listing ties the IELTS Mentor brand to the same Thanh Trì address (not seen on the site itself)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Xuân Mai",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "https://ocean.edu.vn/",
+  "evidence": "Ocean Edu's own site lists an 'Ocean Edu Xuân Mai' branch (address on site, Số 74 tổ 2 Tân Xuân, differs from input's Số 43 tổ 3 Xuân Hà); distinctive brand match."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English - cơ sở Vinhomes Smart City",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "https://scotsenglish.edu.vn/co-so",
+  "evidence": "Scots English site shows hotline 1900 25 25 75 and lists this exact branch address (Lô VL2-SP05 Vinhomes Smart City, Tây Mỗ)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English - cơ sở Vinhomes Gardenia",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "https://scotsenglish.edu.vn/co-so",
+  "evidence": "Scots English site shows hotline 1900 25 25 75 and lists this exact branch address (B1-09 Vinhomes Gardenia, Hàm Nghi)."
+ },
+ {
+  "brand": "TRƯỜNG CAO ĐẲNG BÁCH KHOA NAM SÀI GÒN",
+  "category": "lai-xe",
+  "city": "ho-chi-minh",
+  "host": "namsaigon.edu.vn",
+  "url": "https://namsaigon.edu.vn/",
+  "evidence": "College's own site shows address 47 Cao Lỗ and phone 02838504637, both matching; site is the college's (no driving-school page seen)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Jaxtina - cơ sở Phố Minh Khai",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "jaxtina.com",
+  "url": "https://jaxtina.com",
+  "evidence": "Jaxtina English Center site shows hotline 1900 63 65 64 (matches) and a Minh Khai / chợ Mơ branch."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English Australia - cơ sở Phố Nguyễn Tuân",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "https://scotsenglish.edu.vn/co-so",
+  "evidence": "Scots English site shows hotline 1900 25 25 75 and lists this exact branch address (06 LK & 07 LK, 90 Nguyễn Tuân; branch phone 0249 995 9839 also matches)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English - cơ sở Đường Trường Chinh",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "https://scotsenglish.edu.vn/co-so",
+  "evidence": "Scots English site shows hotline 1900 25 25 75 and lists this exact branch address (Tầng 1 Gems Empire Tower, 201 Trường Chinh)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Tata English - cơ sở Bách Khoa",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "tata.edu.vn",
+  "url": "https://tata.edu.vn/co-so-giang-day/",
+  "evidence": "TATA English site lists 'Cơ sở Bách Khoa: Số 122 Trần Đại Nghĩa' and its contact tel link is 0706 826 826 (matches)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ AMES cơ sở Times City",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ames.edu.vn",
+  "url": "https://ames.edu.vn",
+  "evidence": "AMES site lists a Times City branch at 458 Minh Khai; input phone 0243 7573366 appears on the site (listed under Trung Hòa)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Kim Văn Kim Lũ",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "https://ocean.edu.vn",
+  "evidence": "Ocean Edu's own site lists this branch; phone on site matches input (Kim Văn Kim Lũ, CT1C, 024.3394.3333)."
+ },
+ {
+  "brand": "Trung tâm Ngoại ngữ Ms Hoa Junior- cơ sở Times City",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "mshoajunior.edu.vn",
+  "url": "https://mshoajunior.edu.vn/",
+  "evidence": "Distinctive brand; Ms Hoa Junior site (IMAP) lists a branch at 'SH01-B1 căn B02 khu đô thị Times City, Hai Bà Trưng'."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS MENTOR - cơ sở Bạch Mai",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "https://ieltsmentor.edu.vn/",
+  "evidence": "Distinctive brand; site is 'Công ty TNHH Giáo dục IELTS Mentor' and is cited as the brand's site by a press article; branch addresses not shown on homepage (170 Bạch Mai not seen in any source)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS Mentor - cơ sở Phan Văn Trường",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "https://ieltsmentor.edu.vn/",
+  "evidence": "Distinctive brand; site is 'Công ty TNHH Giáo dục IELTS Mentor' and is cited as the brand's site by a press article; branch addresses not shown on homepage (18 Phan Văn Trường listed as CS9 on a job-board profile of the chain)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS Mentor - cơ sở A28 Nguyễn Khuyến",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "https://ieltsmentor.edu.vn/",
+  "evidence": "Distinctive brand; site is 'Công ty TNHH Giáo dục IELTS Mentor' and is cited as the brand's site by a press article; branch addresses not shown on homepage (A28 TT17 Văn Quán listed as CS21 on a job-board profile of the chain)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS Fighter – cơ sở Quang Trung",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ielts-fighter.com",
+  "url": "https://ielts-fighter.com",
+  "evidence": "Distinctive brand; site lists branch '737 Quang Trung, Q. Hà Đông, HN'."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ True Colors - cơ sở Phố Đỗ Quang",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "truecolors.edu.vn",
+  "url": "https://truecolors.edu.vn/",
+  "evidence": "Site lists branch 'Số 18 ngõ 44 Đỗ Quang, P. Yên Hoà, HN'; input phone 0981178489 appears on the same site (Tô Ngọc Vân branch)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ VIA English - cơ sở Đại Thanh",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "viaenglish.edu.vn",
+  "url": "https://viaenglish.edu.vn/",
+  "evidence": "Site lists 'VIA Đại Thanh' under Hà Nội; footer phone 02888898979 matches input."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Quốc Oai",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "https://ocean.edu.vn",
+  "evidence": "Ocean Edu's own site lists this branch; phone on site matches input (Quốc Oai, Tổ dân phố Du Nghệ, 02432 345 688 - 02432 345 699)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Jaxtina - cơ sở Phố Bạch Mai",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "jaxtina.com",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS MENTOR - cơ sở Giải Phóng",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Jaxtina - cơ sở Đường Nguyễn Văn Cừ",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "jaxtina.com",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS MENTOR - cơ sở Đặng Thùy Trâm",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Jaxtina - cơ sở Đường Trần Quốc Hoàn",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "jaxtina.com",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Chúc Sơn",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English - cơ sở Dương Nội 2",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Đường Tố Hữu",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Dương Nội",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English - cơ sở Trung Văn",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Tân Triều",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ms Hoa Junior - cơ sở Đường Nguyễn Lương Bằng",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "mshoajunior.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Tata English - cơ sở Tài Chính",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "tata.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Sơn Tây",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ \\n IELTS FIGHTER - cơ sở Xa La",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ielts-fighter.com",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ms Hoa Junior – cơ sở Nguyễn Văn Lộc",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "mshoajunior.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Dream Sky - cơ sở Đường Nguyễn Văn Lộc",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "dreamsky.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS MENTOR - cơ sở Văn Quán",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Tata English - cơ sở Hà Đông",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "tata.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm Ngoại ngữ Ms Hoa Junior - Cơ sở Trương Định",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "mshoajunior.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ True Colors - cơ sở An Dương",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "truecolors.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Dream Sky - cơ sở Đường Tô Hiệu 2",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "dreamsky.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS MENTOR - cơ sở Phố Bạch Thái Bưởi",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Nguyễn Lương Bằng",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Tata English - cơ sở Tây Sơn",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "tata.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Tata English - cơ sở Chùa Láng",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "tata.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ms Hoa Junior – Cơ sở Nguyễn Văn Cừ",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "mshoajunior.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English - cơ\\n sở Hoàng Quốc Việt",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ True Colors - cơ sở Phùng Chí Kiên",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "truecolors.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ \\n IELTS Mentor - cơ sở Thái Hà",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Ba La",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Đường Trương Định",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English - cơ sở Định Công",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ms Hoa Junior - cơ sở Xuân La",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "mshoajunior.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ True Colors - cơ sở Thụy Khuê",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "truecolors.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở An Khánh",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Mỹ Đình",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Jaxtina - cơ sở Đường Chiến Thắng",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "jaxtina.com",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English - cơ sở Nguyễn Xiển",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ms Hoa Junior - cơ sở Nguyễn Thị Định",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "mshoajunior.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Đường Nguyễn Trãi",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Scots English - cơ sở An Khánh",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "scotsenglish.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Phú Cường",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - Cơ sở Đan Phượng",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Đông Anh",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS Mentor - cơ sở Thạch Thất",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Hoài Đức",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ \\n IELTS Mentor Đan Phượng",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ IELTS Mentor - cơ sở Đan Phượng",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ieltsmentor.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Ba Vì",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Sóc Sơn",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Ocean Edu - cơ sở Thường Tín",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "",
+  "evidence": "chi nhánh của chuỗi đã xác minh, khớp tên thương hiệu"
+ },
+ {
+  "brand": "Trường Cao đẳng Công nghệ - Thương mại Hà Nội",
+  "category": "day-nghe",
+  "city": "ha-noi",
+  "host": "htt.edu.vn",
+  "url": "https://htt.edu.vn/",
+  "evidence": "Footer names Trường Cao đẳng Công nghệ và Thương mại Hà Nội, trụ sở chính Số 252 Hạ Hội, Ô Diên, Hà Nội — matches name and address."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Summit - cơ sở Bồ Đề",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "summit.edu.vn",
+  "url": "https://summit.edu.vn/",
+  "evidence": "Site lists CS3 at Tầng 5, 564 Nguyễn Văn Cừ, Bồ Đề with hotline 0936 846 161 — address and phone match."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ AMES cơ sở Long Biên",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ames.edu.vn",
+  "url": "https://ames.edu.vn/",
+  "evidence": "Site lists Long Biên branch at 716 Nguyễn Văn Cừ with phone 0243 2 127 600 — address and phone match."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Summit - cơ sở Cầu Giấy",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "summit.edu.vn",
+  "url": "https://summit.edu.vn/",
+  "evidence": "Site lists CS2 at Tầng 3, tòa CTM, 299 Cầu Giấy with hotline 0963 617 945 — address and phone match."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ \\n Thanhmaihsk - cơ sở Cầu Giấy",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "thanhmaihsk.edu.vn",
+  "url": "https://thanhmaihsk.edu.vn/",
+  "evidence": "Site lists Cầu Giấy 2 branch at 25 Phạm Tuấn Tài, Cầu Giấy — address matches."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ \\n LANGGO - cơ sở 2",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "langgo.edu.vn",
+  "url": "https://langgo.edu.vn/",
+  "evidence": "Distinctive brand; Yellow Pages and a profile page list LangGo at 169 Xuân Thủy with website langgo.edu.vn (homepage itself only shows 201 Cầu Giấy and 179 Trường Chinh)."
+ },
+ {
+  "brand": "Trung tâm đào tạo Anh ngữ Ila tại Bà Triệu",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ila.edu.vn",
+  "url": "https://ila.edu.vn/",
+  "evidence": "Distinctive national brand ILA; job-site listing names www.ila.edu.vn; 56B Bà Triệu address not confirmed (site returned 403)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Aplus Ms Trang - cơ sở 2",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "aplus.ac.vn",
+  "url": "https://aplus.ac.vn",
+  "evidence": "Fetched aplus.ac.vn: Aplus English lists branch A+ Duong Noi (La Duong, Duong Noi, Ha Dong) with hotline 0904 815 215 = input phone; toplist.vn also links it."
+ },
+ {
+  "brand": "Trung tâm tin học CODESTAR",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "codestar.vn",
+  "url": "https://codestar.vn",
+  "evidence": "Fetched codestar.vn: CodeStar Academy, address Tang 4, Toa CT1, Bac Ha C14, To Huu, Trung Van = input address (phone differs); IT centre, not language."
+ },
+ {
+  "brand": "Trung tâm\\n ngoại ngữ Đại Dương",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "ocean.edu.vn",
+  "url": "https://ocean.edu.vn",
+  "evidence": "Ocean Edu (Giáo dục Đại Dương) site lists branch 'Ocean Edu Nguyễn Lương Bằng' at 204 Nguyễn Lương Bằng and phone 0243.206.5959 (listed for its Trương Định branch)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ APLUS",
+  "category": "tieng-anh",
+  "city": "ha-noi",
+  "host": "aplus.ac.vn",
+  "url": "https://aplus.ac.vn",
+  "evidence": "Site lists branch A+ Mỗ Lao at Số 26, Ngõ 1/1 Vũ Trọng Khánh, Hà Đông with hotline 090 6236 048 — exact address and phone match."
+ }
+]

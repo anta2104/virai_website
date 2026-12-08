@@ -21,7 +21,6 @@ import {
   siteStats,
   type FeedItem,
 } from '../lib/centers';
-import type { IconName } from '../lib/icons';
 import { reviewAverage } from '../lib/trust';
 
 const params = Astro.url.searchParams;
@@ -29,10 +28,10 @@ const category = isCategory(params.get('nganh') ?? '') ? (params.get('nganh') as
 const city = isCity(params.get('tp') ?? '') ? (params.get('tp') as string) : '';
 
 const TABS = [
-  { key: 'moi', label: 'Mới cập nhật', icon: 'trend', tone: 'text-clay-500', sort: 'moi' },
-  { key: 'nhieu', label: 'Nhiều review', icon: 'chat', tone: 'text-candle', sort: 'nhieu-review' },
-  { key: 'top', label: 'Top cơ sở tốt', icon: 'thumb-up', tone: 'text-sage-500', sort: 'diem' },
-  { key: 'can-than', label: 'Nên cẩn thận', icon: 'thumb-down', tone: 'text-red-500', sort: 'diem-thap' },
+  { key: 'moi', label: 'Mới cập nhật', sort: 'moi' },
+  { key: 'nhieu', label: 'Nhiều review', sort: 'nhieu-review' },
+  { key: 'top', label: 'Top cơ sở xịn', sort: 'diem' },
+  { key: 'can-than', label: 'Cơ sở nên cẩn thận', sort: 'diem-thap' },
 ] as const;
 const tab = TABS.find((item) => item.key === params.get('xem')) ?? TABS[0];
 
@@ -67,10 +66,9 @@ function href(changes: Record<string, string>): string {
   return `${text ? `/?${text}` : '/'}#danh-sach`;
 }
 
-const CATEGORY_ICON: Record<string, IconName> = { 'lai-xe': 'car', 'tieng-anh': 'chat', 'day-nghe': 'wrench' };
 const picks = [
-  { key: '', label: 'Tổng hợp', icon: 'grid' as IconName },
-  ...CATEGORY_KEYS.map((key) => ({ key: key as string, label: CATEGORIES[key].short, icon: CATEGORY_ICON[key]! })),
+  { key: '', label: 'Tổng hợp' },
+  ...CATEGORY_KEYS.map((key) => ({ key: key as string, label: CATEGORIES[key].label.replace('Trung tâm ', '').replace(/^./, (c) => c.toUpperCase()) })),
 ];
 const browseHref = `/trung-tam?${new URLSearchParams({ ...(category && { nganh: category }), ...(city && { tp: city }), xep: tab.sort }).toString()}`;
 const number = (value: number) => value.toLocaleString('vi-VN');
@@ -86,17 +84,22 @@ const emptyText = {
 <SiteLayout>
   <!-- ── Khối mở đầu ── -->
   <section class="paper-lines relative overflow-hidden px-4 pt-12 pb-10 sm:px-6 lg:px-8 lg:pt-16">
-    <div class="pointer-events-none absolute -top-24 -right-24 h-80 w-80 rounded-full bg-clay-200/50 blur-3xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute right-40 -bottom-32 h-64 w-64 rounded-full bg-sage-300/40 blur-3xl" aria-hidden="true"></div>
     <div class="container-page relative">
       <h1 class="display max-w-3xl">
-        Nơi học viên <span class="whitespace-nowrap text-clay-500">kể thật</span> về trung tâm
+        Nơi học viên
+        <span class="relative whitespace-nowrap">
+          kể thật
+          <svg class="absolute -bottom-2 left-0 w-full text-candle" viewBox="0 0 200 12" preserveAspectRatio="none" height="12" aria-hidden="true">
+            <path d="M2 8.5c28-5.5 58-6.8 92-4.6 31 2 63 .2 104-2.4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+          </svg>
+        </span>
+        về trung tâm
       </h1>
       <p class="mt-4 max-w-xl text-lg text-ink-700">
         Trải nghiệm học lái xe, tiếng Anh, học nghề từ người đã từng học, tại TP. Hồ Chí Minh và Hà Nội.
       </p>
 
-      <form action="/trung-tam" method="GET" class="mt-8 flex max-w-3xl items-center gap-1 rounded-full border border-cream-200 bg-paper p-1.5 pl-2 shadow-[0_10px_30px_-12px_rgb(18_23_42/0.25)]" role="search">
+      <form action="/trung-tam" method="GET" class="mt-8 flex max-w-3xl items-center gap-1 rounded-full border border-cream-300 bg-paper p-1.5 pl-2 shadow-[0_2px_10px_rgb(18_23_42/0.08)]" role="search">
         <label class="sr-only" for="tp">Thành phố</label>
         <select id="tp" name="tp" class="max-w-[8.5rem] shrink-0 cursor-pointer rounded-full bg-transparent py-2 pr-1 pl-3 text-sm font-medium text-ink-900 focus:outline-none sm:max-w-none">
           <option value="">Cả hai nơi</option>
@@ -120,13 +123,11 @@ const emptyText = {
                 href={href({ nganh: pick.key })}
                 aria-current={active ? 'true' : undefined}
                 class:list={[
-                  'flex w-20 shrink-0 flex-col items-center gap-2 rounded-2xl px-1 py-3 text-sm font-medium whitespace-nowrap transition sm:w-24',
-                  active ? 'bg-paper text-clay-600 shadow-sm' : 'text-ink-700 hover:bg-paper/70 hover:text-ink-900',
+                  'flex w-[4.75rem] shrink-0 flex-col items-center gap-2 py-1 text-sm whitespace-nowrap transition sm:w-28',
+                  active ? 'font-semibold text-sage-500' : 'text-ink-700 hover:text-ink-900',
                 ]}
               >
-                <span class:list={['flex h-12 w-12 items-center justify-center rounded-2xl', active ? 'bg-clay-500 text-white' : 'bg-paper text-ink-900 shadow-sm']}>
-                  <Icon name={pick.icon} size={26} weight={1.6} />
-                </span>
+                <img src={`/icons/${pick.key || 'tong-hop'}.svg`} alt="" width="40" height="40" class="h-10 w-10" />
                 {pick.label}
               </a>
             );
@@ -143,7 +144,7 @@ const emptyText = {
   </section>
 
   <!-- ── Danh sách theo tab + review mới nhất ── -->
-  <section id="danh-sach" class="scroll-mt-20 bg-clay-50/60 px-4 py-10 sm:px-6 lg:px-8">
+  <section id="danh-sach" class="scroll-mt-20 bg-[#f1f1fb] px-4 py-10 sm:px-6 lg:px-8">
     <div class="container-page grid gap-8 lg:grid-cols-[1fr_19rem] lg:items-start">
       <div class="min-w-0">
         <div class="-mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Sắp xếp danh sách">
@@ -156,18 +157,18 @@ const emptyText = {
                   role="tab"
                   aria-selected={active}
                   class:list={[
-                    'flex shrink-0 items-center gap-2 rounded-t-xl px-4 py-2.5 text-sm font-medium whitespace-nowrap transition',
-                    active ? 'bg-paper text-ink-900' : 'text-ink-700 hover:text-ink-900',
+                    'flex shrink-0 items-center gap-2 rounded-t-lg px-4 py-2.5 text-[0.9375rem] whitespace-nowrap transition',
+                    active ? 'bg-paper font-semibold text-ink-900' : 'text-ink-700 hover:text-ink-900',
                   ]}
                 >
                   {item.label}
-                  <Icon name={item.icon} size={18} weight={1.8} class={item.tone} />
+                  <img src={`/icons/${item.key}.svg`} alt="" width="22" height="22" class="h-[1.375rem] w-[1.375rem]" />
                 </a>
               );
             })
           }
         </div>
-        <div class="rounded-2xl rounded-tl-none bg-paper px-3 shadow-[0_8px_30px_-16px_rgb(18_23_42/0.2)] sm:px-5">
+        <div class="rounded-xl rounded-tl-none bg-paper px-4 sm:px-6">
           {rows.length === 0 && <p class="px-2 py-10 text-center text-ink-500">{emptyText}</p>}
           <div class="divide-y divide-cream-200">
             {rows.map((center) => <CenterCard center={center} hideCategory={Boolean(category)} />)}
@@ -188,7 +189,7 @@ const emptyText = {
       <aside>
         <h2 class="flex items-center justify-center gap-2 text-center text-lg font-bold lg:justify-start">
           Các review mới nhất
-          <Icon name="star" size={20} weight={1.8} class="text-candle" />
+          <img src="/icons/sao.svg" alt="" width="24" height="24" class="h-6 w-6" />
         </h2>
         <div class="mt-4 space-y-4">
           {
@@ -224,32 +225,29 @@ const emptyText = {
     </div>
   </section>
 
-  <!-- ── Cách hoạt động ── -->
-  <section class="section">
-    <div class="container-page">
-      <h2 class="text-center text-2xl sm:text-3xl">Review thật, có kiểm duyệt</h2>
-      <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {
-          [
-            { icon: 'search', title: 'Tìm đúng cơ sở', body: 'Cùng thương hiệu nhưng khác địa chỉ là hai trang riêng.' },
-            { icon: 'book', title: 'Đọc người học trước', body: '5 tiêu chí, khoá đã học và học phí thực trả.' },
-            { icon: 'pencil', title: 'Kể lại trải nghiệm', body: 'Cần xác minh email. Ẩn danh hoặc để tên đều được.' },
-            { icon: 'shield', title: 'Qua kiểm duyệt', body: 'Bộ lọc và AI chặn chửi bới, lộ thông tin cá nhân.' },
-          ].map((step) => (
-            <div class="card-flat p-5">
-              <span class="flex h-11 w-11 items-center justify-center rounded-xl bg-clay-50 text-clay-600">
-                <Icon name={step.icon as IconName} size={22} weight={1.7} />
-              </span>
-              <h3 class="mt-4 text-base">{step.title}</h3>
-              <p class="mt-1 text-sm text-ink-700">{step.body}</p>
-            </div>
-          ))
-        }
+  <!-- ── Vài dòng về cách trang này vận hành ── -->
+  <section class="px-4 py-12 sm:px-6 lg:px-8">
+    <div class="container-page grid gap-x-12 gap-y-8 md:grid-cols-3">
+      <div>
+        <h2 class="text-lg">Ai viết review ở đây?</h2>
+        <p class="mt-2 text-ink-700">
+          Người đã học ở cơ sở đó, có tài khoản đã xác minh email. Mỗi người viết một bài cho mỗi cơ sở, để tên hoặc ẩn danh.
+        </p>
       </div>
-      <p class="mt-8 text-center text-sm text-ink-500">
-        Bạn là trung tâm và thấy thông tin sai? <a class="link-quiet" href="/quy-tac#trung-tam">Xem phần dành cho trung tâm</a>.
-        <a class="link-quiet ml-2" href="/quy-tac">Quy tắc cộng đồng</a>
-      </p>
+      <div>
+        <h2 class="text-lg">Bài có bị sửa không?</h2>
+        <p class="mt-2 text-ink-700">
+          Bài chê vẫn được đăng. Chỉ chửi bới, lộ số điện thoại hay mạng xã hội của cá nhân mới bị chặn; cáo buộc nặng phải chờ người duyệt.
+          <a class="link-quiet" href="/quy-tac">Quy tắc</a>
+        </p>
+      </div>
+      <div>
+        <h2 class="text-lg">Bạn là trung tâm?</h2>
+        <p class="mt-2 text-ink-700">
+          Thông tin sai hoặc review vi phạm thì báo ngay trên trang cơ sở. Chúng tôi không nhận tiền để sửa điểm hay gỡ bài.
+          <a class="link-quiet" href="/quy-tac#trung-tam">Xem thêm</a>
+        </p>
+      </div>
     </div>
   </section>
 </SiteLayout>

@@ -14,16 +14,16 @@
   --color-cream-300: #d0d5e2;
   --color-cream-400: #98a1b6;
 
-  --color-clay-50: #eff1ff;
-  --color-clay-100: #e1e5ff;
-  --color-clay-200: #c6cdff;
-  --color-clay-300: #a0abfb;
-  --color-clay-400: #7783f1;
-  --color-clay-500: #4c5ae0;
-  --color-clay-600: #3d48c2;
-  --color-clay-700: #323a9c;
-  --color-clay-800: #2a317b;
-  --color-clay-900: #1d2157;
+  --color-clay-50: #eef4ff;
+  --color-clay-100: #dbe7ff;
+  --color-clay-200: #bcd2ff;
+  --color-clay-300: #8fb3ff;
+  --color-clay-400: #5a8bf7;
+  --color-clay-500: #2563eb;
+  --color-clay-600: #1d4fd0;
+  --color-clay-700: #1a40a6;
+  --color-clay-800: #183783;
+  --color-clay-900: #142a5e;
 
   --color-sage-100: #e2f4e6;
   --color-sage-300: #9ad3a6;
@@ -37,7 +37,7 @@
   --color-paper: #ffffff;
   --color-candle: #f47b20;
   /* Nền khối mở đầu: vàng kem rất nhạt, tách khỏi nền xám lạnh của phần danh sách */
-  --color-hero: #fbfaee;
+  --color-hero: #fdfbe9;
 
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
   /* Tiêu đề dùng chung phông không chân; giữ tên token để class cũ còn chạy */
@@ -95,7 +95,7 @@
 
 /* @utility (không phải @layer components) để các class khác @apply lại được */
 @utility btn {
-  @apply inline-flex items-center justify-center gap-2 rounded-full border border-transparent px-5 py-2.5
+  @apply inline-flex items-center justify-center gap-2 rounded-lg border border-transparent px-5 py-2.5
     text-sm font-semibold transition-[transform,box-shadow,background-color,color]
     disabled:cursor-not-allowed disabled:opacity-45;
 }
@@ -134,11 +134,11 @@
   }
 
   .btn-primary {
-    @apply btn bg-clay-500 text-white shadow-sm shadow-clay-500/30 hover:bg-clay-600 active:bg-clay-700;
+    @apply btn bg-clay-500 text-white hover:bg-clay-600 active:bg-clay-700;
   }
 
   .btn-accent {
-    @apply btn bg-clay-500 text-white shadow-sm shadow-clay-500/30 hover:bg-clay-600 active:bg-clay-700;
+    @apply btn bg-clay-500 text-white hover:bg-clay-600 active:bg-clay-700;
   }
 
   .btn-secondary {
@@ -155,12 +155,12 @@
 
   /* Thẻ: tờ giấy có viền mực và bóng đổ lệch */
   .card {
-    @apply rounded-2xl border border-cream-200 bg-paper shadow-[0_8px_30px_-12px_rgb(18_23_42/0.18)];
+    @apply rounded-xl border border-cream-200 bg-paper;
   }
 
   /* Thẻ phẳng cho danh sách dày, nơi bóng đổ gây rối */
   .card-flat {
-    @apply rounded-2xl border border-cream-200 bg-paper;
+    @apply rounded-xl border border-cream-200 bg-paper;
   }
 
   .label {

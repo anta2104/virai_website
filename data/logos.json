@@ -1,0 +1,980 @@
+{
+ "amcollege.edu.vn": {
+  "image": "https://amcollege.edu.vn/wp-content/uploads/2021/11/logo-NAC-01.png",
+  "page": "https://amcollege.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "aplus.ac.vn": {
+  "image": "https://aplus.ac.vn/wp-content/uploads/2023/07/logo2.png",
+  "page": "https://aplus.ac.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "atlantic.edu.vn": {
+  "image": "https://duhocatlantic.vn/favicon.png",
+  "page": "https://duhocatlantic.vn/trang-chu",
+  "kind": "touch-icon",
+  "found": "danh sách gốc"
+ },
+ "aurora.edu.vn": {
+  "image": "https://aurora.edu.vn/wp-content/uploads/2022/10/logo-heb-vi.png",
+  "page": "https://aurora.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "auviet.edu.vn": {
+  "image": "https://auviet.edu.vn/assets/img/logoavcnoel.webp",
+  "page": "https://auviet.edu.vn/",
+  "kind": "icon",
+  "found": "danh sách gốc"
+ },
+ "auvietschool.edu.vn": {
+  "image": "https://auvietschool.edu.vn/styles/website/images/logo.png",
+  "page": "https://auvietschool.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "bachkhoahcm.edu.vn": {
+  "image": "https://bachkhoahcm.edu.vn/wp-content/uploads/2026/09/BANNER.png",
+  "page": "https://bachkhoahcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "bachkhoasaigon.edu.vn": {
+  "image": "https://bachkhoasaigon.edu.vn/wp-content/uploads/2024/07/Logo-BKSG-2024.png",
+  "page": "https://bachkhoasaigon.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "bachnghehcm.edu.vn": {
+  "image": "https://media.bnhcm.edu.vn/Media/1_TH1070/FolderFunc/202610/Images/bannerbnhcm-nologo-139-20261023042743-e.png",
+  "page": "https://www.bachnghehcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "bctech.edu.vn": {
+  "image": "https://bctech.edu.vn/wp-content/uploads/2021/12/favicon.png",
+  "page": "https://bctech.edu.vn/",
+  "kind": "icon",
+  "found": "danh sách gốc"
+ },
+ "bdi.edu.vn": {
+  "image": "https://bdi.edu.vn/uploads/logo.png",
+  "page": "https://bdi.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "benthanh.edu.vn": {
+  "image": "https://benthanh.edu.vn/uploads/images/2022/11/337x91-1669108615-single_info10-logobenthanh5.jpg",
+  "page": "https://benthanh.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "binhminh.com.vn": {
+  "image": "https://binhminh.com.vn/wp-content/themes/flatsome-bmg/assets/logo.png",
+  "page": "https://binhminh.com.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "bkc.edu.vn": {
+  "image": "https://bkc.edu.vn/wp-content/uploads/2025/12/cropped-logo-bkc-02-scaled-1.png",
+  "page": "https://bkc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "btl.edu.vn": {
+  "image": "https://btl.edu.vn/wp-content/uploads/2023/04/logo7.png",
+  "page": "https://btl.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "caodang.fpt.edu.vn": {
+  "image": "https://caodang.fpt.edu.vn/wp-content/uploads/2025/12/cropped-favicon-4-180x180.png",
+  "page": "https://caodang.fpt.edu.vn/",
+  "kind": "touch-icon",
+  "found": "danh sách gốc"
+ },
+ "caodangnghehcm.edu.vn": {
+  "image": "http://www.caodangnghehcm.edu.vn/University/53_CDNHCM/images/logo.png",
+  "page": "http://www.caodangnghehcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "caodangthuthiem-hcm.edu.vn": {
+  "image": "https://cdnguyenhuucanh.edu.vn/wp-content/uploads/2026/05/logo-cdtt1a.png",
+  "page": "https://cdnguyenhuucanh.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "caodangtueduc.edu.vn": {
+  "image": "https://caodangtueduc.edu.vn/wp-content/uploads/2026/03/logo-vabis.webp",
+  "page": "https://caodangtueduc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "caodangvietmy.edu.vn": {
+  "image": "https://www.caodangvietmy.edu.vn/wp-content/uploads/2023/12/logo-caodangvietmy-ok.webp",
+  "page": "https://www.caodangvietmy.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "caodangyduochochiminh.vn": {
+  "image": "https://caodangyduochochiminh.vn/wp-content/uploads/2026/03/logo-site-27-1689906770.png",
+  "page": "https://caodangyduochochiminh.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "caodangyduocsaigon.vn": {
+  "image": "https://caodangyduocsaigon.vn/wp-content/themes/caodangyduocsaigon/images/logo.png",
+  "page": "https://caodangyduocsaigon.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "caodangyduocvietnam.edu.vn": {
+  "image": "https://caodangyduocvietnam.edu.vn/uploads/videos/logo-dai-hoc-thu-do-ha-noi.jpg",
+  "page": "https://caodangyduocvietnam.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "caothang.edu.vn": {
+  "image": "https://caothang.edu.vn/templates/images/logo.png",
+  "page": "https://caothang.edu.vn/",
+  "kind": "og-image",
+  "found": "danh sách gốc"
+ },
+ "cdhanghai.edu.vn": {
+  "image": "https://cdhanghai.edu.vn/m_images/logo.png",
+  "page": "https://cdhanghai.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "cdmiennam.edu.vn": {
+  "image": "https://cdmiennam.edu.vn/_next/static/media/logo_truong_moi.05084d68.png",
+  "page": "https://cdmiennam.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "cdspbrvt.edu.vn": {
+  "image": "https://cdspbrvt.edu.vn/images/LOGOCDSP.png",
+  "page": "https://cdspbrvt.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "cdviethanhanoi.edu.vn": {
+  "image": "https://cdviethanhanoi.edu.vn/wp-content/uploads/2024/05/logo.png",
+  "page": "https://cdviethanhanoi.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "cdytbinhduong.edu.vn": {
+  "image": "https://cdytbinhduong.edu.vn/Resources/Albums/Banner/logonew.jpg",
+  "page": "https://cdytbinhduong.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "cdythadong.edu.vn": {
+  "image": "https://cdythadong.edu.vn/uploads/adv/banner/logo_hmc_3d.png",
+  "page": "https://cdythadong.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "cet.edu.vn": {
+  "image": "https://www.cet.edu.vn/wp-content/uploads/2020/09/logo-truong-cet.png",
+  "page": "https://www.cet.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ck1.edu.vn": {
+  "image": "https://ck1.edu.vn/pic/SystemWebsite/LG48638254446539341614.ico",
+  "page": "https://ck1.edu.vn/",
+  "kind": "icon",
+  "found": "danh sách gốc"
+ },
+ "codestar.vn": {
+  "image": "https://codestar.vn/wp-content/uploads/2020/11/Logo-1.png",
+  "page": "https://codestar.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "cofer.edu.vn": {
+  "image": "https://cofer.edu.vn/University/32_CKD/images/logo.png",
+  "page": "https://cofer.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "cososaigon.vci.edu.vn": {
+  "image": "https://cososaigon.vci.edu.vn/userfiles/images/vendor/logo_congthuong.jpg",
+  "page": "https://cososaigon.vci.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ctdthuduc.edu.vn": {
+  "image": "https://ctdthuduc.edu.vn/templates/images/logo.png",
+  "page": "https://ctdthuduc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ctim.edu.vn": {
+  "image": "https://ctim.edu.vn/Media/images/Logo/logo-default.png",
+  "page": "https://ctim.edu.vn/",
+  "kind": "og-image",
+  "found": "danh sách gốc"
+ },
+ "cuulongcollege.edu.vn": {
+  "image": "https://cuulongcollege.edu.vn/uploads/banners/logo-yhct.png",
+  "page": "https://cuulongcollege.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "cvct3.edu.vn": {
+  "image": "https://cvct3.edu.vn/wp-content/uploads/2022/02/logo-cvct3.png",
+  "page": "https://cvct3.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "cvn.edu.vn": {
+  "image": "https://cvn.edu.vn/wp-content/uploads/logo-11.png",
+  "page": "https://cvn.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "daivietsaigon.edu.vn": {
+  "image": "https://daivietsaigon.edu.vn/public/upload/company_m/logoblack/truong-cao-dang-dai-viet-sai-gon-4dda3.png",
+  "page": "https://daivietsaigon.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "daotaolaixebachviet.edu.vn": {
+  "image": "https://daotaolaixebachviet.edu.vn/upload/photo/logo-tach-nen-9594.png",
+  "page": "https://daotaolaixebachviet.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "dayhoccattoc.edu.vn": {
+  "image": "https://dayhoccattoc.edu.vn/uploads/Banner/logo.png",
+  "page": "https://dayhoccattoc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "daylaixeantam.com": {
+  "image": "https://daylaixeantam.com/wp-content/uploads/2026/04/LOGO-AN-TAM-MOI-FINAL.png",
+  "page": "https://daylaixeantam.com/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "daynghekimhoan.vn": {
+  "image": "https://daynghekimhoan.vn/wp-content/uploads/2024/03/z4867524148709_b82d3b33242c1f140737050078235e7e.jpg",
+  "page": "https://daynghekimhoan.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "dbphuoclocedu.com": {
+  "image": "https://static.wixstatic.com/media/c21464_17627f9b56894eb38792e697c5a225c7%7Emv2.png/v1/fill/w_180%2Ch_180%2Clg_1%2Cusm_0.66_1.00_0.01/c21464_17627f9b56894eb38792e697c5a225c7%7Emv2.png",
+  "page": "https://www.dbphuoclocedu.com/",
+  "kind": "touch-icon",
+  "found": "danh sách gốc"
+ },
+ "dongan.edu.vn": {
+  "image": "https://dongan.edu.vn/Media/Images/1/logo-web_03022026023547106_ia3vciez.awk.png",
+  "page": "https://dongan.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "dongdogroup.edu.vn": {
+  "image": "https://dongdogroup.edu.vn/wp-content/uploads/2025/10/DONGDO_Logo_all-03-1.png",
+  "page": "https://dongdogroup.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "dreamsky.com.vn": {
+  "image": "https://dreamsky.com.vn/images/configs/2021/12/09/132835373593538111.png",
+  "page": "https://dreamsky.com.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "dreamsky.edu.vn": {
+  "image": "https://dreamsky.edu.vn/Images/configs/2024/12/30/logo-128.png",
+  "page": "https://dreamsky.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "dtdl.edu.vn": {
+  "image": "https://www.kthcm.edu.vn/wp-content/uploads/2023/10/Ten-truong-do-1000x159.png",
+  "page": "https://dtdl.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "dtlx.ntt.edu.vn": {
+  "image": "https://lam.ntt.edu.vn/Logo-DH-Nguyen-Tat-Thanh.webp",
+  "page": "http://dtlx.ntt.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "dulichsaigon.edu.vn": {
+  "image": "https://dulichsaigon.edu.vn/wp-content/uploads/2024/01/logo-pri.png",
+  "page": "https://dulichsaigon.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "edupia.vn": {
+  "image": "https://static.edupia.vn/dungchung/dungchung/core_cms/resources/uploads/common/images/2023/11/15/logo-babilala-1-1.png",
+  "page": "https://edupia.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ftcollege.edu.vn": {
+  "image": "https://ftcollege.edu.vn/wp-content/uploads/2026/05/logo-ftc.png",
+  "page": "https://ftcollege.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "gdnn-gdtxbinhtan.hcm.edu.vn": {
+  "image": "https://gdnn-gdtxbinhtan.hcm.edu.vn/Images/logohcm.png",
+  "page": "https://gdnn-gdtxbinhtan.hcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "gdnn-gdtxcangio.hcm.edu.vn": {
+  "image": "https://filethpt.hcm.shieldix.app/UploadImages/Config/gdnn-gdtxcangio/logo.png",
+  "page": "https://gdnn-gdtxcangio.hcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "gdnn-gdtxtanphu.hcm.edu.vn": {
+  "image": "https://filethpt.hcm.shieldix.app/UploadImages/2023/shcm/gdnn-gdtxtanphu/anhhaydung/logo_3062023958.jpg?w=350",
+  "page": "https://gdnn-gdtxtanphu.hcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "gdnngdtxq10.edu.vn": {
+  "image": "http://gdnngdtxq10.edu.vn/upload/hinhanh/logo-1137.png",
+  "page": "http://gdnngdtxq10.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "gdtx-sontay.edu.vn": {
+  "image": "https://gdtx-sontay.edu.vn/data/other/2/upload/thumbs/logo111111.jpg",
+  "page": "https://gdtx-sontay.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "gdtxbinhchanh.hcm.edu.vn": {
+  "image": "https://gdtxbinhchanh.hcm.edu.vn/Images/logohcm.png",
+  "page": "https://gdtxbinhchanh.hcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "gdtxhocmon.hcm.edu.vn": {
+  "image": "https://gdtxhocmon.hcm.edu.vn/Images/logohcm.png",
+  "page": "https://gdtxhocmon.hcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "gdtxq12.hcm.edu.vn": {
+  "image": "https://gdtxq12.hcm.edu.vn/Images/logohcm.png",
+  "page": "https://gdtxq12.hcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "gdtxq4.hcm.edu.vn": {
+  "image": "https://gdtxq4.hcm.edu.vn/Images/logohcm.png",
+  "page": "https://gdtxq4.hcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "gdtxq8.hcm.edu.vn": {
+  "image": "https://filethpt.hcm.shieldix.app/uploadimages/config/2026/gdtxq8/logo_21420261327.png",
+  "page": "https://gdtxq8.hcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "hcct.edu.vn": {
+  "image": "https://hcct.edu.vn/wp-content/uploads/2024/08/HCCT-01.png",
+  "page": "https://hcct.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "hctf.edu.vn": {
+  "image": "https://hctf.edu.vn/uploads/settings/logo.png",
+  "page": "https://hctf.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "hepc.edu.vn": {
+  "image": "https://www.hepc.edu.vn/images_cover/logo.png",
+  "page": "https://hepc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "heroenglish.edu.vn": {
+  "image": "https://heroenglish.edu.vn/img/hero-logo-full.png?v=x5ErhOWa29einovFKKb1o7zdYdBYkA84L_jTp3lW75M",
+  "page": "https://heroenglish.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "hht.edu.vn": {
+  "image": "https://hht.edu.vn/wp-content/uploads/2019/03/Bulsan_college_logo.png",
+  "page": "https://hht.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "hitu.edu.vn": {
+  "image": "https://hitu.edu.vn/wp-content/themes/hitutheme/assets/images/logo.png",
+  "page": "https://hitu.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "hnivc.edu.vn": {
+  "image": "https://hnivc.edu.vn/upload/images/logo/group-4.png",
+  "page": "https://hnivc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "hocthilaixe.com": {
+  "image": "https://hocthilaixe.com/upload/photo/logohocthilaixe-3104.jpg",
+  "page": "https://hocthilaixe.com/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "honda.com.vn": {
+  "image": "https://www.honda.com.vn/images/logo_honda_v1.png?v=20261208",
+  "page": "https://www.honda.com.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "hongduccollege.edu.vn": {
+  "image": "https://hongduccollege.edu.vn/uploads/banner/Thanh_2025/logo.jpg",
+  "page": "https://hongduccollege.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "hsc.edu.vn": {
+  "image": "https://hsc.edu.vn/wp-content/uploads/elementor/thumbs/HSC_CDNHS_logo-Text-Xanh-qz47ibkq7pf447jhteqfmnv1dpmkjv1fyxuqyqm41s.png",
+  "page": "https://hsc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "htcc.edu.vn": {
+  "image": "http://htcc.edu.vn/wp-content/uploads/2017/03/logotruong2.png",
+  "page": "https://htcc.edu.vn/",
+  "kind": "touch-icon",
+  "found": "danh sách gốc"
+ },
+ "htt.edu.vn": {
+  "image": "https://htt.edu.vn/wp-content/uploads/2025/02/logo-header-htt-1024x186.png",
+  "page": "https://htt.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "hvct.edu.vn": {
+  "image": "https://hvct.edu.vn/wp-content/uploads/2023/09/cropped-Untitled-design-4-180x180.png",
+  "page": "https://hvct.edu.vn/",
+  "kind": "touch-icon",
+  "found": "danh sách gốc"
+ },
+ "ich.edu.vn": {
+  "image": "https://ich.edu.vn/wp-content/uploads/2025/07/logo-main-menu-1024x261-1.png",
+  "page": "https://ich.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ielts-fighter.com": {
+  "image": "https://static.ebomb.edu.vn/ielts-fighter/images/logo.png",
+  "page": "https://ielts-fighter.com/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "ielts.com.vn": {
+  "image": "https://ielts.com.vn/styles/website/images/logo.png",
+  "page": "https://ielts.com.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "ieltsmentor.edu.vn": {
+  "image": "https://ieltsmentor.edu.vn/wp-content/uploads/2023/05/Layer_1-1.png",
+  "page": "https://ieltsmentor.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "ies.edu.vn": {
+  "image": "https://www.ies.edu.vn/images/ies-logo.webp",
+  "page": "https://www.ies.edu.vn/dashboard",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "iigvietnam.edu.vn": {
+  "image": "https://iigvietnam.edu.vn/images/co-dien/home/logo.webp",
+  "page": "https://iigvietnam.edu.vn/vi",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ispace.edu.vn": {
+  "image": "https://ispace.edu.vn/wp-content/uploads/2025/09/Logo-iSPACE-ver-4-01-1400x447.png",
+  "page": "https://ispace.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "itc.edu.vn": {
+  "image": "https://itc.edu.vn/Data/Sites/1/media/img/logo.png",
+  "page": "https://itc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "jaxtina.com": {
+  "image": "https://jaxtina.com/wp-content/themes/jax2024/img/logo-footer.png",
+  "page": "https://jaxtina.com/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "kent.edu.vn": {
+  "image": "https://kent.edu.vn/storage/kentv2/assets/images/logo.png",
+  "page": "https://kent.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "kthcm.edu.vn": {
+  "image": "https://kthcm.edu.vn/wp-content/uploads/2023/10/Ten-truong-do-1000x159.png",
+  "page": "https://kthcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ktktbd.edu.vn": {
+  "image": "https://ktktbd.edu.vn/wp-content/uploads/2025/02/cropped-logo-ktktbd.png",
+  "page": "https://ktktbd.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ktkthcm.edu.vn": {
+  "image": "https://ktkthcm.edu.vn/wp-content/uploads/2026/04/cropped-LOGO-HOTEC-green-1-180x180.png",
+  "page": "https://ktkthcm.edu.vn/",
+  "kind": "touch-icon",
+  "found": "danh sách gốc"
+ },
+ "ktktsaigon.edu.vn": {
+  "image": "https://ktktsaigon.edu.vn/wp-content/uploads/2026/01/logo-512x512-1.png",
+  "page": "https://ktktsaigon.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ktxd.edu.vn": {
+  "image": "http://ktxd.edu.vn/wp-content/uploads/2025/09/logo-truong.png",
+  "page": "https://ktxd.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "laixebachkhoa.com": {
+  "image": "https://laixebachkhoa.com/wp-content/uploads/2026/01/lai-xe-bach-khoa-logo.png",
+  "page": "https://laixebachkhoa.com/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "laixetruongvinh.com": {
+  "image": "https://laixetruongvinh.com/wp-content/uploads/2024/10/logoweb-1.png",
+  "page": "https://laixetruongvinh.com/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "langgo.edu.vn": {
+  "image": "https://langgo.edu.vn/images/svg/logo-langgo.webp",
+  "page": "https://langgo.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "lttc.edu.vn": {
+  "image": "https://lttc.edu.vn/media/g5wA2-5tItrGc2JBMsJ_5DOZ3oSBt2-EPIG2wI86C5ulJslHWijwZZREQLDGEp8ACMZMrzieY_BJbwAH9QvZnA.png",
+  "page": "https://lttc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "maxenglish.edu.vn": {
+  "image": "https://cnd.maxenglish.edu.vn/media/logo/logo-done1.png",
+  "page": "https://maxenglish.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "mayschool.edu.vn": {
+  "image": "https://mayschool.edu.vn/wp-content/uploads/logo_mayschool.png",
+  "page": "https://mayschool.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "mindshine.edu.vn": {
+  "image": "https://mindshine.edu.vn/wp-content/uploads/2026/09/cropped-Little-1-e1789826579730.png",
+  "page": "https://mindshine.edu.vn/",
+  "kind": "touch-icon",
+  "found": "danh sách gốc"
+ },
+ "mshoajunior.edu.vn": {
+  "image": "https://mshoajunior.edu.vn/html/images/logo.png",
+  "page": "https://mshoajunior.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "namsaigon.edu.vn": {
+  "image": "https://namsaigon.edu.vn/wp-content/uploads/2026/10/Banner-logo-truong-nsg-2026.webp",
+  "page": "https://namsaigon.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "nghethuathanoi.edu.vn": {
+  "image": "https://nghethuathanoi.edu.vn/wp-content/uploads/2025/11/LOGO_NEW.png",
+  "page": "https://nghethuathanoi.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ngocphuoc.edu.vn": {
+  "image": "https://ngocphuoc.edu.vn/wp-content/uploads/2021/10/logo.png",
+  "page": "https://ngocphuoc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "nhanlucquocte.edu.vn": {
+  "image": "https://nhanlucquocte.edu.vn/themes/default/images/logo_03.png",
+  "page": "https://nhanlucquocte.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "npedu.vn": {
+  "image": "https://npedu.vn/wp-content/uploads/2025/10/npedu-logo-1.png",
+  "page": "https://npedu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "ocean.edu.vn": {
+  "image": "https://ocean.edu.vn/Content/images/v2/logo.png?w=300",
+  "page": "https://ocean.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "phanhieuhcm.cfi.edu.vn": {
+  "image": "https://phanhieuhcm.cfi.edu.vn/vnt_upload/phongchucnang/02_2026/thumbs/(130x70)_crop_logo.jpg",
+  "page": "https://phanhieuhcm.cfi.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "phuongnam-et.edu.vn": {
+  "image": "https://phuongnam-et.edu.vn/images/New_Data_2026/header_logo(tb).png",
+  "page": "https://phuongnam-et.edu.vn/index.php?lang=vi",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "pingusenglish.vn": {
+  "image": "https://pingusenglish.vn/wp-content/uploads/2016/06/logo.png",
+  "page": "https://pingusenglish.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "pvcollege.edu.vn": {
+  "image": "https://pvcollege.edu.vn/wp-content/uploads/2025/04/logo-vs-ten-1400x282.png",
+  "page": "https://pvcollege.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "quangtrungco.edu.vn": {
+  "image": "https://quangtrungco.edu.vn/upload/logo.png",
+  "page": "https://quangtrungco.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "quoctekhoiviet.edu.vn": {
+  "image": "https://quoctekhoiviet.edu.vn/uploads/images/2019/09/337x91-1567405130-single_info10-logo.png",
+  "page": "https://quoctekhoiviet.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "regal.edu.vn": {
+  "image": "https://regal.edu.vn/images/configs/2022/08/22/logo-re-huy-hieu-1-1-163.png",
+  "page": "https://regal.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "res.edu.vn": {
+  "image": "https://res.edu.vn/wp-content/uploads/2020/12/cropped-RES-logo-basic@2x-180x180.png",
+  "page": "https://res.edu.vn/",
+  "kind": "touch-icon",
+  "found": "danh sách gốc"
+ },
+ "saigon3.edu.vn": {
+  "image": "https://saigon3.edu.vn/wp-content/uploads/2023/03/logosg3new.png",
+  "page": "https://saigon3.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "saigontourist-stt.com": {
+  "image": "https://saigontourist-stt.com/images/logo/logo_longphu%20(92%20x%2092).jpg",
+  "page": "https://saigontourist-stt.com/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "saigontourist.edu.vn": {
+  "image": "https://saigontourist.edu.vn/Themes/STHC/Assets/images/logo2.png",
+  "page": "https://saigontourist.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "sathachhocmon.edu.vn": {
+  "image": "https://sathachhocmon.edu.vn/thumbs/150x150x2/upload/photo/logo-web-mekong-1751272309.png.webp",
+  "page": "https://sathachhocmon.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "scotsenglish.edu.vn": {
+  "image": "https://scotsenglish.edu.vn/storage/photos/1/news/logo.png",
+  "page": "https://scotsenglish.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "sgc.edu.vn": {
+  "image": "https://sgc.edu.vn/static/images/logoSGGD.png",
+  "page": "https://sgc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "sgt.edu.vn": {
+  "image": "https://sgt.edu.vn/wp-content/uploads/2026/11/LOGO-TRANG-MAU-1400x295.png",
+  "page": "https://sgt.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "sitc.edu.vn": {
+  "image": "https://www.sitc.edu.vn/smartcore/template/default/view/common/header/desktop/default/images/logo-sitc.webp?v=1.47",
+  "page": "https://www.sitc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "sp.edu.vn": {
+  "image": "https://www.sp.edu.vn/_next/image?url=%2Fimages%2Fspmet-logo.jpg&w=3840&q=75",
+  "page": "https://www.sp.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "suleco.vn": {
+  "image": "https://suleco.vn/data/sites/1/skins/default/img/logo.png",
+  "page": "https://suleco.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "summit.edu.vn": {
+  "image": "https://summit.edu.vn/wp-content/uploads/2024/11/342x117-logo-summit-since-2010-pdf-01-1.png",
+  "page": "https://summit.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "tapdoanlachong.vn": {
+  "image": "https://tapdoanlachong.vn/wp-content/uploads/2023/06/4_2-1.png",
+  "page": "https://tapdoanlachong.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "tata.edu.vn": {
+  "image": "https://tata.edu.vn/wp-content/uploads/2024/07/Tata-English-Logo-09-1.png",
+  "page": "https://tata.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "tcnthhn.edu.vn": {
+  "image": "https://tcnthhn.edu.vn/wp-content/uploads/logo-banner-8888-1-1.png",
+  "page": "https://tcnthhn.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "tcntt.edu.vn": {
+  "image": "https://tcntt.edu.vn/web/image/website/1/logo/NTTC?unique=9682302",
+  "page": "https://tcntt.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "tdc.edu.vn": {
+  "image": "https://media.tdc.edu.vn/Media/1_TH1082/FolderFunc/202505/Images/logo-truong-dai-hoc-su-pham-ky-thuat-tp-ho-chi-minh-20250522024919-e.png",
+  "page": "https://tdc.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "tecserco.com.vn": {
+  "image": "https://tecserco.com.vn/shop/images/tecserco/LOGO%20Tecserco%201.4.jpg",
+  "page": "https://tecserco.com.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "thanhmaihsk.edu.vn": {
+  "image": "https://thanhmaihsk.edu.vn/wp-content/uploads/2020/02/thanhmaihsk.png",
+  "page": "https://thanhmaihsk.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "thanhtambonsai.com": {
+  "image": "https://www.thanhtambonsai.com/images/banner/logo-violet2.png",
+  "page": "https://www.thanhtambonsai.com/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "tienbo.edu.vn": {
+  "image": "https://tienbo.edu.vn/wp-content/uploads/2024/02/logo.png",
+  "page": "https://tienbo.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "tonghopsaigon.edu.vn": {
+  "image": "https://tonghopsaigon.edu.vn/wp-content/uploads/2017/12/safi-logo-retina-300x99.png",
+  "page": "https://tonghopsaigon.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "tonghoptphcm.edu.vn": {
+  "image": "https://tonghoptphcm.edu.vn/wp-content/uploads/2022/08/Logo-2022.png",
+  "page": "https://tonghoptphcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "truecolors.edu.vn": {
+  "image": "http://truecolors.edu.vn/wp-content/uploads/2020/03/logo_small-1.png",
+  "page": "https://truecolors.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "trungcapsaigon.edu.vn": {
+  "image": "https://trungcapsaigon.edu.vn/wp-content/uploads/2025/12/logo-TSG-college-32x32cm-min-800x800-1.png",
+  "page": "https://trungcapsaigon.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "trungcapykhoapasteur.com": {
+  "image": "https://trungcapykhoapasteur.com/wp-content/uploads/logo-trung-cap-y-khoa-pasteur.png",
+  "page": "https://trungcapykhoapasteur.com/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "trungtamhoanggia.com": {
+  "image": "https://trungtamhoanggia.com/Images/Website/04342025_113425logo%20TT%20Hoang%20Gia-02.png",
+  "page": "https://trungtamhoanggia.com/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "trungtamphumyhung.com.vn": {
+  "image": "https://trungtamphumyhung.com.vn/uploads/cms/editor/Images/Trungtamphumyhung/Logo/LOGO.png",
+  "page": "https://trungtamphumyhung.com.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "trungtamthanhdat.vn": {
+  "image": "https://trungtamthanhdat.vn/wp-content/uploads/2021/10/trung-tam-lai-xe-thanh-dat-logo.jpg",
+  "page": "https://trungtamthanhdat.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "truongcaodangduocsaigon.edu.vn": {
+  "image": "https://truongcaodangduocsaigon.edu.vn/images/icon/logo.png",
+  "page": "https://truongcaodangduocsaigon.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "truongcaodangyduocpasteur.edu.vn": {
+  "image": "https://truongcaodangyduocpasteur.edu.vn/wp-content/uploads/2023/07/logo.png",
+  "page": "https://truongcaodangyduocpasteur.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "truongcongdoanbd.edu.vn": {
+  "image": "https://truongcongdoanbd.edu.vn/upload/banner/TTKF_logonew.png",
+  "page": "https://truongcongdoanbd.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "truongdaiviet.edu.vn": {
+  "image": "https://truongdaiviet.edu.vn/public/upload/company_m/logoblack/truong-trung-cap-dai-viet-tp-ho-chi-minh-b6d70.png",
+  "page": "https://truongdaiviet.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "truongdaylaixesaigon.edu.vn": {
+  "image": "https://trungtamgdnnlaixesaigon.edu.vn/wp-content/uploads/2021/03/logo-lai-xe-sai-gon-white.png",
+  "page": "https://trungtamgdnnlaixesaigon.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "truongmuahcm.vn": {
+  "image": "https://truongmuahcm.vn/storage/image/logo-60-x-60-jpg.jpg",
+  "page": "https://truongmuahcm.vn/vn",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "truongtaynama.edu.vn": {
+  "image": "https://truongtaynama.edu.vn/wp-content/uploads/2019/02/cropped-Logo_TayNamA-2-180x180.png",
+  "page": "https://truongtaynama.edu.vn/",
+  "kind": "touch-icon",
+  "found": "danh sách gốc"
+ },
+ "truongvietmy.edu.vn": {
+  "image": "https://truongvietmy.edu.vn/uploads/system/cb0ad9132928a42f70797a828062dc5b.png",
+  "page": "https://truongvietmy.edu.vn/",
+  "kind": "touch-icon",
+  "found": "danh sách gốc"
+ },
+ "vanlangsaigon.edu.vn": {
+  "image": "https://vanlangsaigon.edu.vn/wp-content/uploads/2025/06/logo-caodangvanlang-saigon.png",
+  "page": "https://vanlangsaigon.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "vhnthcm.edu.vn": {
+  "image": "https://vhnthcm.edu.vn/wp-content/uploads/2026/12/cropped-cropped-LOGO.png",
+  "page": "https://vhnthcm.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "vhs.edu.vn": {
+  "image": "https://vhs.edu.vn/wp-content/uploads/2021/03/logo-yduocvanhanh2.png",
+  "page": "https://vhs.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "viaenglish.edu.vn": {
+  "image": "https://viaenglish.edu.vn/uploads/demo/logo.png",
+  "page": "https://viaenglish.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "victoriacollege.edu.vn": {
+  "image": "https://cdn.hstatic.net/themes/200000920111/1001443303/14/logo.png?v=77",
+  "page": "https://victoriacollege.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "vietgiao.edu.vn": {
+  "image": "https://vietgiao.edu.vn/wp-content/uploads/2020/03/truong-viet-giao.png",
+  "page": "https://vietgiao.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "vov.edu.vn": {
+  "image": "https://vov.edu.vn/frontend/home/images/logo.png",
+  "page": "https://vov.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ },
+ "vsvc.edu.vn": {
+  "image": "https://vsvc.edu.vn/uploads/12-2017/logo.png",
+  "page": "https://vsvc.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "vus.edu.vn": {
+  "image": "https://vus.edu.vn/webroot/css/images/apple-touch-icon.png?v=2",
+  "page": "https://vus.edu.vn/",
+  "kind": "touch-icon",
+  "found": "tìm theo tên"
+ },
+ "xaydunghanoi.edu.vn": {
+  "image": "https://xaydunghanoi.edu.vn/files/id/1116",
+  "page": "https://xaydunghanoi.edu.vn/",
+  "kind": "icon",
+  "found": "danh sách gốc"
+ },
+ "yhn.edu.vn": {
+  "image": "https://yhn.edu.vn/Portals/0/logo1.png?ver=_K3exN6n99Ems_s6jNzcnA%3d%3d",
+  "page": "https://yhn.edu.vn/",
+  "kind": "img-logo",
+  "found": "danh sách gốc"
+ }
+}

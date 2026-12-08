@@ -1,4 +1,8 @@
 ---
+/**
+ * Dãy 5 ô sao: ô tô màu theo mức điểm (đỏ → cam → vàng → xanh), sao trắng ở giữa.
+ * Màu đổi theo điểm nên liếc qua danh sách là phân biệt được nơi tốt và nơi tệ.
+ */
 interface Props {
   /** 0-5, nhận số lẻ */
   value: number;
@@ -6,20 +10,26 @@ interface Props {
 }
 
 const { value, size = 16 } = Astro.props;
-const percent = Math.max(0, Math.min(100, (value / 5) * 100));
-const path = 'm12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6-5.1-2.7-5.1 2.7 1-5.6-4.1-4 5.7-.8L12 3.8Z';
+const clamped = Math.max(0, Math.min(5, value));
+const color =
+  clamped === 0 ? '#d9dce3' : clamped < 1.8 ? '#e5383b' : clamped < 2.8 ? '#f3722c' : clamped < 3.8 ? '#f5a623' : clamped < 4.5 ? '#7cb518' : '#1f9d55';
+const EMPTY = '#d9dce3';
+const box = Math.round(size * 1.25);
+const path = 'm12 4.6 2.2 4.6 5 .7-3.6 3.5.9 5-4.5-2.4-4.5 2.4.9-5L4.8 9.9l5-.7L12 4.6Z';
+const boxes = [0, 1, 2, 3, 4].map((index) => {
+  const fill = Math.max(0, Math.min(1, clamped - index));
+  if (fill >= 1) return color;
+  if (fill === 0) return EMPTY;
+  return `linear-gradient(90deg, ${color} ${fill * 100}%, ${EMPTY} ${fill * 100}%)`;
+});
 ---
 
-<span
-  class="relative inline-block align-middle leading-none"
-  style={`width:${size * 5}px;height:${size}px`}
-  role="img"
-  aria-label={`${value.toLocaleString('vi-VN')} trên 5 sao`}
->
-  <span class="absolute inset-0 flex text-cream-300">
-    {[0, 1, 2, 3, 4].map(() => <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d={path} /></svg>)}
-  </span>
-  <span class="absolute inset-y-0 left-0 flex overflow-hidden text-candle" style={`width:${percent}%`}>
-    {[0, 1, 2, 3, 4].map(() => <svg class="shrink-0" width={size} height={size} viewBox="0 0 24 24" fill="currentColor"><path d={path} /></svg>)}
-  </span>
+<span class="inline-flex shrink-0 gap-[3px] align-middle" role="img" aria-label={`${clamped.toLocaleString('vi-VN')} trên 5 sao`}>
+  {
+    boxes.map((background) => (
+      <span class="flex items-center justify-center rounded-[3px]" style={`width:${box}px;height:${box}px;background:${background}`}>
+        <svg width={size} height={size} viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d={path} /></svg>
+      </span>
+    ))
+  }
 </span>
