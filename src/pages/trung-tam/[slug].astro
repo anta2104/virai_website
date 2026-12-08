@@ -1,0 +1,249 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CenterCard from '../../components/CenterCard.astro';
+import Icon from '../../components/Icon.astro';
+import ReviewCard from '../../components/ReviewCard.astro';
+import ScoreRing from '../../components/ScoreRing.astro';
+import Stars from '../../components/Stars.astro';
+import { getDb } from '../../lib/db';
+import { env } from '../../lib/env';
+import { notFound } from '../../lib/guards';
+import {
+  CATEGORIES,
+  CITIES,
+  centerPath,
+  centerPlace,
+  centerTitle,
+  formatTuition,
+  getCenterBySlug,
+  isCategory,
+  isCity,
+  listPublished,
+  ratingsOf,
+  siblingCenters,
+} from '../../lib/centers';
+import { site } from '../../lib/site';
+import { CONFIDENCE_LABEL, CRITERIA, tierOf, trustScore, type Tone } from '../../lib/trust';
+
+const db = getDb(env.DB);
+const center = await getCenterBySlug(db, Astro.params.slug ?? '');
+const viewer = Astro.locals.user;
+
+// Cơ sở chờ duyệt chỉ người đề xuất và admin xem được
+const visible =
+  center &&
+  (center.status === 'active' ||
+    center.status === 'closed' ||
+    (center.status === 'pending' && viewer && (viewer.role === 'admin' || viewer.id === center.createdBy)));
+if (!center || !visible) return notFound('Không tìm thấy cơ sở này');
+
+const [reviews, siblings] = await Promise.all([listPublished(db, center.id), siblingCenters(db, center, 6)]);
+const trust = trustScore(reviews.map(({ review }) => ({ ratings: ratingsOf(review), tone: review.tone as Tone })));
+const tier = tierOf(trust.score);
+const category = isCategory(center.category) ? CATEGORIES[center.category] : null;
+const cityLabel = isCity(center.city) ? CITIES[center.city] : center.city;
+const title = centerTitle(center);
+
+const tuitions = reviews.map(({ review }) => review.tuition).filter((value): value is number => Boolean(value));
+const tuitionRange =
+  tuitions.length === 0
+    ? null
+    : tuitions.length === 1
+      ? formatTuition(tuitions[0]!)
+      : `${formatTuition(Math.min(...tuitions))} – ${formatTuition(Math.max(...tuitions))}`;
+
+const sent = Astro.url.searchParams.get('da-gui');
+const aiEdited = Astro.url.searchParams.has('ai-sua');
+const writeHref = `/viet-review?trung-tam=${center.slug}`;
+const reportHref = `/bao-cao?trung-tam=${center.slug}`;
+const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${center.brand} ${center.address}`)}`;
+
+const facts = [
+  ['Ngành', category?.label ?? ''],
+  ['Địa bàn', centerPlace(center)],
+  ['Điện thoại', center.phone],
+  ['Hạng / ngành đào tạo', center.licenseClasses],
+].filter(([, value]) => value);
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'EducationalOrganization',
+  name: title,
+  address: { '@type': 'PostalAddress', streetAddress: center.address, addressLocality: cityLabel, addressCountry: 'VN' },
+  ...(center.website ? { url: center.website } : {}),
+  ...(trust.count > 0 && trust.criteria
+    ? {
+        aggregateRating: {
+          '@type': 'AggregateRating',
+          ratingValue: (Object.values(trust.criteria).reduce((a, b) => a + b, 0) / CRITERIA.length).toFixed(1),
+          bestRating: 5,
+          worstRating: 1,
+          reviewCount: trust.count,
+        },
+      }
+    : {}),
+};
+---
+
+<SiteLayout
+  title={`${title} – review của học viên · ${site.name}`}
+  description={`${trust.count > 0 ? `${trust.count} review của học viên` : 'Thông tin và review'} về ${title}, ${center.address}. Chất lượng dạy, học phí thực trả, có đúng cam kết không.`}
+  noindex={center.status === 'pending'}
+  jsonLd={jsonLd}
+>
+  <section class="px-4 py-8 sm:px-6 lg:px-8 lg:py-12">
+    <div class="container-page">
+      <nav class="mono flex flex-wrap items-center gap-x-2 text-[0.6875rem] tracking-wide text-ink-500 uppercase" aria-label="Đường dẫn">
+        <a class="hover:text-clay-600" href="/trung-tam">Tra cứu</a>
+        <span>/</span>
+        <a class="hover:text-clay-600" href={`/trung-tam?nganh=${center.category}&tp=${center.city}`}>{category?.short} · {cityLabel}</a>
+      </nav>
+
+      {sent === 'dang' && (
+        <p class="alert-success mt-5" role="status">
+          Review của bạn đã lên trang. Cảm ơn bạn.{aiEdited && ' AI đã viết lại vài đoạn có lời lẽ công kích; bản gốc xem ở trang Tài khoản.'}
+        </p>
+      )}
+      {center.status === 'pending' && (
+        <p class="alert-info mt-5" role="status">Cơ sở này đang chờ admin xác nhận, chưa hiện trong tra cứu.</p>
+      )}
+      {center.status === 'closed' && (
+        <p class="alert-info mt-5" role="status">Cơ sở này được ghi nhận là đã ngừng hoạt động. Review cũ vẫn giữ để tham khảo.</p>
+      )}
+
+      <div class="mt-6 grid gap-8 lg:grid-cols-[22rem_1fr] lg:items-start">
+        <!-- ── Thẻ cơ sở ── -->
+        <aside class="space-y-6 lg:sticky lg:top-24">
+          <div class="card p-6">
+            <div class="flex items-start justify-between gap-3">
+              <p class="mono text-[0.6875rem] tracking-[0.16em] text-ink-500 uppercase">Cơ sở</p>
+              {trust.count > 0 && <span class:list={['stamp', tier.badge.split(' ').find((c) => c.startsWith('text-'))]}>{tier.label}</span>}
+            </div>
+            <div class="mt-3 flex items-center gap-4">
+              <ScoreRing score={trust.score} size={96} />
+              <div class="min-w-0">
+                <h1 class="font-serif text-2xl leading-tight font-black text-ink-900">{center.brand}</h1>
+                {center.branchName && <p class="mt-1 text-sm font-semibold text-ink-700">{center.branchName}</p>}
+              </div>
+            </div>
+
+            <p class="mt-4 flex items-start gap-2 text-sm text-ink-700">
+              <span class="mono mt-0.5 shrink-0 text-[0.625rem] tracking-widest text-clay-600 uppercase">Đ/c</span>
+              <span>
+                {center.address}
+                <a class="mt-1 block text-xs text-ink-500 underline decoration-dotted underline-offset-4 hover:text-clay-600" href={mapsHref} target="_blank" rel="noopener nofollow">Mở trên bản đồ</a>
+              </span>
+            </p>
+
+            <dl class="mt-4 space-y-2 border-t border-dashed border-ink-900/40 pt-4 text-sm">
+              {facts.map(([label, value]) => (
+                <div class="flex items-baseline gap-2">
+                  <dt class="mono shrink-0 text-[0.6875rem] tracking-wide text-ink-500 uppercase">{label}</dt>
+                  <span class="min-w-4 flex-1 border-b border-dotted border-ink-900/40" />
+                  <dd class="max-w-[62%] text-right font-medium text-ink-900">{value}</dd>
+                </div>
+              ))}
+              {tuitionRange && (
+                <div class="flex items-baseline gap-2">
+                  <dt class="mono shrink-0 text-[0.6875rem] tracking-wide text-ink-500 uppercase">Học phí thực trả</dt>
+                  <span class="min-w-4 flex-1 border-b border-dotted border-ink-900/40" />
+                  <dd class="max-w-[62%] text-right font-medium text-ink-900">{tuitionRange}</dd>
+                </div>
+              )}
+            </dl>
+
+            {center.website && (
+              <a class="mt-4 inline-flex items-center gap-1.5 text-sm text-ink-700 underline decoration-clay-500 decoration-2 underline-offset-4 hover:text-clay-600" href={center.website} target="_blank" rel="noopener nofollow">
+                <Icon name="external" size={14} weight={1.8} />
+                Website của trung tâm
+              </a>
+            )}
+
+            <p class="mt-5 border-t border-dashed border-ink-900/40 pt-4 text-sm text-ink-700">
+              <strong class="text-ink-900">Điểm uy tín</strong> · {trust.count} review · {CONFIDENCE_LABEL[trust.confidence]}
+            </p>
+            {trust.criteria && (
+              <dl class="mt-3 space-y-2 text-sm">
+                {CRITERIA.map((criterion) => (
+                  <div class="flex items-center justify-between gap-3">
+                    <dt class="text-ink-700">{criterion.label}</dt>
+                    <dd class="flex items-center gap-2">
+                      <Stars value={trust.criteria![criterion.key]} size={14} />
+                      <span class="mono w-7 text-right font-bold text-ink-900">{trust.criteria![criterion.key].toLocaleString('vi-VN')}</span>
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+
+            {center.status !== 'closed' && (
+              <a href={writeHref} class="btn-primary mt-6 w-full">
+                <Icon name="pencil" size={16} weight={2} />
+                Viết review về cơ sở này
+              </a>
+            )}
+          </div>
+
+          {(center.licenseNumber || center.sourceUrl) && (
+            <div class="card-flat p-5 text-sm">
+              <p class="eyebrow">Nguồn thông tin cơ sở</p>
+              {center.licenseNumber && (
+                <p class="mt-2 text-ink-700">
+                  Giấy phép số <strong class="text-ink-900">{center.licenseNumber}</strong>
+                  {center.licenseIssuer && `, ${center.licenseIssuer} cấp`}{center.licenseDate && ` ngày ${center.licenseDate.split('-').reverse().join('/')}`}.
+                </p>
+              )}
+              {center.sourceUrl && (
+                <p class="mt-2 text-ink-700">
+                  Tên và địa chỉ lấy từ:
+                  <a class="link-quiet break-words" href={center.sourceUrl} target="_blank" rel="noopener nofollow">{center.sourceTitle || 'tài liệu công khai'}</a>{center.sourceFetchedAt && ` (truy cập ${center.sourceFetchedAt.split('-').reverse().join('/')})`}.
+                </p>
+              )}
+              <p class="mt-2 text-xs text-ink-500">Thông tin có thể đã thay đổi. Thấy sai, bạn báo giúp ở cuối trang.</p>
+            </div>
+          )}
+
+          <div class="card-flat bg-cream-100 p-5 text-sm text-ink-700">
+            <p class="flex items-center gap-2 font-semibold text-ink-900">
+              <Icon name="scale" size={16} weight={1.8} />
+              Đọc với sự dè dặt
+            </p>
+            <p class="mt-2">Review là trải nghiệm một phía của học viên, {site.name} không kiểm chứng từng chi tiết. Nên đọc nhiều bài và hỏi thẳng trung tâm trước khi quyết định.</p>
+          </div>
+        </aside>
+
+        <!-- ── Review ── -->
+        <div>
+          <h2 class="text-3xl">{trust.count > 0 ? `${trust.count} review` : 'Chưa có review'}</h2>
+          {reviews.length === 0 && (
+            <div class="card mt-5 p-6 sm:p-8">
+              <p class="font-serif text-2xl font-extrabold text-ink-900">Bạn từng học ở đây?</p>
+              <p class="mt-2 text-ink-700">Chưa ai viết về cơ sở này. Vài dòng của bạn về học phí thực trả và chất lượng dạy sẽ giúp người đến sau đỡ phải đoán.</p>
+              {center.status !== 'closed' && <a href={writeHref} class="btn-accent mt-5">Viết review đầu tiên</a>}
+            </div>
+          )}
+          <div class="mt-5 space-y-5">
+            {reviews.map(({ review, authorName }) => (
+              <ReviewCard review={review} authorName={authorName} reportHref={`${reportHref}&review=${review.id}`} />
+            ))}
+          </div>
+
+          {siblings.length > 0 && (
+            <div class="mt-12">
+              <h2 class="text-2xl">Cơ sở khác của {center.brand}</h2>
+              <p class="mt-1 text-sm text-ink-500">Mỗi cơ sở có trang và điểm riêng.</p>
+              <div class="mt-4 grid gap-4 md:grid-cols-2">
+                {siblings.map((sibling) => <CenterCard center={sibling} hideCategory />)}
+              </div>
+            </div>
+          )}
+
+          <p class="mt-12 border-t border-cream-300 pt-5 text-sm text-ink-500">
+            Thông tin cơ sở sai, cơ sở đã đóng cửa, hoặc bạn là đại diện trung tâm?
+            <a class="link-quiet" href={reportHref}>Báo cho chúng tôi</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

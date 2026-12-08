@@ -11,7 +11,7 @@ export const GET: APIRoute = async ({ request }) => {
     siteOgHtml({
       brand: site.name,
       title: 'Người ấy từng yêu ra sao?',
-      subtitle: 'Tra điểm uy tín và review người yêu cũ, có kiểm duyệt miệt thị và chỉ trích quá đà.',
+      subtitle: 'Review của học viên về trung tâm lái xe, tiếng Anh, dạy nghề tại TP.HCM và Hà Nội.',
     }),
     fonts,
   );

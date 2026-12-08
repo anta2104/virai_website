@@ -6,7 +6,7 @@
 import type { APIRoute } from 'astro';
 import { getDb } from '../../../lib/db';
 import { env } from '../../../lib/env';
-import { processAiQueue } from '../../../lib/reviews';
+import { processAiQueue } from '../../../lib/centers';
 
 export const prerender = false;
 

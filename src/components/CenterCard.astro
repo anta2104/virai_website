@@ -1,0 +1,46 @@
+---
+import ScoreRing from './ScoreRing.astro';
+import type { Center } from '../lib/db/schema';
+import { CATEGORIES, centerPath, centerPlace, isCategory } from '../lib/centers';
+import { tierOf } from '../lib/trust';
+
+interface Props {
+  center: Center;
+  /** Ẩn nhãn ngành khi cả danh sách cùng một ngành */
+  hideCategory?: boolean;
+}
+
+const { center, hideCategory = false } = Astro.props;
+const tier = tierOf(center.score);
+const category = isCategory(center.category) ? CATEGORIES[center.category].short : '';
+---
+
+<a
+  href={centerPath(center.slug)}
+  class="card-flat group flex items-start gap-4 p-4 transition hover:border-ink-900 hover:shadow-[4px_4px_0_0_var(--color-ink-900)]"
+>
+  <ScoreRing score={center.score} size={64} />
+  <div class="min-w-0 flex-1">
+    <p class="mono truncate text-[0.6875rem] tracking-[0.12em] text-clay-600 uppercase">
+      {!hideCategory && category && `${category} · `}{centerPlace(center)}
+    </p>
+    <p class="mt-0.5 line-clamp-2 font-serif text-lg leading-snug font-extrabold text-ink-900 group-hover:text-clay-600">
+      {center.brand}
+    </p>
+    {center.branchName && <p class="truncate text-sm font-medium text-ink-700">{center.branchName}</p>}
+    <p class="mt-0.5 line-clamp-2 text-sm text-ink-500">{center.address}</p>
+    <p class="mt-2 flex flex-wrap items-center gap-2 text-xs text-ink-500">
+      {
+        center.reviewCount > 0 ? (
+          <>
+            <span class:list={['badge', tier.badge]}>{tier.label}</span>
+            <span>{center.reviewCount} review</span>
+          </>
+        ) : (
+          <span class="badge bg-cream-200 text-ink-700">Chưa có review</span>
+        )
+      }
+      {center.licenseNumber && <span class="badge bg-sage-100 text-sage-700">Có trong danh sách cấp phép</span>}
+    </p>
+  </div>
+</a>

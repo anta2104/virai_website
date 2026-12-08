@@ -284,6 +284,146 @@ export const profileFollows = sqliteTable(
   ],
 );
 
+// ── Review trung tâm đào tạo (từ 08/12/2026) ───────────────────────────────────
+// Các bảng `ex_profiles`, `reviews`, `reports` ở trên thuộc sản phẩm review người
+// yêu cũ đã gỡ. Giữ định nghĩa để không mất dữ liệu cũ; code không còn đọc.
+
+/**
+ * Một CƠ SỞ (địa điểm) của trung tâm. Đây là đơn vị được review: cùng thương
+ * hiệu nhưng khác địa chỉ là hai dòng.
+ */
+export const centers = sqliteTable(
+  'centers',
+  {
+    id: text('id').primaryKey(),
+    slug: text('slug').notNull(),
+    /** Tên thương hiệu / tên trung tâm như nguồn ghi */
+    brand: text('brand').notNull(),
+    /** Tên đã bỏ dấu, viết thường — để tìm kiếm và gom chi nhánh */
+    brandKey: text('brand_key').notNull(),
+    /** Tên riêng của cơ sở, vd "Cơ sở 2", "Chi nhánh Thủ Đức" */
+    branchName: text('branch_name').notNull().default(''),
+    /** 'lai-xe' | 'tieng-anh' | 'day-nghe' — xem lib/centers.ts */
+    category: text('category').notNull(),
+    /** 'ho-chi-minh' | 'ha-noi' */
+    city: text('city').notNull(),
+    district: text('district').notNull().default(''),
+    ward: text('ward').notNull().default(''),
+    address: text('address').notNull(),
+    addressKey: text('address_key').notNull(),
+    phone: text('phone').notNull().default(''),
+    website: text('website').notNull().default(''),
+    licenseNumber: text('license_number').notNull().default(''),
+    licenseIssuer: text('license_issuer').notNull().default(''),
+    /** YYYY-MM-DD hoặc rỗng */
+    licenseDate: text('license_date').notNull().default(''),
+    /** Hạng đào tạo (lái xe) hoặc ngành nghề được cấp phép, như nguồn ghi */
+    licenseClasses: text('license_classes').notNull().default(''),
+    /** Nguồn của thông tin cơ sở, để truy vết và sửa khi sai */
+    sourceUrl: text('source_url').notNull().default(''),
+    sourceTitle: text('source_title').notNull().default(''),
+    sourceFetchedAt: text('source_fetched_at').notNull().default(''),
+    /** 'seed' = nhập từ nguồn công khai | 'user' = người dùng thêm */
+    origin: text('origin').notNull().default('seed'),
+    /** 'active' | 'pending' (người dùng thêm, chờ duyệt) | 'hidden' | 'closed' */
+    status: text('status').notNull().default('active'),
+    hiddenReason: text('hidden_reason'),
+    /** Cache điểm uy tín 0-100, null khi chưa có review */
+    score: integer('score'),
+    reviewCount: integer('review_count').notNull().default(0),
+    lastReviewAt: integer('last_review_at'),
+    createdBy: text('created_by').references(() => users.id, { onDelete: 'set null' }),
+    createdAt: createdAt(),
+    updatedAt: integer('updated_at')
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [
+    uniqueIndex('centers_slug_unique').on(t.slug),
+    uniqueIndex('centers_identity_unique').on(t.brandKey, t.addressKey, t.category),
+    index('centers_browse_idx').on(t.status, t.category, t.city),
+    index('centers_brand_idx').on(t.brandKey),
+    index('centers_recent_idx').on(t.status, t.lastReviewAt),
+  ],
+);
+
+export const centerReviews = sqliteTable(
+  'center_reviews',
+  {
+    id: text('id').primaryKey(),
+    centerId: text('center_id')
+      .notNull()
+      .references(() => centers.id, { onDelete: 'cascade' }),
+    userId: text('user_id')
+      .notNull()
+      .references(() => users.id, { onDelete: 'cascade' }),
+    anonymous: integer('anonymous').notNull().default(1),
+    /** Khoá đã học, chữ tự do: "IELTS 6.5", "Lái xe hạng B" */
+    course: text('course').notNull(),
+    /** Tên gọi giáo viên (tuỳ chọn). Trang công khai chỉ hiện dạng rút gọn. */
+    teacher: text('teacher').notNull().default(''),
+    studiedYear: integer('studied_year'),
+    /** Học phí thực trả, đồng. Null nếu người viết không nêu. */
+    tuition: integer('tuition'),
+
+    ratingTeaching: integer('rating_teaching').notNull(),
+    ratingCommitment: integer('rating_commitment').notNull(),
+    ratingFee: integer('rating_fee').notNull(),
+    ratingFacility: integer('rating_facility').notNull(),
+    ratingSupport: integer('rating_support').notNull(),
+
+    pros: text('pros').notNull().default(''),
+    content: text('content').notNull(),
+    /** Bản gốc trước khi AI sửa đoạn công kích; null nếu AI không sửa */
+    originalPros: text('original_pros'),
+    originalContent: text('original_content'),
+
+    /** 'published' | 'pending' | 'rejected' | 'hidden' */
+    status: text('status').notNull().default('pending'),
+    tone: text('tone').notNull().default('can-bang'),
+    flags: text('flags').notNull().default('[]'),
+    aiChecked: integer('ai_checked').notNull().default(0),
+    adminNote: text('admin_note'),
+    createdAt: createdAt(),
+    updatedAt: integer('updated_at')
+      .notNull()
+      .default(sql`(unixepoch())`),
+  },
+  (t) => [
+    uniqueIndex('center_reviews_center_user_unique').on(t.centerId, t.userId),
+    index('center_reviews_center_status_idx').on(t.centerId, t.status),
+    index('center_reviews_status_idx').on(t.status, t.createdAt),
+    index('center_reviews_user_idx').on(t.userId),
+  ],
+);
+
+export const centerReports = sqliteTable(
+  'center_reports',
+  {
+    id: text('id').primaryKey(),
+    centerId: text('center_id')
+      .notNull()
+      .references(() => centers.id, { onDelete: 'cascade' }),
+    reviewId: text('review_id').references(() => centerReviews.id, { onDelete: 'cascade' }),
+    reason: text('reason').notNull(),
+    detail: text('detail').notNull().default(''),
+    contactEmail: text('contact_email'),
+    userId: text('user_id').references(() => users.id, { onDelete: 'set null' }),
+    /** 'open' | 'resolved' | 'dismissed' */
+    status: text('status').notNull().default('open'),
+    resolution: text('resolution'),
+    createdAt: createdAt(),
+    resolvedAt: integer('resolved_at'),
+  },
+  (t) => [
+    index('center_reports_status_idx').on(t.status, t.createdAt),
+    index('center_reports_review_idx').on(t.reviewId),
+  ],
+);
+
+export type Center = typeof centers.$inferSelect;
+export type CenterReview = typeof centerReviews.$inferSelect;
+export type CenterReport = typeof centerReports.$inferSelect;
 export type User = typeof users.$inferSelect;
 export type PlusOrder = typeof plusOrders.$inferSelect;
 export type Session = typeof sessions.$inferSelect;

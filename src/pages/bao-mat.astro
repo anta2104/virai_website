@@ -5,9 +5,9 @@ import { site } from '../lib/site';
 /**
  * BẢN NHÁP — mô tả đúng những gì code hiện đang lưu, nhưng chưa được luật sư rà
  * soát theo quy định về bảo vệ dữ liệu cá nhân. Cần xem lại trước khi công bố,
- * đặc biệt phần dữ liệu của người được review (họ không tự đăng ký).
+ * đặc biệt phần giáo viên, nhân viên được nhắc trong review.
  */
-const updated = '02/12/2026';
+const updated = '08/12/2026';
 
 const sections = [
   {
@@ -15,54 +15,57 @@ const sections = [
     items: [
       'Tên hiển thị, email, mật khẩu (lưu dạng băm). Nếu đăng nhập bằng Google: mã định danh tài khoản Google.',
       'Thời điểm bạn xác minh email. Mã xác minh chỉ được lưu dưới dạng băm và hết hạn sau vài phút.',
-      'Các review bạn viết, kể cả bài chờ duyệt, bị từ chối hoặc bị ẩn, cùng kết quả kiểm duyệt của từng bài.',
+      'Các review bạn viết, kể cả bài chờ duyệt, bị từ chối hoặc bị ẩn, cùng kết quả kiểm duyệt của từng bài. Nếu AI đã viết lại đoạn nào, chúng tôi lưu cả bản gốc.',
+      'Các cơ sở bạn đề xuất thêm.',
       'Cookie phiên đăng nhập. Chúng tôi không dùng cookie quảng cáo hay theo dõi.',
     ],
   },
   {
-    title: '2. Dữ liệu của người được review',
+    title: '2. Dữ liệu về cơ sở đào tạo',
     items: [
-      'Hồ sơ gồm: họ tên thật, năm sinh, quê quán (tỉnh thành), trường học nếu có, giới tính nếu có, do người viết review cung cấp. Trang công khai chỉ hiện tên gọi kèm chữ cái đầu của họ (ví dụ "Minh N."), cùng năm sinh, quê quán, trường học, giới tính.',
-      'Họ tên đầy đủ được lưu để khớp khi có người gõ đúng họ tên lúc tra cứu, không hiển thị trên trang công khai và không nằm trong đường link hồ sơ. Chỉ người duyệt xem được.',
-      'Không có ảnh: trang không nhận và không hiển thị ảnh của người được review.',
-      'Nơi làm việc (nếu người viết cung cấp) chỉ được lưu để nhận ra hồ sơ trùng người, không hiển thị trên bất kỳ trang công khai nào.',
-      'Không có số điện thoại, tài khoản mạng xã hội hay địa chỉ. Bộ kiểm duyệt chặn các thông tin này, và cả nơi làm việc, trong nội dung review.',
-      'Trang hồ sơ được đánh dấu không cho công cụ tìm kiếm lập chỉ mục.',
+      'Tên, địa chỉ, điện thoại, website, số giấy phép và hạng/ngành đào tạo của cơ sở. Đây là thông tin của doanh nghiệp, lấy từ tài liệu công khai của cơ quan quản lý, từ website của trung tâm, hoặc do người dùng thêm. Mỗi trang cơ sở ghi nguồn.',
+      'Chúng tôi không sao chép review hay điểm đánh giá từ trang khác.',
     ],
   },
   {
-    title: '3. Chúng tôi dùng dữ liệu để làm gì',
+    title: '3. Giáo viên và nhân viên được nhắc trong review',
+    items: [
+      'Người viết có thể ghi tên gọi của giáo viên. Trang công khai chỉ hiện dạng rút gọn (ví dụ "Minh N."), không hiện họ tên đầy đủ, và không có trang riêng hay chức năng tra cứu theo tên giáo viên.',
+      'Bộ kiểm duyệt chặn số điện thoại, email, tài khoản mạng xã hội và biển số xe của cá nhân trong nội dung review.',
+      'Giáo viên hoặc nhân viên bị nhắc tới có thể yêu cầu gỡ phần liên quan tới mình qua nút báo cáo cạnh mỗi bài, không cần tài khoản.',
+    ],
+  },
+  {
+    title: '4. Chúng tôi dùng dữ liệu để làm gì',
     items: [
       'Hiển thị review và tính điểm uy tín.',
-      'Kiểm duyệt: nội dung review được gửi tới mô hình AI chạy trên hạ tầng Cloudflare Workers AI để phát hiện vi phạm và viết lại các đoạn có lời lẽ công kích.',
-      'Khi AI viết lại một bài, chúng tôi lưu cả bản gốc của người viết. Bản gốc chỉ người viết và người duyệt xem được.',
-      'Xử lý báo cáo, yêu cầu gỡ và khiếu nại; ngăn một người tạo nhiều tài khoản.',
+      'Kiểm duyệt: nội dung review được gửi tới mô hình AI chạy trên hạ tầng Cloudflare Workers AI để phát hiện vi phạm và viết lại đoạn công kích.',
+      'Xử lý báo cáo và khiếu nại; ngăn một người tạo nhiều tài khoản.',
     ],
   },
   {
-    title: '4. Ai thấy được gì',
+    title: '5. Ai thấy được gì',
     items: [
-      'Người đọc: nội dung review, điểm, và tên bạn nếu bạn chọn để tên. Chọn ẩn danh thì người đọc không thấy tên bạn.',
-      'Người duyệt của chúng tôi: thấy tài khoản đã viết mỗi bài, kể cả bài ẩn danh.',
+      'Người đọc: nội dung review, điểm, và tên rút gọn của bạn nếu bạn chọn để tên. Chọn ẩn danh thì người đọc không thấy tên bạn.',
+      'Người duyệt của chúng tôi: thấy tài khoản đã viết mỗi bài, kể cả bài ẩn danh. Trung tâm được review không được cung cấp thông tin này.',
       'Chúng tôi không bán dữ liệu. Chúng tôi có thể phải cung cấp thông tin theo yêu cầu hợp lệ của cơ quan có thẩm quyền.',
     ],
   },
   {
-    title: '5. Quyền của bạn',
+    title: '6. Quyền của bạn',
     items: [
       'Người viết: xoá review của mình bất kỳ lúc nào ở trang Tài khoản; yêu cầu xoá tài khoản qua email.',
-      'Người được review: yêu cầu gỡ hồ sơ viết về mình, không cần tài khoản (xem Quy tắc cộng đồng). Hồ sơ đã gỡ không nhận review mới.',
       'Email báo cáo bạn để lại chỉ dùng để liên hệ xử lý báo cáo đó.',
     ],
   },
   {
-    title: '6. Lưu trữ',
+    title: '7. Lưu trữ',
     items: ['Dữ liệu được lưu trên hạ tầng Cloudflare (D1). Email hệ thống (mã xác minh, đặt lại mật khẩu) gửi qua Resend.'],
   },
 ];
 ---
 
-<SiteLayout title={`Chính sách bảo mật · ${site.name}`} description={`${site.name} lưu gì, không lưu gì, và quyền của người được review.`}>
+<SiteLayout title={`Chính sách bảo mật · ${site.name}`} description={`${site.name} lưu gì, không lưu gì, và cách xử lý thông tin trong review.`}>
   <section class="section">
     <div class="container-narrow">
       <p class="eyebrow">Pháp lý</p>
@@ -83,7 +86,7 @@ const sections = [
         <p>
           Câu hỏi về dữ liệu:
           <a class="link-quiet" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>. Xem thêm
-          <a class="link-quiet" href="/quy-tac#go-ho-so">cách yêu cầu gỡ hồ sơ</a>.
+          <a class="link-quiet" href="/quy-tac#trung-tam">phần dành cho trung tâm</a>.
         </p>
       </div>
     </div>

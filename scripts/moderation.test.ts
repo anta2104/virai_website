@@ -41,7 +41,6 @@ describe('bị chặn', () => {
     ['fb là minh.nguyen.99', 'thong-tin-ca-nhan'],
     ['vào facebook.com/minh99 mà xem', 'thong-tin-ca-nhan'],
     ['mail nó minh99@gmail.com', 'thong-tin-ca-nhan'],
-    ['nhà ở số nhà 12 ngõ 45', 'thong-tin-ca-nhan'],
     ['đi xe biển 29A-123.45', 'thong-tin-ca-nhan'],
     ['nó còn giữ ảnh nóng của tôi', 'nhay-cam'],
   ];
@@ -58,7 +57,6 @@ describe('chờ admin duyệt', () => {
   const cases: Array<[string, FlagCode]> = [
     ['Anh ta lừa đảo tôi 50 triệu rồi cắt liên lạc', 'cao-buoc'],
     ['Có lần anh ấy đánh tôi trước mặt bạn bè', 'cao-buoc'],
-    ['Nghe nói làm ở công ty Hoà Phát', 'thong-tin-ca-nhan'],
   ];
   for (const [text, code] of cases) {
     it(`${code}: ${text}`, () => {

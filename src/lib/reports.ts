@@ -7,17 +7,25 @@
  */
 import { and, desc, eq, gte, isNotNull, sql } from 'drizzle-orm';
 import type { DB } from './db';
-import { exProfiles, reports, reviews, type ExProfile, type Report, type Review } from './db/schema';
+import {
+  centerReports as reports,
+  centerReviews as reviews,
+  centers,
+  type Center,
+  type CenterReport as Report,
+  type CenterReview as Review,
+} from './db/schema';
 import { newId } from './ids';
 import { validateEmail } from './auth';
-import { recomputeProfile, setProfileStatus, setReviewStatus } from './reviews';
+import { setCenterStatus, setReviewStatus } from './centers';
 
 export const REPORT_REASONS: Record<string, string> = {
-  'la-toi': 'Hồ sơ này viết về tôi — tôi muốn gỡ',
+  'dai-dien': 'Tôi đại diện trung tâm — muốn phản hồi hoặc yêu cầu gỡ',
+  'sai-thong-tin': 'Thông tin cơ sở sai (địa chỉ, tên, đã đóng cửa)',
   'xuc-pham': 'Xúc phạm, miệt thị',
   'lo-thong-tin': 'Lộ thông tin cá nhân',
   'sai-su-that': 'Nội dung sai sự thật',
-  'gia-mao': 'Review giả, người viết không quen người này',
+  'gia-mao': 'Review giả: tự khen, hoặc đối thủ viết để chê',
   khac: 'Lý do khác',
 };
 
@@ -29,7 +37,7 @@ const DAILY_LIMIT_PER_USER = 10;
 const nowSeconds = () => Math.floor(Date.now() / 1000);
 
 export interface ReportInput {
-  profileId: string;
+  centerId: string;
   reviewId: string | null;
   reason: string;
   detail: string;
@@ -42,8 +50,8 @@ export type ReportResult = { ok: true; autoHidden: boolean } | { ok: false; erro
 export async function createReport(db: DB, input: ReportInput): Promise<ReportResult> {
   if (!REPORT_REASONS[input.reason]) return { ok: false, error: 'Bạn chọn giúp một lý do.' };
   if (input.detail.length > DETAIL_MAX) return { ok: false, error: `Phần mô tả dài tối đa ${DETAIL_MAX} ký tự.` };
-  if (input.reason === 'la-toi' && !input.contactEmail) {
-    return { ok: false, error: 'Yêu cầu gỡ hồ sơ cần một email để chúng tôi liên hệ xác minh.' };
+  if (input.reason === 'dai-dien' && !input.contactEmail) {
+    return { ok: false, error: 'Yêu cầu của đại diện trung tâm cần một email để chúng tôi liên hệ xác minh.' };
   }
   if (input.contactEmail) {
     const emailError = validateEmail(input.contactEmail);
@@ -63,7 +71,7 @@ export async function createReport(db: DB, input: ReportInput): Promise<ReportRe
 
   await db.insert(reports).values({
     id: newId(),
-    profileId: input.profileId,
+    centerId: input.centerId,
     reviewId: input.reviewId,
     reason: input.reason,
     detail: input.detail,
@@ -91,19 +99,19 @@ export async function createReport(db: DB, input: ReportInput): Promise<ReportRe
 
 export interface AdminReport {
   report: Report;
-  profile: ExProfile;
+  center: Center;
   review: Review | null;
 }
 
 export async function openReports(db: DB, limit = 100): Promise<AdminReport[]> {
   return db
-    .select({ report: reports, profile: exProfiles, review: reviews })
+    .select({ report: reports, center: centers, review: reviews })
     .from(reports)
-    .innerJoin(exProfiles, eq(exProfiles.id, reports.profileId))
+    .innerJoin(centers, eq(centers.id, reports.centerId))
     .leftJoin(reviews, eq(reviews.id, reports.reviewId))
     .where(eq(reports.status, 'open'))
     // Yêu cầu gỡ hồ sơ lên đầu
-    .orderBy(sql`(${reports.reason} = 'la-toi') desc`, desc(reports.createdAt))
+    .orderBy(sql`(${reports.reason} = 'dai-dien') desc`, desc(reports.createdAt))
     .limit(limit);
 }
 
@@ -112,7 +120,7 @@ export async function countOpenReports(db: DB): Promise<number> {
   return Number(row?.n ?? 0);
 }
 
-export type ReportAction = 'dismiss' | 'hide-review' | 'hide-profile';
+export type ReportAction = 'dismiss' | 'hide-review' | 'hide-center';
 
 /** Xử lý một báo cáo. Trả false nếu báo cáo không còn mở. */
 export async function resolveReport(db: DB, reportId: string, action: ReportAction): Promise<boolean> {
@@ -125,10 +133,9 @@ export async function resolveReport(db: DB, reportId: string, action: ReportActi
     if (!report.reviewId) return false;
     await setReviewStatus(db, report.reviewId, 'hidden', `Ẩn theo báo cáo: ${REPORT_REASONS[report.reason] ?? report.reason}`);
     resolution = 'Đã ẩn review';
-  } else if (action === 'hide-profile') {
-    await setProfileStatus(db, report.profileId, 'hidden', REPORT_REASONS[report.reason] ?? report.reason);
-    await recomputeProfile(db, report.profileId);
-    resolution = 'Đã gỡ hồ sơ';
+  } else if (action === 'hide-center') {
+    await setCenterStatus(db, report.centerId, 'hidden', REPORT_REASONS[report.reason] ?? report.reason);
+    resolution = 'Đã gỡ cơ sở';
   }
 
   const closing = { status: action === 'dismiss' ? 'dismissed' : 'resolved', resolution, resolvedAt: nowSeconds() };
@@ -137,8 +144,8 @@ export async function resolveReport(db: DB, reportId: string, action: ReportActi
   } else {
     // Đóng luôn các báo cáo khác về cùng đối tượng — chúng đã được giải quyết
     const sameTarget =
-      action === 'hide-profile'
-        ? eq(reports.profileId, report.profileId)
+      action === 'hide-center'
+        ? eq(reports.centerId, report.centerId)
         : eq(reports.reviewId, report.reviewId!);
     await db.update(reports).set(closing).where(and(eq(reports.status, 'open'), sameTarget));
   }

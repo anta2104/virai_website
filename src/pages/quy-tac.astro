@@ -2,7 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { FLAG_META } from '../lib/moderation/rules';
 import { AUTO_HIDE_THRESHOLD } from '../lib/reports';
-import { DAILY_LIMIT } from '../lib/reviews';
+import { DAILY_LIMIT } from '../lib/centers';
 import { site } from '../lib/site';
 import { CRITERIA, PRIOR_MEAN, PRIOR_WEIGHT } from '../lib/trust';
 
@@ -21,22 +21,23 @@ const tiers = [
 
 <SiteLayout
   title={`Quy tắc cộng đồng · ${site.name}`}
-  description="Viết gì được đăng, viết gì bị chặn, điểm uy tín tính thế nào, và cách yêu cầu gỡ hồ sơ viết về bạn."
+  description="Viết gì được đăng, viết gì bị chặn, điểm uy tín tính thế nào, và phần dành cho trung tâm được review."
 >
   <section class="section">
     <div class="container-narrow">
       <p class="eyebrow">Quy tắc cộng đồng</p>
-      <h1 class="mt-3 text-4xl sm:text-6xl">Kể việc đã xảy ra. Không bêu, không chửi.</h1>
+      <h1 class="mt-3 text-4xl sm:text-6xl">Kể việc đã xảy ra khi bạn học. Không chửi, không quảng cáo.</h1>
       <p class="mt-6 text-lg text-ink-700">
-        Người được review không có mặt để tự bào chữa. Vì thế mọi bài phải qua kiểm duyệt, và những quy
-        tắc dưới đây áp dụng cho tất cả, kể cả khi bạn có lý do chính đáng để giận.
+        Review ở đây giúp người đi sau chọn nơi học, nên nó phải là trải nghiệm thật và cụ thể. Mọi bài
+        qua kiểm duyệt trước khi lên trang; quy tắc dưới đây áp dụng cho cả bài khen lẫn bài chê.
       </p>
 
       <h2 class="mt-14 text-3xl">Được đăng</h2>
       <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-700 marker:text-clay-500">
-        <li>Việc cụ thể bạn trực tiếp trải qua: "hay huỷ hẹn sát giờ", "giấu chuyện vay tiền", "chia tay qua tin nhắn".</li>
-        <li>Cảm nhận của bạn về việc đó và nó ảnh hưởng tới bạn thế nào.</li>
-        <li>Điểm tốt của người ấy. Bài có cả hai mặt đáng tin hơn.</li>
+        <li>Việc cụ thể bạn trực tiếp trải qua: "tư vấn nói lớp 12 người, thực tế 25", "phải đóng thêm 2 triệu tiền sân ngoài hợp đồng", "giáo viên chữa bài rất kỹ".</li>
+        <li>Học phí bạn thực trả, tên khoá học, tên trung tâm và địa chỉ cơ sở.</li>
+        <li>Điểm tốt của cơ sở. Bài có cả hai mặt đáng tin hơn.</li>
+        <li>Tên gọi của giáo viên ("thầy Minh"). Trang công khai không hiện họ tên đầy đủ của giáo viên.</li>
       </ul>
 
       <h2 class="mt-14 text-3xl">Bị chặn ngay khi gửi</h2>
@@ -75,15 +76,15 @@ const tiers = [
       <h2 class="mt-14 text-3xl">Ai được viết</h2>
       <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-700 marker:text-clay-500">
         <li>Tài khoản đã xác minh email. Mỗi người chỉ dùng một tài khoản; lập nhiều tài khoản để viết nhiều bài là vi phạm và sẽ bị khoá.</li>
-        <li>Mỗi tài khoản viết một review cho mỗi hồ sơ, tối đa {DAILY_LIMIT} review trong 24 giờ.</li>
-        <li>Chỉ review người đã đủ 18 tuổi mà bạn từng có quan hệ tình cảm.</li>
+        <li>Mỗi tài khoản viết một review cho mỗi cơ sở, tối đa {DAILY_LIMIT} review trong 24 giờ.</li>
+        <li>Chỉ review cơ sở mà chính bạn đã học. Chủ, nhân viên của trung tâm và đối thủ không được viết; bài quảng cáo hoặc viết thuê bị gỡ và tài khoản bị khoá.</li>
         <li>
           Bạn chọn ẩn danh hoặc để tên. Ẩn danh là với người đọc: bài vẫn gắn với tài khoản của bạn để
           xử lý khi có khiếu nại.
         </li>
         <li>
-          Khi bạn lập hồ sơ mới mà đã có hồ sơ giống từ 80% trở lên (tên, năm sinh, quê, trường, nơi làm việc), chúng
-          tôi hỏi lại để các review về cùng một người nằm chung một hồ sơ.
+          Review gắn với một cơ sở cụ thể. Cùng thương hiệu nhưng khác địa chỉ là hai trang riêng, nên bạn
+          chọn đúng cơ sở mình đã học. Cơ sở chưa có thì bạn thêm; admin xác nhận rồi nó mới hiện trong tra cứu.
         </li>
       </ul>
 
@@ -94,7 +95,7 @@ const tiers = [
           Điểm của review là trung bình các tiêu chí.
         </li>
         <li>
-          Mỗi hồ sơ được coi như có sẵn {PRIOR_WEIGHT} review trung tính {PRIOR_MEAN} sao. Nhờ vậy một bài
+          Mỗi cơ sở được coi như có sẵn {PRIOR_WEIGHT} review trung tính {PRIOR_MEAN} sao. Nhờ vậy một bài
           duy nhất không kéo điểm về 0 hay lên 100; càng nhiều review, phần đệm này càng ít ảnh hưởng.
         </li>
         <li>Bài có giọng gay gắt được tính nhẹ hơn bài cân bằng (hệ số 0,6).</li>
@@ -109,19 +110,20 @@ const tiers = [
         </tbody>
       </table>
       <p class="mt-4 text-ink-700">
-        Điểm là tổng hợp trải nghiệm một phía của những người đã viết. Nó không phải kết luận về một con
-        người, và không có hồ sơ không có nghĩa là "sạch".
+        Điểm là tổng hợp trải nghiệm một phía của những học viên đã viết. Nó không phải kết luận về một
+        cơ sở, và cơ sở chưa có review không có nghĩa là tốt hay xấu.
       </p>
 
-      <h2 id="go-ho-so" class="mt-14 scroll-mt-24 text-3xl">Có người viết về bạn?</h2>
-      <ol class="mt-4 list-decimal space-y-2 pl-5 text-ink-700 marker:font-semibold marker:text-ink-900">
-        <li>Mở hồ sơ, bấm "Báo cáo hoặc yêu cầu gỡ hồ sơ". Không cần tài khoản.</li>
-        <li>Chọn "Hồ sơ này viết về tôi" và để lại email để chúng tôi xác minh.</li>
-        <li>Sau khi xác minh, hồ sơ được gỡ và không nhận review mới.</li>
-      </ol>
+      <h2 id="trung-tam" class="mt-14 scroll-mt-24 text-3xl">Dành cho trung tâm</h2>
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-ink-700 marker:text-clay-500">
+        <li>Thông tin cơ sở sai hoặc cơ sở đã đóng cửa: mở trang cơ sở, bấm "Báo cho chúng tôi". Không cần tài khoản.</li>
+        <li>Review vi phạm quy tắc hoặc do người không học ở cơ sở viết: bấm "Báo cáo bài này" cạnh bài đó, kèm căn cứ.</li>
+        <li>Chúng tôi không gỡ review chỉ vì nó chê, và không nhận tiền để sửa điểm hay gỡ bài.</li>
+        <li>Giáo viên, nhân viên bị nhắc tới trong một bài có thể yêu cầu gỡ phần liên quan tới mình theo cùng cách.</li>
+      </ul>
       <p class="mt-4 text-ink-700">
-        Bạn cũng có thể báo cáo từng bài. Bài bị {AUTO_HIDE_THRESHOLD} tài khoản khác nhau báo cáo sẽ tự
-        động tạm ẩn cho tới khi người duyệt xem lại. Liên hệ trực tiếp:
+        Bài bị {AUTO_HIDE_THRESHOLD} tài khoản khác nhau báo cáo sẽ tự động tạm ẩn cho tới khi người duyệt xem lại.
+        Liên hệ trực tiếp:
         <a class="link-quiet" href={`mailto:${site.supportEmail}`}>{site.supportEmail}</a>.
       </p>
     </div>

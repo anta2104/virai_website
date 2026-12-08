@@ -1,12 +1,12 @@
 /**
- * Điểm uy tín của một hồ sơ, thang 0-100.
+ * Điểm uy tín của một cơ sở đào tạo, thang 0-100.
  *
  * Cách tính:
  * 1. Mỗi review cho 5 tiêu chí, mỗi tiêu chí 1-5 sao. Điểm của review là trung
  *    bình 5 tiêu chí.
  * 2. Review giọng gay gắt được tính nhẹ hơn (hệ số 0,6): người viết lúc đang
  *    giận thường chấm thấp hơn thực tế.
- * 3. Trung bình có "điểm đệm" (Bayes): coi như hồ sơ nào cũng có sẵn 2 review
+ * 3. Trung bình có "điểm đệm" (Bayes): coi như cơ sở nào cũng có sẵn 2 review
  *    trung tính 3 sao. Nhờ vậy một review duy nhất không kéo điểm về 0 hay 100;
  *    càng nhiều review thì điểm đệm càng mất ảnh hưởng.
  * 4. Quy đổi 1-5 sao sang 0-100.
@@ -15,11 +15,11 @@
  */
 
 export const CRITERIA = [
-  { key: 'respect', label: 'Tôn trọng', hint: 'Cách cư xử, lời nói, tôn trọng ranh giới của bạn' },
-  { key: 'honesty', label: 'Trung thực', hint: 'Nói thật, giữ lời, không giấu giếm chuyện quan trọng' },
-  { key: 'loyalty', label: 'Chung thuỷ', hint: 'Rõ ràng trong các mối quan hệ khác' },
-  { key: 'communication', label: 'Giao tiếp', hint: 'Lắng nghe, nói chuyện thẳng thắn khi có mâu thuẫn' },
-  { key: 'breakup', label: 'Chia tay văn minh', hint: 'Cách kết thúc và cư xử sau khi chia tay' },
+  { key: 'teaching', label: 'Chất lượng dạy', hint: 'Giáo viên dạy dễ hiểu, có theo sát học viên không' },
+  { key: 'commitment', label: 'Đúng cam kết', hint: 'Lịch học, số buổi, đầu ra có đúng như lúc tư vấn' },
+  { key: 'fee', label: 'Học phí minh bạch', hint: 'Giá có đúng như báo, có phí phát sinh ngoài hợp đồng không' },
+  { key: 'facility', label: 'Cơ sở vật chất', hint: 'Phòng học, xe tập, thiết bị thực hành' },
+  { key: 'support', label: 'Chăm sóc học viên', hint: 'Giải quyết thắc mắc, bảo lưu, hoàn phí, thái độ nhân viên' },
 ] as const;
 
 export type CriterionKey = (typeof CRITERIA)[number]['key'];

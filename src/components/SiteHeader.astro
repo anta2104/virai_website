@@ -9,7 +9,7 @@ const { user = null } = Astro.props;
 const path = Astro.url.pathname;
 
 const links = [
-  { href: '/ho-so', label: 'Tra cứu' },
+  { href: '/trung-tam', label: 'Tra cứu' },
   { href: '/viet-review', label: 'Viết review' },
   { href: '/quy-tac', label: 'Quy tắc' },
 ];
@@ -24,7 +24,7 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
         {site.name}<span class="text-clay-500">.</span>
       </span>
       <span class="mono hidden text-[0.625rem] tracking-[0.16em] text-ink-500 uppercase sm:inline">
-        Sổ review người cũ
+        Sổ review trung tâm
       </span>
     </a>
 

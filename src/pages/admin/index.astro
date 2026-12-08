@@ -3,7 +3,7 @@ import AdminLayout from '../../layouts/AdminLayout.astro';
 import { getDb } from '../../lib/db';
 import { env } from '../../lib/env';
 import { countOpenReports } from '../../lib/reports';
-import { siteStats } from '../../lib/reviews';
+import { siteStats } from '../../lib/centers';
 
 const db = getDb(env.DB);
 const [stats, openReports] = await Promise.all([siteStats(db), countOpenReports(db)]);
@@ -12,7 +12,8 @@ const tiles = [
   { label: 'Review chờ duyệt', value: stats.pending, href: '/admin/kiem-duyet', urgent: stats.pending > 0 },
   { label: 'Báo cáo đang mở', value: openReports, href: '/admin/bao-cao', urgent: openReports > 0 },
   { label: 'Review đang hiển thị', value: stats.published, href: '/admin/kiem-duyet?xem=published', urgent: false },
-  { label: 'Hồ sơ', value: stats.profiles, href: '/admin/ho-so', urgent: false },
+  { label: 'Cơ sở chờ xác nhận', value: stats.pendingCenters, href: '/admin/trung-tam?xem=pending', urgent: stats.pendingCenters > 0 },
+  { label: 'Cơ sở đang hiển thị', value: stats.centers, href: '/admin/trung-tam', urgent: false },
   { label: 'Người dùng', value: stats.users, href: '/admin/nguoi-dung', urgent: false },
 ];
 const mailReady = Boolean(env.RESEND_API_KEY?.trim());

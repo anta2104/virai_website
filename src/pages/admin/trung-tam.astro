@@ -1,0 +1,134 @@
+---
+import { and, eq } from 'drizzle-orm';
+import AdminLayout from '../../layouts/AdminLayout.astro';
+import { getDb } from '../../lib/db';
+import { centerReviews } from '../../lib/db/schema';
+import { env } from '../../lib/env';
+import { formatDateTime } from '../../lib/format';
+import {
+  CATEGORIES,
+  adminCenters,
+  centerPath,
+  centerPlace,
+  isCategory,
+  recomputeCenter,
+  setCenterStatus,
+  type CenterStatus,
+} from '../../lib/centers';
+
+const db = getDb(env.DB);
+let notice: string | null = null;
+
+const TABS: Array<{ value: CenterStatus; label: string }> = [
+  { value: 'pending', label: 'Chờ xác nhận' },
+  { value: 'active', label: 'Đang hiển thị' },
+  { value: 'closed', label: 'Đã đóng cửa' },
+  { value: 'hidden', label: 'Đã gỡ' },
+];
+const requested = Astro.url.searchParams.get('xem');
+const view: CenterStatus = TABS.find((tab) => tab.value === requested)?.value ?? 'active';
+const q = (Astro.url.searchParams.get('q') ?? '').trim().slice(0, 80);
+
+if (Astro.request.method === 'POST') {
+  const form = await Astro.request.formData();
+  const centerId = String(form.get('centerId') ?? '');
+  const action = String(form.get('action') ?? '');
+  const target: Record<string, CenterStatus> = { approve: 'active', restore: 'active', hide: 'hidden', close: 'closed' };
+  const status = target[action];
+  if (centerId && status && (await setCenterStatus(db, centerId, status, action === 'hide' ? 'Admin gỡ' : null))) {
+    if (action === 'approve') {
+      // Review gửi lúc cơ sở chưa được duyệt đang nằm chờ: đưa lại vào hàng đợi AI để tự đăng
+      await db
+        .update(centerReviews)
+        .set({ aiChecked: 0 })
+        .where(and(eq(centerReviews.centerId, centerId), eq(centerReviews.status, 'pending')));
+    }
+    await recomputeCenter(db, centerId);
+    notice = {
+      approve: 'Đã xác nhận cơ sở. Review đang chờ của cơ sở này sẽ được AI chấm lại ở lượt chạy hàng đợi tới.',
+      restore: 'Đã mở lại cơ sở.',
+      hide: 'Đã gỡ cơ sở khỏi trang.',
+      close: 'Đã đánh dấu cơ sở ngừng hoạt động.',
+    }[action] ?? null;
+  }
+}
+
+const rows = await adminCenters(db, view, q);
+---
+
+<AdminLayout title="Cơ sở">
+  {notice && <p class="alert-success mb-6">{notice}</p>}
+
+  <div class="mb-6 flex flex-wrap items-center justify-between gap-4">
+    <nav class="flex flex-wrap gap-2" aria-label="Lọc theo trạng thái">
+      {TABS.map((tab) => (
+        <a
+          href={`/admin/trung-tam?xem=${tab.value}`}
+          class:list={['btn btn-sm', tab.value === view ? 'bg-ink-900 text-cream-50' : 'bg-paper text-ink-900 hover:bg-cream-100']}
+        >{tab.label}</a>
+      ))}
+    </nav>
+    <form method="GET" class="flex gap-2" role="search">
+      <input type="hidden" name="xem" value={view} />
+      <label class="sr-only" for="q">Tìm cơ sở</label>
+      <input class="input py-1.5 text-sm" id="q" name="q" type="search" value={q} placeholder="Tên hoặc địa chỉ" />
+      <button class="btn-secondary btn-sm" type="submit">Tìm</button>
+    </form>
+  </div>
+
+  {rows.length === 0 && <p class="text-ink-700">Không có cơ sở nào ở mục này.</p>}
+  {rows.length === 100 && <p class="mb-4 text-sm text-ink-500">Đang hiện 100 cơ sở cập nhật gần nhất. Dùng ô tìm để thấy cơ sở khác.</p>}
+
+  {rows.length > 0 && (
+    <div class="card-flat overflow-x-auto">
+      <table class="table-plain min-w-[52rem]">
+        <thead>
+          <tr>
+            <th>Cơ sở</th>
+            <th>Ngành · địa bàn</th>
+            <th>Nguồn</th>
+            <th>Điểm</th>
+            <th>Review</th>
+            <th>Cập nhật</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((center) => (
+            <tr>
+              <td>
+                <a class="font-semibold text-ink-900 hover:text-clay-600" href={centerPath(center.slug)}>{center.brand}</a>
+                {center.branchName && <span class="block text-xs text-ink-700">{center.branchName}</span>}
+                <span class="block text-xs text-ink-500">{center.address}</span>
+              </td>
+              <td class="text-xs">
+                {isCategory(center.category) ? CATEGORIES[center.category].short : center.category}
+                <span class="block text-ink-500">{centerPlace(center)}</span>
+              </td>
+              <td class="text-xs">
+                {center.origin === 'user' ? (
+                  <span class="badge bg-amber-100 text-amber-800">Người dùng thêm</span>
+                ) : center.sourceUrl ? (
+                  <a class="link-quiet" href={center.sourceUrl} target="_blank" rel="noopener nofollow">Nguồn</a>
+                ) : '—'}
+                {center.website && <a class="mt-1 block text-ink-500 underline" href={center.website} target="_blank" rel="noopener nofollow">Website</a>}
+              </td>
+              <td class="mono">{center.score ?? '—'}</td>
+              <td class="mono">{center.reviewCount}</td>
+              <td class="text-xs text-ink-500">{formatDateTime(center.updatedAt)}</td>
+              <td>
+                <form method="POST" class="flex flex-wrap gap-1.5">
+                  <input type="hidden" name="centerId" value={center.id} />
+                  {center.status === 'pending' && <button class="btn-primary btn-sm" name="action" value="approve">Xác nhận</button>}
+                  {(center.status === 'hidden' || center.status === 'closed') && <button class="btn-secondary btn-sm" name="action" value="restore">Mở lại</button>}
+                  {center.status === 'active' && <button class="btn-ghost btn-sm" name="action" value="close">Đã đóng cửa</button>}
+                  {center.status !== 'hidden' && <button class="btn-ghost btn-sm" name="action" value="hide">Gỡ</button>}
+                </form>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )}
+</AdminLayout>

@@ -1,0 +1,82 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { getDb } from '../lib/db';
+import { env } from '../lib/env';
+import { isVerified } from '../lib/verify';
+import { CATEGORIES, CATEGORY_KEYS, CITIES, CITY_KEYS, proposeCenter, readCenterForm, type CenterInput } from '../lib/centers';
+
+// Trang nằm ngoài nhóm route bảo vệ của middleware nên tự kiểm tra đăng nhập
+const user = Astro.locals.user;
+const back = encodeURIComponent(Astro.url.pathname + Astro.url.search);
+if (!user) return Astro.redirect(`/dang-nhap?next=${back}`);
+if (!isVerified(user)) return Astro.redirect(`/tai-khoan/xac-minh?next=${back}`);
+
+let error: string | null = null;
+let values: CenterInput = { brand: '', branchName: '', category: '', city: '', district: '', address: '', website: '' };
+
+if (Astro.request.method === 'POST') {
+  values = readCenterForm(await Astro.request.formData());
+  const result = await proposeCenter(getDb(env.DB), user, values);
+  if (result.ok) return Astro.redirect(`/viet-review?trung-tam=${result.center.slug}`);
+  error = result.error;
+}
+---
+
+<SiteLayout title="Thêm cơ sở còn thiếu" noindex>
+  <section class="section">
+    <div class="container-narrow">
+      <p class="eyebrow">Thêm cơ sở</p>
+      <h1 class="mt-3 text-4xl sm:text-5xl">Cơ sở bạn học chưa có trên trang?</h1>
+      <p class="measure mt-4 text-ink-700">
+        Điền thông tin của đúng cơ sở bạn đã học. Cơ sở mới cần admin xác nhận là có thật rồi mới hiện trong tra cứu;
+        trong lúc chờ, bạn vẫn viết review được ngay.
+      </p>
+
+      {error && <p class="alert-error mt-8" role="alert">{error}</p>}
+
+      <form method="POST" class="card mt-8 space-y-5 p-5 sm:p-7">
+        <div>
+          <label class="label" for="brand">Tên trung tâm</label>
+          <input class="input" id="brand" name="brand" type="text" required minlength="3" maxlength="120" value={values.brand} placeholder="Tên như trên biển hiệu" />
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="label" for="category">Loại trung tâm</label>
+            <select class="input" id="category" name="category" required>
+              <option value="">Chọn loại</option>
+              {CATEGORY_KEYS.map((key) => <option value={key} selected={values.category === key}>{CATEGORIES[key].label}</option>)}
+            </select>
+          </div>
+          <div>
+            <label class="label" for="city">Thành phố</label>
+            <select class="input" id="city" name="city" required>
+              <option value="">Chọn thành phố</option>
+              {CITY_KEYS.map((key) => <option value={key} selected={values.city === key}>{CITIES[key]}</option>)}
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="label" for="address">Địa chỉ cơ sở</label>
+          <input class="input" id="address" name="address" type="text" required minlength="8" maxlength="200" value={values.address} placeholder="Số nhà, đường, phường" />
+          <p class="hint">Cùng tên nhưng khác địa chỉ được tính là hai cơ sở riêng.</p>
+        </div>
+        <div class="grid gap-5 sm:grid-cols-2">
+          <div>
+            <label class="label" for="district">Quận, huyện <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
+            <input class="input" id="district" name="district" type="text" maxlength="60" value={values.district} placeholder="Ví dụ: Quận 3" />
+          </div>
+          <div>
+            <label class="label" for="branchName">Tên cơ sở <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
+            <input class="input" id="branchName" name="branchName" type="text" maxlength="80" value={values.branchName} placeholder="Ví dụ: Cơ sở 2" />
+          </div>
+        </div>
+        <div>
+          <label class="label" for="website">Website của trung tâm <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
+          <input class="input" id="website" name="website" type="url" maxlength="200" value={values.website} placeholder="https://" />
+          <p class="hint">Giúp admin xác nhận cơ sở nhanh hơn.</p>
+        </div>
+        <button type="submit" class="btn-accent">Thêm cơ sở và viết review</button>
+      </form>
+    </div>
+  </section>
+</SiteLayout>

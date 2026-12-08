@@ -21,7 +21,7 @@ export interface RewriteLimits {
   prosMax: number;
 }
 
-const SYSTEM = `Bạn biên tập bài review tiếng Việt về người yêu cũ. Nhiệm vụ: CHỈ sửa những đoạn chửi thề, lăng mạ, miệt thị, kỳ thị (ngoại hình, vùng miền, gia cảnh, giới tính, bệnh tật). Mọi phần khác giữ NGUYÊN VĂN từng chữ.
+const SYSTEM = `Bạn biên tập bài review tiếng Việt của học viên về một trung tâm đào tạo. Nhiệm vụ: CHỈ sửa những đoạn chửi thề, lăng mạ, miệt thị, kỳ thị (ngoại hình, vùng miền, gia cảnh, giới tính, bệnh tật). Mọi phần khác giữ NGUYÊN VĂN từng chữ.
 
 Cách sửa một đoạn vi phạm:
 - Từ chửi thề, từ đệm tục: bỏ đi.

@@ -1,12 +1,12 @@
 User-agent: *
 Allow: /
 
-# Hồ sơ của người được review không dành cho công cụ tìm kiếm
-Disallow: /ho-so
+# Form và trang không có gì để tìm kiếm
 Disallow: /viet-review
+Disallow: /them-trung-tam
 Disallow: /bao-cao
 
-# Khu riêng tư và các trang không có gì để tìm kiếm
+# Khu riêng tư
 Disallow: /tai-khoan
 Disallow: /admin
 Disallow: /api
@@ -16,4 +16,4 @@ Disallow: /dang-xuat
 Disallow: /quen-mat-khau
 Disallow: /dat-lai-mat-khau
 
-Sitemap: https://virai.com.vn/sitemap-index.xml
+Sitemap: https://virai.com.vn/sitemap.xml

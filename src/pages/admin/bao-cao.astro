@@ -4,7 +4,7 @@ import { getDb } from '../../lib/db';
 import { env } from '../../lib/env';
 import { formatDateTime } from '../../lib/format';
 import { REPORT_REASONS, openReports, resolveReport, type ReportAction } from '../../lib/reports';
-import { profilePath } from '../../lib/site';
+import { centerPath, centerTitle } from '../../lib/centers';
 
 const db = getDb(env.DB);
 let notice: string | null = null;
@@ -12,7 +12,7 @@ let notice: string | null = null;
 if (Astro.request.method === 'POST') {
   const form = await Astro.request.formData();
   const action = String(form.get('action') ?? '') as ReportAction;
-  if (['dismiss', 'hide-review', 'hide-profile'].includes(action)) {
+  if (['dismiss', 'hide-review', 'hide-center'].includes(action)) {
     const done = await resolveReport(db, String(form.get('reportId') ?? ''), action);
     notice = done ? 'Đã xử lý báo cáo.' : 'Báo cáo này đã được xử lý trước đó.';
   }
@@ -27,22 +27,22 @@ const items = await openReports(db);
 
   <ul class="space-y-6">
     {
-      items.map(({ report, profile, review }) => (
-        <li class:list={['card-flat p-5 sm:p-6', report.reason === 'la-toi' && 'border-clay-500']}>
+      items.map(({ report, center, review }) => (
+        <li class:list={['card-flat p-5 sm:p-6', report.reason === 'dai-dien' && 'border-clay-500']}>
           <div class="flex flex-wrap items-start justify-between gap-3">
             <div>
               <p class="font-semibold text-ink-900">{REPORT_REASONS[report.reason] ?? report.reason}</p>
               <p class="mt-1 text-sm text-ink-500">
-                Hồ sơ{' '}
-                <a class="link-quiet" href={profilePath(profile.slug)}>{profile.displayName}</a> ·{' '}
-                {profile.birthYear} · {profile.hometown} · {formatDateTime(report.createdAt)}
+                Cơ sở{' '}
+                <a class="link-quiet" href={centerPath(center.slug)}>{centerTitle(center)}</a> ·{' '}
+                {center.address} · {formatDateTime(report.createdAt)}
               </p>
               <p class="text-sm text-ink-500">
                 {report.userId ? 'Từ tài khoản đã đăng nhập' : 'Từ khách chưa đăng nhập'}
                 {report.contactEmail ? ` · liên hệ: ${report.contactEmail}` : ''}
               </p>
             </div>
-            <span class="badge bg-cream-200 text-ink-700">{review ? 'Về một review' : 'Về cả hồ sơ'}</span>
+            <span class="badge bg-cream-200 text-ink-700">{review ? 'Về một review' : 'Về cơ sở'}</span>
           </div>
 
           {report.detail && <p class="mt-4 text-sm whitespace-pre-line text-ink-900">{report.detail}</p>}
@@ -57,8 +57,8 @@ const items = await openReports(db);
             {review && review.status === 'published' && (
               <button class="btn-primary btn-sm" name="action" value="hide-review">Ẩn review này</button>
             )}
-            <button class="btn-secondary btn-sm" name="action" value="hide-profile" data-confirm="Gỡ cả hồ sơ? Mọi review của hồ sơ sẽ không còn hiển thị.">
-              Gỡ cả hồ sơ
+            <button class="btn-secondary btn-sm" name="action" value="hide-center" data-confirm="Gỡ cả cơ sở khỏi trang? Mọi review của cơ sở sẽ không còn hiển thị.">
+              Gỡ cả cơ sở
             </button>
             <button class="btn-ghost btn-sm" name="action" value="dismiss">Giữ nguyên, đóng báo cáo</button>
           </form>

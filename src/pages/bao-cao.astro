@@ -2,20 +2,18 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { and, eq } from 'drizzle-orm';
 import { getDb } from '../lib/db';
-import { reviews } from '../lib/db/schema';
+import { centerReviews as reviews } from '../lib/db/schema';
 import { env } from '../lib/env';
 import { truncate } from '../lib/format';
 import { DETAIL_MAX, REPORT_REASONS, createReport } from '../lib/reports';
-import { getProfileBySlug } from '../lib/reviews';
-import { profilePath } from '../lib/site';
-import { shortName } from '../lib/names';
+import { centerPath, centerTitle, getCenterBySlug } from '../lib/centers';
 
 const db = getDb(env.DB);
 const params = Astro.url.searchParams;
 
-let slug = (params.get('ho-so') ?? '').trim();
+let slug = (params.get('trung-tam') ?? '').trim();
 let reviewId = (params.get('review') ?? '').trim();
-let values = { reason: reviewId ? '' : 'la-toi', detail: '', contactEmail: '' };
+let values = { reason: reviewId ? '' : 'sai-thong-tin', detail: '', contactEmail: '' };
 let error: string | null = null;
 let done = false;
 let honeypot = '';
@@ -33,18 +31,18 @@ if (Astro.request.method === 'POST') {
   };
 }
 
-const profile = slug ? await getProfileBySlug(db, slug) : null;
-if (!profile || profile.status !== 'active') {
+const profile = slug ? await getCenterBySlug(db, slug) : null;
+if (!profile || (profile.status !== 'active' && profile.status !== 'closed')) {
   // Astro.rewrite không dùng được sau khi đã đọc body của POST
-  return form ? Astro.redirect('/ho-so') : Astro.rewrite('/404');
+  return form ? Astro.redirect('/trung-tam') : Astro.rewrite('/404');
 }
 
-// Bài bị báo cáo phải thuộc đúng hồ sơ này và đang hiển thị
+// Bài bị báo cáo phải thuộc đúng cơ sở này và đang hiển thị
 const review = reviewId
   ? ((await db
       .select()
       .from(reviews)
-      .where(and(eq(reviews.id, reviewId), eq(reviews.profileId, profile.id), eq(reviews.status, 'published')))
+      .where(and(eq(reviews.id, reviewId), eq(reviews.centerId, profile.id), eq(reviews.status, 'published')))
       .get()) ?? null)
   : null;
 
@@ -54,7 +52,7 @@ if (form) {
     done = true;
   } else {
     const result = await createReport(db, {
-      profileId: profile.id,
+      centerId: profile.id,
       reviewId: review?.id ?? null,
       reason: values.reason,
       detail: values.detail,
@@ -67,12 +65,12 @@ if (form) {
 }
 ---
 
-<SiteLayout title="Báo cáo hoặc yêu cầu gỡ" noindex>
+<SiteLayout title="Báo cáo" noindex>
   <section class="section">
     <div class="mx-auto w-full max-w-xl">
       <p class="eyebrow">Báo cáo</p>
       <h1 class="mt-3 text-4xl">
-        {review ? 'Báo cáo một review' : 'Báo cáo hoặc yêu cầu gỡ hồ sơ'}
+        {review ? 'Báo cáo một review' : 'Báo sai thông tin hoặc liên hệ'}
       </h1>
 
       {
@@ -80,15 +78,15 @@ if (form) {
           <div class="card mt-8 p-6">
             <p class="font-semibold text-ink-900">Chúng tôi đã nhận được báo cáo của bạn.</p>
             <p class="mt-2 text-sm text-ink-700">
-              Người duyệt sẽ xem từng báo cáo. Với yêu cầu gỡ hồ sơ, chúng tôi liên hệ qua email bạn để lại
+              Người duyệt sẽ xem từng báo cáo. Với yêu cầu của đại diện trung tâm, chúng tôi liên hệ qua email bạn để lại
               để xác minh rồi mới gỡ.
             </p>
-            <a href={profilePath(profile.slug)} class="btn-secondary mt-5">Quay lại hồ sơ</a>
+            <a href={centerPath(profile.slug)} class="btn-secondary mt-5">Quay lại trang cơ sở</a>
           </div>
         ) : (
           <>
             <p class="mt-4 text-ink-700">
-              Hồ sơ: <strong class="text-ink-900">{shortName(profile.displayName)}</strong> · {profile.birthYear} · {profile.hometown}
+              Cơ sở: <strong class="text-ink-900">{centerTitle(profile)}</strong> · {profile.address}
             </p>
             {review && (
               <blockquote class="mt-4 border-l-4 border-clay-500 bg-cream-100 px-4 py-3 text-sm text-ink-700">
@@ -126,7 +124,7 @@ if (form) {
               <div>
                 <label class="label" for="contactEmail">Email liên hệ</label>
                 <input class="input" id="contactEmail" name="contactEmail" type="email" autocomplete="email" value={values.contactEmail} placeholder="ban@example.com" />
-                <p class="hint">Bắt buộc với yêu cầu gỡ hồ sơ, để chúng tôi xác minh. Email không hiển thị công khai.</p>
+                <p class="hint">Bắt buộc nếu bạn là đại diện trung tâm, để chúng tôi xác minh. Email không hiển thị công khai.</p>
               </div>
 
               <button type="submit" class="btn-primary w-full">Gửi báo cáo</button>

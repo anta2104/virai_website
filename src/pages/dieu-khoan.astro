@@ -5,69 +5,64 @@ import { site } from '../lib/site';
 /**
  * BẢN NHÁP — cần chủ dự án điền thông tin pháp lý (tên pháp nhân đầy đủ, địa chỉ,
  * mã số thuế) và nhờ luật sư rà soát trước khi công bố. Đây không phải tư vấn
- * pháp lý. Trang này đăng nội dung do người dùng viết về bên thứ ba, nên phần
- * trách nhiệm nội dung và bảo vệ dữ liệu cá nhân đặc biệt cần người có chuyên
- * môn xem lại.
+ * pháp lý. Trang này đăng nội dung do người dùng viết về doanh nghiệp, nên phần
+ * trách nhiệm nội dung cần người có chuyên môn xem lại.
  */
-const updated = '02/12/2026';
+const updated = '08/12/2026';
 
 const sections = [
   {
     title: '1. Dịch vụ',
     body: [
-      `${site.name} là nơi người dùng chia sẻ trải nghiệm về người yêu cũ và tra cứu điểm uy tín tổng hợp từ các chia sẻ đó, do ${site.company} vận hành. Tạo tài khoản nghĩa là bạn đồng ý với các điều khoản này và với Quy tắc cộng đồng.`,
+      `${site.name} là nơi học viên chia sẻ trải nghiệm về các cơ sở đào tạo (trung tâm dạy lái xe, trung tâm tiếng Anh, cơ sở dạy nghề) và tra cứu điểm uy tín tổng hợp từ các chia sẻ đó, do ${site.company} vận hành. Tạo tài khoản nghĩa là bạn đồng ý với các điều khoản này và Quy tắc cộng đồng.`,
+      `${site.name} không phải là trung tâm đào tạo, không nhận tiền của trung tâm để sửa điểm hay gỡ review, và không bảo đảm chất lượng của bất kỳ cơ sở nào.`,
     ],
   },
   {
     title: '2. Tài khoản',
     body: [
-      'Bạn phải đủ 18 tuổi. Để lập hồ sơ và viết review, bạn phải xác minh email của tài khoản. Mỗi người chỉ dùng một tài khoản.',
+      'Bạn phải đủ 16 tuổi. Để viết review hoặc thêm cơ sở, bạn phải xác minh email của tài khoản. Mỗi người chỉ dùng một tài khoản.',
       'Bạn chịu trách nhiệm giữ bí mật mật khẩu và về mọi hoạt động từ tài khoản của mình.',
     ],
   },
   {
     title: '3. Nội dung bạn đăng',
     body: [
-      'Bạn chỉ viết về người đã đủ 18 tuổi mà bạn từng có quan hệ tình cảm, và chỉ viết điều chính bạn trải qua.',
-      'Bạn chịu trách nhiệm trước pháp luật về nội dung mình đăng, kể cả khi chọn ẩn danh. Ẩn danh chỉ áp dụng với người đọc; bài luôn gắn với tài khoản của bạn.',
-      'Bạn không được đăng: lời lẽ miệt thị, kỳ thị, đe doạ; thông tin giúp nhận diện hoặc liên hệ với người được review (số điện thoại, mạng xã hội, địa chỉ, nơi làm việc); chi tiết tình dục hoặc ảnh, clip riêng tư; thông tin bạn biết là sai.',
+      'Bạn chỉ viết về cơ sở mà chính bạn đã học, và chỉ kể điều chính bạn trải qua. Bạn chịu trách nhiệm trước pháp luật về nội dung mình đăng.',
+      'Không được viết review cho cơ sở mình đang làm việc hoặc sở hữu, không viết thuê, không viết để hạ đối thủ.',
+      'Bạn giữ quyền với nội dung của mình và cho phép chúng tôi hiển thị, lưu trữ và tổng hợp nó thành điểm uy tín. Bạn xoá review của mình bất kỳ lúc nào.',
     ],
   },
   {
     title: '4. Kiểm duyệt',
     body: [
-      'Mọi bài đi qua bộ lọc từ khoá và AI trước khi hiển thị. Chúng tôi có quyền từ chối, ẩn hoặc xoá bất kỳ bài nào, gỡ bất kỳ hồ sơ nào, và khoá tài khoản vi phạm mà không cần báo trước.',
-      'Kiểm duyệt tự động có thể sai theo cả hai chiều. Bài được hiển thị không có nghĩa là chúng tôi xác nhận nội dung đó đúng.',
+      'Mọi review đi qua bộ lọc từ khoá và AI trước khi hiển thị. Lời lẽ thô tục, miệt thị có thể được AI viết lại đúng đoạn đó; bạn xem được bản gốc ở trang Tài khoản. Bài có cáo buộc nghiêm trọng phải chờ người duyệt.',
+      'Chúng tôi có quyền từ chối, ẩn hoặc gỡ nội dung vi phạm Quy tắc cộng đồng, và khoá tài khoản vi phạm nhiều lần.',
     ],
   },
   {
-    title: '5. Điểm uy tín',
+    title: '5. Thông tin cơ sở',
     body: [
-      'Điểm uy tín là con số tổng hợp từ các review đang hiển thị, theo công thức công bố ở trang Quy tắc. Đó là ý kiến một phía của người viết, không phải nhận định của chúng tôi và không phải kết luận về một con người.',
-      'Bạn không nên chỉ dựa vào điểm này để đưa ra quyết định quan trọng.',
+      'Tên và địa chỉ cơ sở lấy từ tài liệu công khai của cơ quan quản lý, từ website của trung tâm, hoặc do người dùng thêm. Mỗi trang cơ sở ghi rõ nguồn. Thông tin có thể đã cũ hoặc sai; việc một cơ sở có mặt trên trang không có nghĩa là chúng tôi xác nhận giấy phép hay chất lượng của cơ sở đó.',
     ],
   },
   {
-    title: '6. Quyền của người được review',
+    title: '6. Dành cho trung tâm',
     body: [
-      'Bất kỳ ai cũng có thể báo cáo một bài hoặc yêu cầu gỡ hồ sơ viết về mình mà không cần tài khoản. Chúng tôi xem xét từng yêu cầu và gỡ hồ sơ sau khi xác minh người yêu cầu.',
+      'Đại diện trung tâm có thể báo sai thông tin, báo review vi phạm quy tắc hoặc gửi phản hồi qua nút "Báo cho chúng tôi" trên trang cơ sở. Chúng tôi xử lý dựa trên Quy tắc cộng đồng, không dựa trên việc review khen hay chê.',
+      'Chúng tôi không gỡ review chỉ vì nội dung tiêu cực. Review bị gỡ khi vi phạm quy tắc hoặc khi có căn cứ cho thấy người viết không học ở cơ sở đó.',
     ],
   },
   {
-    title: '7. Yêu cầu từ cơ quan có thẩm quyền',
+    title: '7. Giới hạn trách nhiệm',
     body: [
-      'Khi có yêu cầu hợp lệ theo quy định pháp luật, chúng tôi có thể phải cung cấp thông tin tài khoản của người đã đăng một nội dung cụ thể.',
+      'Review là ý kiến và trải nghiệm một phía của người viết, không phải nhận định của chúng tôi. Điểm uy tín là con số tổng hợp từ các review đó, không phải kết luận về một cơ sở.',
+      'Bạn tự cân nhắc khi dùng thông tin trên trang để chọn nơi học.',
     ],
   },
   {
-    title: '8. Giới hạn trách nhiệm',
-    body: [
-      'Dịch vụ được cung cấp "như hiện có". Chúng tôi không bảo đảm tính chính xác của nội dung do người dùng đăng và không chịu trách nhiệm về quyết định bạn đưa ra dựa trên nội dung đó.',
-    ],
-  },
-  {
-    title: '9. Thay đổi điều khoản',
-    body: ['Chúng tôi có thể cập nhật điều khoản. Bản mới có hiệu lực từ ngày đăng trên trang này.'],
+    title: '8. Thay đổi',
+    body: ['Khi điều khoản thay đổi đáng kể, chúng tôi cập nhật ngày ở đầu trang này.'],
   },
 ];
 ---

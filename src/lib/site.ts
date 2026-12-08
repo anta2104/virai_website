@@ -2,9 +2,9 @@
 export const site = {
   name: 'Virai',
   shortName: 'Virai',
-  tagline: 'Review người yêu cũ, có kiểm duyệt',
+  tagline: 'Review trung tâm lái xe, tiếng Anh, dạy nghề',
   description:
-    'Chia sẻ trải nghiệm về người yêu cũ một cách văn minh: ẩn danh hoặc để tên, có AI phát hiện miệt thị và chỉ trích quá đà, kèm điểm uy tín cho từng hồ sơ.',
+    'Review của học viên về trung tâm dạy lái xe, trung tâm tiếng Anh và cơ sở dạy nghề tại TP. Hồ Chí Minh và Hà Nội: chất lượng dạy, học phí thực trả, có đúng cam kết không.',
   url: 'https://virai.com.vn',
   locale: 'vi_VN',
   company: 'Công ty Virai',
@@ -14,7 +14,3 @@ export const site = {
   fromEmail: 'Virai <no-reply@virai.com.vn>',
 } as const;
 
-/** Đường dẫn công khai của một hồ sơ. */
-export function profilePath(slug: string): string {
-  return `/ho-so/${slug}`;
-}

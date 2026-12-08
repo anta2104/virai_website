@@ -7,9 +7,8 @@ import { env } from '../../lib/env';
 import { formatDateTime } from '../../lib/format';
 import { currentUser } from '../../lib/guards';
 import { isVerified } from '../../lib/verify';
-import { deleteOwnReview, myReviews, parseFlags } from '../../lib/reviews';
-import { profilePath } from '../../lib/site';
-import { shortName } from '../../lib/names';
+import { centerPath, centerTitle, deleteOwnReview, myReviews, parseFlags } from '../../lib/centers';
+
 
 const user = currentUser(Astro.locals);
 const db = getDb(env.DB);
@@ -83,7 +82,7 @@ const STATUS: Record<string, { label: string; badge: string; note: string }> = {
             <>
               <p class="flex items-center gap-2.5 text-ink-900">
                 <Icon name="alert" size={20} class="text-clay-600" weight={1.8} />
-                Bạn cần xác minh email để lập hồ sơ và viết review.
+                Bạn cần xác minh email để viết review và thêm cơ sở.
               </p>
               <a href="/tai-khoan/xac-minh" class="btn-accent btn-sm">Xác minh ngay</a>
             </>
@@ -96,7 +95,7 @@ const STATUS: Record<string, { label: string; badge: string; note: string }> = {
         items.length === 0 && (
           <p class="mt-3 text-ink-700">
             Bạn chưa viết review nào.
-            <a class="link-quiet" href="/ho-so">Tra cứu một hồ sơ</a> hoặc
+            <a class="link-quiet" href="/trung-tam">Tìm cơ sở bạn đã học</a> hoặc
             <a class="link-quiet" href="/viet-review">viết review đầu tiên</a>.
           </p>
         )
@@ -104,7 +103,7 @@ const STATUS: Record<string, { label: string; badge: string; note: string }> = {
 
       <ul class="mt-5 space-y-5">
         {
-          items.map(({ review, profile }) => {
+          items.map(({ review, center }) => {
             const status = STATUS[review.status] ?? STATUS.pending!;
             const flags = parseFlags(review.flags);
             return (
@@ -112,14 +111,14 @@ const STATUS: Record<string, { label: string; badge: string; note: string }> = {
                 <div class="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <p class="font-serif text-xl font-extrabold text-ink-900">
-                      {profile.status === 'active' && review.status === 'published' ? (
-                        <a class="hover:text-clay-600" href={profilePath(profile.slug)}>{shortName(profile.displayName)}</a>
+                      {center.status !== 'hidden' ? (
+                        <a class="hover:text-clay-600" href={centerPath(center.slug)}>{centerTitle(center)}</a>
                       ) : (
-                        shortName(profile.displayName)
+                        centerTitle(center)
                       )}
                     </p>
                     <p class="mono text-[0.6875rem] tracking-wide text-ink-500 uppercase">
-                      {profile.birthYear} · {profile.hometown} · gửi {formatDateTime(review.createdAt)} ·{' '}
+                      {review.course} · gửi {formatDateTime(review.createdAt)} ·{' '}
                       {review.anonymous ? 'ẩn danh' : 'để tên'}
                     </p>
                   </div>
@@ -127,8 +126,11 @@ const STATUS: Record<string, { label: string; badge: string; note: string }> = {
                 </div>
 
                 {status.note && <p class="mt-3 text-sm text-ink-700">{status.note}</p>}
-                {profile.status !== 'active' && (
-                  <p class="mt-3 text-sm text-ink-700">Hồ sơ này đã được gỡ theo yêu cầu nên bài không còn hiển thị.</p>
+                {center.status === 'pending' && (
+                  <p class="mt-3 text-sm text-ink-700">Cơ sở này đang chờ admin xác nhận; bài lên trang sau khi cơ sở được duyệt.</p>
+                )}
+                {center.status === 'hidden' && (
+                  <p class="mt-3 text-sm text-ink-700">Cơ sở này đã bị gỡ khỏi trang nên bài không còn hiển thị.</p>
                 )}
                 <p class="mt-3 line-clamp-4 text-sm whitespace-pre-line text-ink-700">{review.content}</p>
                 {review.originalContent && (

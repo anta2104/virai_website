@@ -4,24 +4,27 @@ import FlagList from '../components/FlagList.astro';
 import Icon from '../components/Icon.astro';
 import { getDb } from '../lib/db';
 import { isVerified } from '../lib/verify';
-import type { ExProfile } from '../lib/db/schema';
+import type { Center } from '../lib/db/schema';
 import { env } from '../lib/env';
 import { currentUser } from '../lib/guards';
 import type { Flag } from '../lib/moderation/rules';
-import { CITY_SUGGESTIONS, shortName } from '../lib/names';
+import { shortName } from '../lib/names';
 import {
+  CATEGORIES,
   CONTENT_MAX,
   CONTENT_MIN,
-  DURATIONS,
+  COURSE_MAX,
   PROS_MAX,
-  RELATIONSHIPS,
-  getProfileBySlug,
+  TEACHER_MAX,
+  centerPath,
+  centerPlace,
+  centerTitle,
+  getCenterBySlug,
+  isCategory,
   readReviewForm,
   submitReview,
-  type SimilarProfile,
   type ReviewInput,
-} from '../lib/reviews';
-import { profilePath } from '../lib/site';
+} from '../lib/centers';
 import { CRITERIA } from '../lib/trust';
 
 const user = currentUser(Astro.locals);
@@ -36,23 +39,16 @@ const thisYear = new Date().getFullYear();
 
 let error: string | null = null;
 let flags: Flag[] = [];
-let similar: SimilarProfile[] = [];
 let values: ReviewInput = {
-  profileSlug: (Astro.url.searchParams.get('ho-so') ?? '').trim(),
-  name: (Astro.url.searchParams.get('ten') ?? '').trim().slice(0, 60),
-  birthYear: 0,
-  hometown: '',
-  school: '',
-  workplace: '',
-  gender: '',
+  centerSlug: (Astro.url.searchParams.get('trung-tam') ?? '').trim(),
   anonymous: true,
-  relationship: '',
-  duration: '',
-  endedYear: null,
+  course: '',
+  teacher: '',
+  studiedYear: null,
+  tuition: null,
   ratings: {},
   pros: '',
   content: '',
-  confirmNew: false,
   confirmed: false,
 };
 
@@ -63,25 +59,19 @@ if (Astro.request.method === 'POST') {
     const edited = result.rewritten ? '&ai-sua=1' : '';
     return Astro.redirect(
       result.status === 'published'
-        ? `${profilePath(result.profile.slug)}?da-gui=dang${edited}`
+        ? `${centerPath(result.center.slug)}?da-gui=dang${edited}`
         : `/tai-khoan?da-gui=cho-duyet${edited}`,
     );
   }
   error = result.error;
   flags = result.moderation?.flags ?? [];
-  similar = result.similar ?? [];
 }
 
-// Viết cho hồ sơ có sẵn thì khoá phần thông tin người được review
-let profile: ExProfile | null = null;
-if (values.profileSlug) {
-  profile = await getProfileBySlug(db, values.profileSlug);
-  if (!profile || profile.status !== 'active') {
-    profile = null;
-    values.profileSlug = '';
-    error ??= 'Không tìm thấy hồ sơ này. Bạn có thể tạo hồ sơ mới bên dưới.';
-  }
-}
+// Review luôn gắn với một cơ sở có sẵn; chưa chọn thì đưa về trang tra cứu
+let center: Center | null = values.centerSlug ? await getCenterBySlug(db, values.centerSlug) : null;
+if (center && (center.status === 'hidden' || center.status === 'closed')) center = null;
+if (center && center.status === 'pending' && center.createdBy !== user.id) center = null;
+const category = center && isCategory(center.category) ? CATEGORIES[center.category] : null;
 
 const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất tốt'];
 ---
@@ -91,174 +81,91 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
     <div class="container-narrow">
       <p class="eyebrow">Viết review</p>
       <h1 class="mt-3 text-4xl sm:text-5xl">
-        {profile ? `Review về ${shortName(profile.displayName)}` : 'Chia sẻ trải nghiệm của bạn'}
+        {center ? `Review ${center.brand}` : 'Bạn đã học ở đâu?'}
       </h1>
-      <p class="measure mt-4 text-ink-500">
-        Kể việc đã xảy ra với chính bạn. Bài được kiểm tra bằng bộ lọc và AI trước khi lên trang; xem
-        <a class="link-quiet" href="/quy-tac" target="_blank" rel="noopener">quy tắc cộng đồng</a>.
-      </p>
 
-      {error && <p class="alert-error mt-8" role="alert">{error}</p>}
-      {flags.length > 0 && <div class="mt-4"><FlagList flags={flags} /></div>}
-
-      <form method="POST" class="mt-8 space-y-8" data-review-form>
-        <input type="hidden" name="profileSlug" value={profile?.slug ?? ''} />
-        {values.confirmNew && <input type="hidden" name="confirmNew" value="yes" />}
-
-        {
-          similar.length > 0 && (
-            <div class="card p-5 sm:p-6" data-similar>
-              <p class="eyebrow">Có phải người này không?</p>
-              <p class="mt-2 text-sm text-ink-700">
-                Chọn đúng hồ sơ để các review về cùng một người nằm chung một chỗ. Nội dung bạn đã viết được giữ nguyên.
-              </p>
-              <ul class="mt-4 divide-y divide-dashed divide-ink-900/30">
-                {similar.map(({ profile: candidate, percent }) => (
-                  <li class="flex flex-wrap items-center justify-between gap-3 py-3">
-                    <div class="min-w-0">
-                      <p class="font-semibold text-ink-900">
-                        {shortName(candidate.displayName)}
-                        <span class="badge ml-1 bg-amber-100 text-amber-800">giống {percent}%</span>
-                      </p>
-                      <p class="text-sm text-ink-500">
-                        Sinh {candidate.birthYear} · {candidate.hometown}
-                        {candidate.school && ` · ${candidate.school}`} · {candidate.reviewCount} review
-                      </p>
-                    </div>
-                    <button type="submit" name="pickSlug" value={candidate.slug} class="btn-primary btn-sm" formnovalidate>
-                      Đúng, là người này
-                    </button>
-                  </li>
-                ))}
-              </ul>
-              <button type="submit" name="confirmNew" value="yes" class="btn-secondary btn-sm mt-4">
-                Không phải, tạo hồ sơ mới
+      {
+        !center && (
+          <div class="mt-8 space-y-6">
+            <p class="measure text-ink-700">
+              Mỗi review gắn với một cơ sở cụ thể. Tìm cơ sở bạn đã học, mở trang của nó rồi bấm "Viết review".
+            </p>
+            <form action="/trung-tam" method="GET" class="card flex flex-wrap gap-3 p-4 sm:p-5" role="search">
+              <label class="sr-only" for="q">Tên trung tâm hoặc tên đường</label>
+              <input class="input min-w-0 flex-1" id="q" name="q" type="search" required maxlength="80" placeholder="Tên trung tâm hoặc tên đường" />
+              <button type="submit" class="btn-accent">
+                <Icon name="search" size={16} weight={2.2} />
+                Tìm cơ sở
               </button>
-            </div>
-          )
-        }
+            </form>
+            <p class="text-sm text-ink-500">
+              Không tìm thấy? <a class="link-quiet" href="/them-trung-tam">Thêm cơ sở còn thiếu</a>.
+            </p>
+          </div>
+        )
+      }
 
-        <!-- ── Người được review ── -->
+      {
+        center && (
+          <p class="measure mt-4 text-ink-500">
+            Kể việc đã xảy ra với chính bạn khi học ở đây. Bài được kiểm tra bằng bộ lọc và AI trước khi lên trang; xem
+            <a class="link-quiet" href="/quy-tac" target="_blank" rel="noopener">quy tắc cộng đồng</a>.
+          </p>
+        )
+      }
+
+      {center && error && <p class="alert-error mt-8" role="alert">{error}</p>}
+      {center && flags.length > 0 && <div class="mt-4"><FlagList flags={flags} /></div>}
+
+      {center && (
+      <form method="POST" class="mt-8 space-y-8" data-review-form>
+        <input type="hidden" name="centerSlug" value={center.slug} />
+
+        <!-- ── Cơ sở ── -->
         <fieldset class="card-flat p-5 sm:p-6">
-          <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">1. Người được review</legend>
-          {
-            profile ? (
-              <p class="clear-both text-ink-700">
-                <strong class="text-ink-900">{shortName(profile.displayName)}</strong>
-                {` · Sinh ${profile.birthYear} · ${profile.hometown}`}
-                {profile.school ? ` · ${profile.school}` : ''}
-                <a class="link-quiet ml-2 text-sm" href="/viet-review">Chọn người khác</a>
-              </p>
-            ) : (
-              <div class="clear-both grid gap-4 sm:grid-cols-2">
-                <div class="sm:col-span-2">
-                  <label class="label" for="name">Họ và tên thật của người ấy</label>
-                  <input
-                    class="input"
-                    id="name"
-                    name="name"
-                    required
-                    maxlength="60"
-                    value={values.name}
-                    autocomplete="off"
-                    placeholder="Ví dụ: Nguyễn Văn Minh"
-                    data-name-input
-                  />
-                  <p class="hint">
-                    Trang công khai chỉ hiện tên gọi và chữ cái đầu của họ (ví dụ "Minh N."). Họ tên đầy đủ chỉ dùng
-                    để người khác gõ đúng thì tra ra. Ghi đúng, và đừng nhắc nguyên họ tên trong bài.
-                    <span data-name-preview class="font-medium text-ink-900" />
-                  </p>
-                </div>
-                <div>
-                  <label class="label" for="birthYear">Năm sinh</label>
-                  <input
-                    class="input"
-                    id="birthYear"
-                    name="birthYear"
-                    type="number"
-                    inputmode="numeric"
-                    required
-                    min="1950"
-                    max={thisYear - 18}
-                    value={values.birthYear || ''}
-                    placeholder="1996"
-                  />
-                </div>
-                <div>
-                  <label class="label" for="hometown">Quê quán</label>
-                  <input class="input" id="hometown" name="hometown" required maxlength="40" list="city-list" value={values.hometown} placeholder="Tỉnh / thành, ví dụ: Nam Định" />
-                  <datalist id="city-list">
-                    {CITY_SUGGESTIONS.map((city) => <option value={city} />)}
-                  </datalist>
-                </div>
-                <div>
-                  <label class="label" for="school">Trường học <span class="font-normal text-ink-500">(nếu biết)</span></label>
-                  <input class="input" id="school" name="school" maxlength="70" value={values.school} placeholder="Đại học Thương mại" />
-                  <p class="hint">Giúp phân biệt người trùng tên, cùng năm sinh, cùng quê.</p>
-                </div>
-                <div>
-                  <label class="label" for="workplace">Nơi làm việc hiện tại <span class="font-normal text-ink-500">(nếu biết)</span></label>
-                  <input class="input" id="workplace" name="workplace" maxlength="70" value={values.workplace} placeholder="FPT Software" autocomplete="off" />
-                  <p class="hint">Không hiển thị ở đâu cả. Chỉ dùng để nhận ra hồ sơ trùng người.</p>
-                </div>
-                <div>
-                  <label class="label" for="gender">Giới tính</label>
-                  <select class="input" id="gender" name="gender">
-                    <option value="">Không nêu</option>
-                    <option value="nam" selected={values.gender === 'nam'}>Nam</option>
-                    <option value="nu" selected={values.gender === 'nu'}>Nữ</option>
-                    <option value="khac" selected={values.gender === 'khac'}>Khác</option>
-                  </select>
-                </div>
-              </div>
-            )
-          }
+          <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">1. Cơ sở bạn đã học</legend>
+          <div class="clear-both rounded-lg border-[1.5px] border-ink-900 bg-cream-100 p-4">
+            <p class="mono text-[0.6875rem] tracking-[0.14em] text-clay-600 uppercase">{category?.short} · {centerPlace(center)}</p>
+            <p class="mt-1 font-serif text-xl font-extrabold text-ink-900">{centerTitle(center)}</p>
+            <p class="mt-1 text-sm text-ink-700">{center.address}</p>
+            {center.status === 'pending' && (
+              <p class="mt-2 text-xs text-amber-800">Cơ sở này do bạn thêm và đang chờ admin xác nhận. Review của bạn lên trang sau khi cơ sở được duyệt.</p>
+            )}
+          </div>
+          <p class="hint mt-3">
+            Sai cơ sở? <a class="link-quiet" href={`/trung-tam?q=${encodeURIComponent(center.brand)}`}>Xem các cơ sở khác của {center.brand}</a>.
+          </p>
         </fieldset>
 
-        <!-- ── Mối quan hệ ── -->
+        <!-- ── Khoá học ── -->
         <fieldset class="card-flat p-5 sm:p-6">
-          <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">2. Mối quan hệ của hai người</legend>
-          <div class="clear-both grid gap-4 sm:grid-cols-3">
-            <div>
-              <label class="label" for="relationship">Hai người từng là</label>
-              <select class="input" id="relationship" name="relationship" required>
-                <option value="">Chọn…</option>
-                {Object.entries(RELATIONSHIPS).map(([value, label]) => (
-                  <option value={value} selected={values.relationship === value}>{label}</option>
-                ))}
-              </select>
+          <legend class="float-left mb-4 w-full font-serif text-2xl font-extrabold text-ink-900">2. Khoá bạn đã học</legend>
+          <div class="clear-both grid gap-5 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label class="label" for="course">Khoá học</label>
+              <input class="input" id="course" name="course" type="text" required minlength="2" maxlength={COURSE_MAX} value={values.course} placeholder={category?.coursePlaceholder ?? 'Tên khoá học'} />
             </div>
             <div>
-              <label class="label" for="duration">Trong bao lâu</label>
-              <select class="input" id="duration" name="duration" required>
-                <option value="">Chọn…</option>
-                {Object.entries(DURATIONS).map(([value, label]) => (
-                  <option value={value} selected={values.duration === value}>{label}</option>
-                ))}
-              </select>
+              <label class="label" for="studiedYear">Năm học <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
+              <input class="input" id="studiedYear" name="studiedYear" type="number" inputmode="numeric" min="2000" max={thisYear} value={values.studiedYear ?? ''} placeholder={String(thisYear)} />
             </div>
             <div>
-              <label class="label" for="endedYear">Kết thúc năm <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
-              <input
-                class="input"
-                id="endedYear"
-                name="endedYear"
-                type="number"
-                inputmode="numeric"
-                min="1990"
-                max={thisYear}
-                value={values.endedYear ?? ''}
-                placeholder={String(thisYear - 1)}
-              />
+              <label class="label" for="tuition">Học phí thực trả <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
+              <input class="input" id="tuition" name="tuition" type="text" inputmode="numeric" maxlength="15" value={values.tuition ?? ''} placeholder="Ví dụ: 18000000" />
+              <p class="hint">Tổng số tiền đã đóng, tính cả phí phát sinh, bằng đồng.</p>
+            </div>
+            <div class="sm:col-span-2">
+              <label class="label" for="teacher">Giáo viên <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
+              <input class="input" id="teacher" name="teacher" type="text" maxlength={TEACHER_MAX} value={values.teacher} placeholder="Ví dụ: thầy Minh" />
+              <p class="hint">Chỉ cần tên gọi. Trang công khai không hiện họ tên đầy đủ của giáo viên.</p>
             </div>
           </div>
         </fieldset>
 
-        <!-- ── Chấm điểm ── -->
+                <!-- ── Chấm điểm ── -->
         <fieldset class="card-flat p-5 sm:p-6">
           <legend class="float-left mb-1 w-full font-serif text-2xl font-extrabold text-ink-900">3. Chấm 5 tiêu chí</legend>
-          <p class="clear-both text-sm text-ink-500">1 là rất tệ, 5 là rất tốt. Điểm uy tín của hồ sơ tính từ các điểm này.</p>
+          <p class="clear-both text-sm text-ink-500">1 là rất tệ, 5 là rất tốt. Điểm uy tín của cơ sở tính từ các điểm này.</p>
           <div class="mt-5 divide-y divide-cream-200">
             {
               CRITERIA.map((criterion) => (
@@ -304,15 +211,15 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
                 required
                 minlength={CONTENT_MIN}
                 maxlength={CONTENT_MAX}
-                placeholder="Kể một hai việc cụ thể và nó ảnh hưởng tới bạn thế nào. Ví dụ: hay huỷ hẹn sát giờ, giấu chuyện vay tiền, chia tay qua tin nhắn…"
+                placeholder="Kể một hai việc cụ thể. Ví dụ: tư vấn nói lớp 12 người nhưng thực tế 25; hợp đồng 15 triệu nhưng phải đóng thêm 2 triệu tiền sân; giáo viên chữa bài kỹ…"
                 data-check>{values.content}</textarea>
               <p class="hint flex justify-between gap-4">
-                <span>Ít nhất {CONTENT_MIN} ký tự. Đừng ghi số điện thoại, mạng xã hội, địa chỉ hay nơi làm việc.</span>
+                <span>Ít nhất {CONTENT_MIN} ký tự. Đừng ghi số điện thoại hay mạng xã hội của cá nhân.</span>
                 <span data-count-for="content" class="shrink-0 tabular-nums" />
               </p>
             </div>
             <div>
-              <label class="label" for="pros">Điểm tốt của người ấy <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
+              <label class="label" for="pros">Điểm tốt của cơ sở này <span class="font-normal text-ink-500">(tuỳ chọn)</span></label>
               <textarea
                 class="input min-h-24"
                 id="pros"
@@ -351,7 +258,7 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
             <label class="flex cursor-pointer gap-3 rounded-lg border-[1.5px] border-ink-900/40 p-4 transition has-checked:border-ink-900 has-checked:bg-clay-50">
               <input class="mt-1 accent-clay-600" type="radio" name="anonymous" value="no" checked={!values.anonymous} />
               <span>
-                <span class="block font-medium text-ink-900">Để tên: {user.name}</span>
+                <span class="block font-medium text-ink-900">Để tên: {shortName(user.name)}</span>
                 <span class="block text-sm text-ink-500">Tên tài khoản của bạn hiện cạnh bài.</span>
               </span>
             </label>
@@ -365,7 +272,7 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
         <label class="flex cursor-pointer items-start gap-3 text-sm text-ink-700">
           <input class="mt-1 accent-clay-600" type="checkbox" name="confirmed" value="yes" required checked={values.confirmed} />
           <span>
-            Tôi xác nhận đây là trải nghiệm của chính tôi, tôi chịu trách nhiệm về nội dung, và đã đọc
+            Tôi xác nhận tôi đã học ở cơ sở này, đây là trải nghiệm của chính tôi, tôi chịu trách nhiệm về nội dung, và đã đọc
             <a class="link-quiet" href="/quy-tac" target="_blank" rel="noopener">quy tắc cộng đồng</a>.
           </span>
         </label>
@@ -375,35 +282,17 @@ const RATING_WORDS = ['Rất tệ', 'Tệ', 'Bình thường', 'Tốt', 'Rất t
           <p class="text-sm text-ink-500" data-submit-note>AI sẽ đọc bài của bạn, mất vài giây.</p>
         </div>
       </form>
+      )}
     </div>
   </section>
 </SiteLayout>
 
 <script>
   import { checkText, FLAG_META, shouldRewrite, type Flag } from '../lib/moderation/rules';
-  import { isFullName, parseName, shortName } from '../lib/names';
 
   const form = document.querySelector<HTMLFormElement>('[data-review-form]');
 
   if (form) {
-    // ── Xem trước tên sẽ được lưu ──
-    const nameInput = form.querySelector<HTMLInputElement>('[data-name-input]');
-    const namePreview = form.querySelector<HTMLElement>('[data-name-preview]');
-    const showName = () => {
-      if (!nameInput || !namePreview) return;
-      const value = nameInput.value.trim();
-      const name = value ? parseName(value) : null;
-      namePreview.textContent = !value
-        ? ''
-        : !name
-          ? 'Tên chỉ gồm chữ cái.'
-          : isFullName(name)
-            ? `Trang công khai sẽ hiện: ${shortName(name.display)}`
-            : 'Cần cả họ và tên.';
-    };
-    nameInput?.addEventListener('input', showName);
-    showName();
-
     // ── Đếm ký tự ──
     const content = form.querySelector<HTMLTextAreaElement>('#content');
     const counter = form.querySelector<HTMLElement>('[data-count-for="content"]');

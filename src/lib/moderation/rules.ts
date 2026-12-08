@@ -52,7 +52,7 @@ export const FLAG_META: Record<FlagCode, { label: string; advice: string }> = {
   },
   'miet-thi': {
     label: 'Miệt thị, lăng mạ',
-    advice: 'Hãy tả việc người đó đã làm thay vì gọi họ bằng một từ xúc phạm.',
+    advice: 'Hãy tả việc trung tâm hay giáo viên đã làm thay vì gọi họ bằng một từ xúc phạm.',
   },
   'ky-thi': {
     label: 'Kỳ thị ngoại hình, vùng miền, giới tính, bệnh tật',
@@ -65,12 +65,12 @@ export const FLAG_META: Record<FlagCode, { label: string; advice: string }> = {
   'thong-tin-ca-nhan': {
     label: 'Lộ thông tin cá nhân',
     advice:
-      'Bỏ số điện thoại, link mạng xã hội, địa chỉ, nơi làm việc, tên người thân. Người đọc không cần chúng để hiểu câu chuyện.',
+      'Bỏ số điện thoại, email, link, tài khoản mạng xã hội và biển số xe của cá nhân. Tên trung tâm và địa chỉ cơ sở thì được nhắc.',
   },
   'cao-buoc': {
     label: 'Cáo buộc nghiêm trọng',
     advice:
-      'Cáo buộc về hành vi phạm pháp, bạo lực hay bệnh tật cần admin xem trước khi đăng. Chỉ viết điều chính bạn chứng kiến.',
+      'Cáo buộc lừa đảo, phạm pháp hay bạo lực cần admin xem trước khi đăng. Chỉ viết điều chính bạn trải qua và nêu việc cụ thể.',
   },
   'nhay-cam': {
     label: 'Chi tiết riêng tư, tình dục',
@@ -234,10 +234,6 @@ const RULES: Rule[] = [
     severity: 'block',
     pattern: phrase([
       '(?:facebook|fb|face|instagram|insta|ig|zalo|tiktok|tele|telegram|threads|nick)(?: của (?:nó|hắn|anh ta|cô ta|anh ấy|cô ấy))? ?(?:là|:|tên) ?\\S+',
-      'số nhà ?\\d+',
-      '(?:ngõ|ngách|hẻm|kiệt) ?\\d+',
-      '\\d+[a-z]? (?:đường|phố) \\p{L}+',
-      '(?:phường|xã|thôn|ấp|tổ dân phố|chung cư|toà|tòa|ktx|ký túc xá) [\\p{L}\\d]+',
       'biển số ?[\\d\\p{L}.-]+',
     ]),
   },
@@ -246,13 +242,6 @@ const RULES: Rule[] = [
     severity: 'block',
     // Biển số xe: 29A-123.45, 59 X1 12345
     pattern: /(?<![\p{L}\p{N}])\d{2}[\s-]?[a-z]\d?[\s.-]?\d{3}[.\s]?\d{2}(?![\p{L}\p{N}])/giu,
-  },
-  {
-    code: 'thong-tin-ca-nhan',
-    severity: 'review',
-    pattern: phrase([
-      '(?:làm|công tác|học|dạy)(?: việc)? (?:ở|tại) (?:công ty|cty|ngân hàng|trường|đại học|đh|bệnh viện|tập đoàn|quán|shop|cửa hàng|sở|phòng|chi nhánh) \\p{L}+',
-    ]),
   },
 
   // ── Cáo buộc nghiêm trọng ──

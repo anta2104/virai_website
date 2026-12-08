@@ -3,11 +3,11 @@ import { describe, it } from 'node:test';
 import { confidenceOf, reviewAverage, tierOf, trustScore, type Ratings, type ScoredReview } from '../src/lib/trust.ts';
 
 const all = (value: number): Ratings => ({
-  respect: value,
-  honesty: value,
-  loyalty: value,
-  communication: value,
-  breakup: value,
+  teaching: value,
+  commitment: value,
+  fee: value,
+  facility: value,
+  support: value,
 });
 const review = (value: number, tone: ScoredReview['tone'] = 'can-bang'): ScoredReview => ({ ratings: all(value), tone });
 
@@ -37,11 +37,11 @@ describe('trustScore', () => {
 
   it('trả trung bình từng tiêu chí', () => {
     const result = trustScore([
-      { ratings: { ...all(4), honesty: 2 }, tone: 'can-bang' },
-      { ratings: { ...all(4), honesty: 3 }, tone: 'can-bang' },
+      { ratings: { ...all(4), commitment: 2 }, tone: 'can-bang' },
+      { ratings: { ...all(4), commitment: 3 }, tone: 'can-bang' },
     ]);
-    assert.equal(result.criteria?.honesty, 2.5);
-    assert.equal(result.criteria?.respect, 4);
+    assert.equal(result.criteria?.commitment, 2.5);
+    assert.equal(result.criteria?.teaching, 4);
     assert.equal(result.count, 2);
   });
 
@@ -55,7 +55,7 @@ describe('trustScore', () => {
 
 describe('phụ trợ', () => {
   it('reviewAverage là trung bình 5 tiêu chí', () => {
-    assert.equal(reviewAverage({ respect: 5, honesty: 4, loyalty: 3, communication: 2, breakup: 1 }), 3);
+    assert.equal(reviewAverage({ teaching: 5, commitment: 4, fee: 3, facility: 2, support: 1 }), 3);
   });
 
   it('độ tin cậy tăng theo số review', () => {

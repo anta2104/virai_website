@@ -1,0 +1,181 @@
+---
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import CenterCard from '../../components/CenterCard.astro';
+import Icon from '../../components/Icon.astro';
+import { describeDbError, getDb } from '../../lib/db';
+import { env } from '../../lib/env';
+import {
+  CATEGORIES,
+  CATEGORY_KEYS,
+  CITIES,
+  CITY_KEYS,
+  SORTS,
+  districtsOf,
+  isCategory,
+  isCity,
+  isSort,
+  searchCenters,
+  type CenterPage,
+} from '../../lib/centers';
+import { site } from '../../lib/site';
+
+const params = Astro.url.searchParams;
+const q = (params.get('q') ?? '').trim().slice(0, 80);
+const category = params.get('nganh') ?? '';
+const city = params.get('tp') ?? '';
+const district = (params.get('quan') ?? '').trim().slice(0, 60);
+const sort = params.get('xep') ?? '';
+const pageNumber = Number.parseInt(params.get('trang') ?? '1', 10) || 1;
+
+let result: CenterPage = { rows: [], total: 0, page: 1, pages: 1 };
+let districts: string[] = [];
+let failed = false;
+try {
+  const db = getDb(env.DB);
+  [result, districts] = await Promise.all([
+    searchCenters(db, { q, category, city, district, sort, page: pageNumber }),
+    city ? districtsOf(db, city, category) : Promise.resolve([]),
+  ]);
+} catch (error) {
+  failed = true;
+  console.error('[trung-tam] Không đọc được dữ liệu:', describeDbError(error));
+}
+
+/** Dựng lại URL, giữ các bộ lọc khác; đổi bộ lọc thì về trang 1. */
+function href(changes: Record<string, string | number>): string {
+  const next = new URLSearchParams();
+  const current: Record<string, string> = { q, nganh: category, tp: city, quan: district, xep: sort };
+  const merged = { ...current, ...Object.fromEntries(Object.entries(changes).map(([k, v]) => [k, String(v)])) };
+  // Đổi thành phố thì quận cũ không còn nghĩa
+  if ('tp' in changes) merged.quan = '';
+  for (const [key, value] of Object.entries(merged)) if (value) next.set(key, value);
+  const text = next.toString();
+  return text ? `/trung-tam?${text}` : '/trung-tam';
+}
+
+const categoryLabel = isCategory(category) ? CATEGORIES[category].label : 'Trung tâm đào tạo';
+const cityLabel = isCity(city) ? CITIES[city] : 'TP. Hồ Chí Minh và Hà Nội';
+const heading = `${categoryLabel} tại ${district ? `${district}, ` : ''}${cityLabel}`;
+const chip = (active: boolean) => [
+  'rounded-full border-[1.5px] px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition',
+  active ? 'border-ink-900 bg-ink-900 text-cream-50' : 'border-ink-900/30 bg-paper text-ink-700 hover:border-ink-900',
+];
+---
+
+<SiteLayout
+  title={`${heading} · ${site.name}`}
+  description={`Review của học viên về ${categoryLabel.toLowerCase()} tại ${cityLabel}: chất lượng dạy, học phí thực trả, có đúng cam kết không.`}
+  noindex={Boolean(q) || result.page > 1}
+>
+  <section class="border-b-[1.5px] border-ink-900 bg-cream-100 px-4 py-8 sm:px-6 lg:px-8">
+    <div class="container-page">
+      <p class="eyebrow">Tra cứu</p>
+      <h1 class="mt-2 text-3xl sm:text-4xl">{heading}</h1>
+
+      <form action="/trung-tam" method="GET" class="mt-6 flex flex-wrap gap-3" role="search">
+        {category && <input type="hidden" name="nganh" value={category} />}
+        {city && <input type="hidden" name="tp" value={city} />}
+        {district && <input type="hidden" name="quan" value={district} />}
+        <label class="sr-only" for="q">Tên trung tâm hoặc tên đường</label>
+        <input class="input min-w-0 flex-1 basis-64" id="q" name="q" type="search" maxlength="80" value={q} placeholder="Tên trung tâm hoặc tên đường" />
+        <button type="submit" class="btn-accent">
+          <Icon name="search" size={16} weight={2.2} />
+          Tìm
+        </button>
+      </form>
+
+      <div class="mt-5 space-y-3">
+        <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+          <a href={href({ nganh: '' })} class:list={chip(!category)}>Tất cả ngành</a>
+          {CATEGORY_KEYS.map((key) => <a href={href({ nganh: key })} class:list={chip(category === key)}>{CATEGORIES[key].short}</a>)}
+        </div>
+        <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
+          <a href={href({ tp: '' })} class:list={chip(!city)}>Cả hai thành phố</a>
+          {CITY_KEYS.map((key) => <a href={href({ tp: key })} class:list={chip(city === key)}>{CITIES[key]}</a>)}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-4 py-10 sm:px-6 lg:px-8">
+    <div class="container-page">
+      <form action="/trung-tam" method="GET" class="flex flex-wrap items-end justify-between gap-4" data-auto-submit>
+        {q && <input type="hidden" name="q" value={q} />}
+        {category && <input type="hidden" name="nganh" value={category} />}
+        {city && <input type="hidden" name="tp" value={city} />}
+        <p class="mono text-xs tracking-wide text-ink-500 uppercase">
+          {result.total.toLocaleString('vi-VN')} cơ sở{q && ` khớp "${q}"`}
+        </p>
+        <div class="flex flex-wrap gap-3">
+          {
+            districts.length > 0 && (
+              <div>
+                <label class="sr-only" for="quan">Quận, huyện</label>
+                <select class="input py-2 text-sm" id="quan" name="quan">
+                  <option value="">Mọi quận, huyện</option>
+                  {districts.map((name) => <option value={name} selected={name === district}>{name}</option>)}
+                </select>
+              </div>
+            )
+          }
+          <div>
+            <label class="sr-only" for="xep">Sắp xếp</label>
+            <select class="input py-2 text-sm" id="xep" name="xep">
+              {Object.entries(SORTS).map(([key, label]) => <option value={key} selected={isSort(sort) ? sort === key : key === 'nhieu-review'}>{label}</option>)}
+            </select>
+          </div>
+          <noscript><button type="submit" class="btn-secondary btn-sm">Lọc</button></noscript>
+        </div>
+      </form>
+
+      {failed && <p class="alert-error mt-6" role="alert">Chưa tải được danh sách. Bạn thử tải lại trang sau ít phút.</p>}
+
+      {
+        !failed && result.rows.length === 0 && (
+          <div class="card mt-8 p-6 sm:p-8">
+            <h2 class="text-2xl">Chưa có cơ sở nào khớp</h2>
+            <p class="mt-2 text-ink-700">
+              Thử bỏ bớt bộ lọc, hoặc tìm theo tên đường. Nếu cơ sở bạn học chưa có trên trang, bạn thêm giúp để người sau tìm thấy.
+            </p>
+            <a href="/them-trung-tam" class="btn-primary mt-5">
+              <Icon name="plus" size={16} weight={2.2} />
+              Thêm cơ sở còn thiếu
+            </a>
+          </div>
+        )
+      }
+
+      <div class="mt-6 grid gap-4 md:grid-cols-2">
+        {result.rows.map((center) => <CenterCard center={center} hideCategory={Boolean(category)} />)}
+      </div>
+
+      {
+        result.pages > 1 && (
+          <nav class="mt-10 flex items-center justify-between gap-4 border-t-[1.5px] border-ink-900 pt-5" aria-label="Phân trang">
+            {result.page > 1 ? (
+              <a class="btn-secondary btn-sm" href={href({ trang: result.page - 1 })} rel="prev">← Trang trước</a>
+            ) : <span />}
+            <p class="mono text-xs tracking-wide text-ink-500 uppercase">Trang {result.page} / {result.pages}</p>
+            {result.page < result.pages ? (
+              <a class="btn-secondary btn-sm" href={href({ trang: result.page + 1 })} rel="next">Trang sau →</a>
+            ) : <span />}
+          </nav>
+        )
+      }
+
+      {
+        result.rows.length > 0 && (
+          <p class="mt-10 text-sm text-ink-500">
+            Không thấy cơ sở bạn đã học? <a class="link-quiet" href="/them-trung-tam">Thêm cơ sở còn thiếu</a>.
+          </p>
+        )
+      }
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  // Đổi quận hoặc cách sắp xếp là lọc ngay, không cần bấm nút
+  const form = document.querySelector<HTMLFormElement>('[data-auto-submit]');
+  form?.querySelectorAll('select').forEach((select) => select.addEventListener('change', () => form.requestSubmit()));
+</script>

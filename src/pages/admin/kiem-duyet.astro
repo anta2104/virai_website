@@ -6,16 +6,17 @@ import { env } from '../../lib/env';
 import { formatDateTime } from '../../lib/format';
 import type { ReviewStatus } from '../../lib/moderation';
 import {
-  DURATIONS,
-  RELATIONSHIPS,
   countAiQueue,
   parseFlags,
   processAiQueue,
   ratingsOf,
   reviewsByStatus,
   setReviewStatus,
-} from '../../lib/reviews';
-import { profilePath } from '../../lib/site';
+  centerPath,
+  centerPlace,
+  centerTitle,
+  formatTuition,
+} from '../../lib/centers';
 import { CRITERIA, TONE_LABEL, type Tone } from '../../lib/trust';
 
 const db = getDb(env.DB);
@@ -77,7 +78,7 @@ const aiQueue = await countAiQueue(db);
 
   <ul class="space-y-6">
     {
-      items.map(({ review, profile, authorName, authorEmail }) => {
+      items.map(({ review, center, authorName, authorEmail }) => {
         const ratings = ratingsOf(review);
         const flags = parseFlags(review.flags);
         return (
@@ -85,9 +86,9 @@ const aiQueue = await countAiQueue(db);
             <div class="flex flex-wrap items-start justify-between gap-3">
               <div>
                 <p class="font-serif text-xl font-extrabold text-ink-900">
-                  <a class="hover:text-clay-600" href={profilePath(profile.slug)}>{profile.displayName}</a>
+                  <a class="hover:text-clay-600" href={centerPath(center.slug)}>{centerTitle(center)}</a>
                   <span class="mono ml-2 text-[0.6875rem] font-normal tracking-wide text-ink-500 uppercase">
-                    {profile.birthYear} · {profile.hometown}{profile.school ? ` · ${profile.school}` : ''}
+                    {centerPlace(center)}{center.status !== 'active' ? ` · cơ sở ${center.status}` : ''}
                   </span>
                 </p>
                 <p class="mt-1 text-sm text-ink-500">
@@ -95,8 +96,8 @@ const aiQueue = await countAiQueue(db);
                   {formatDateTime(review.createdAt)}
                 </p>
                 <p class="text-sm text-ink-500">
-                  {RELATIONSHIPS[review.relationship]} · {DURATIONS[review.duration]}
-                  {review.endedYear ? ` · kết thúc ${review.endedYear}` : ''}
+                  Khoá: {review.course}{review.teacher ? ` · GV: ${review.teacher}` : ''}{review.tuition ? ` · ${formatTuition(review.tuition)}` : ''}
+                  {review.studiedYear ? ` · học năm ${review.studiedYear}` : ''}
                 </p>
               </div>
               <div class="flex flex-wrap gap-2">
