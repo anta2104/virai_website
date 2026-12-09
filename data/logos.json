@@ -983,6 +983,12 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
+ "vn.kumonglobal.com": {
+  "image": "https://vn.kumonglobal.com/wp-content/uploads/2023/03/kumon-logo_L_transparent-for-website.png",
+  "page": "https://vn.kumonglobal.com/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
  "vov.edu.vn": {
   "image": "https://vov.edu.vn/frontend/home/images/logo.png",
   "page": "https://vov.edu.vn/",
