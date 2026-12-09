@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" aria-hidden="true">
+  <style>.k{stroke:#12172a;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}</style>
+  <circle cx="60" cy="48" r="38" fill="#fdecea"/>
+  <rect x="38" y="14" width="44" height="14" rx="2" fill="#fff" class="k"/>
+  <text x="60" y="24.5" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="8.5" fill="#e5383b" text-anchor="middle">TẬP LÁI</text>
+  <path d="M50 28v4M70 28v4" class="k"/>
+  <path d="M30 70V56l6-16q2-6 9-6h30q7 0 9 6l6 16v14z" fill="#fff" class="k"/>
+  <path d="M39 50l4-10q1-2 4-2h26q3 0 4 2l4 10z" fill="#bcd2ff" class="k"/>
+  <circle cx="40" cy="60" r="4" fill="#f5a623" class="k"/>
+  <circle cx="80" cy="60" r="4" fill="#f5a623" class="k"/>
+  <path d="M52 62h16" class="k"/>
+  <rect x="30" y="70" width="12" height="9" rx="2" fill="#12172a"/>
+  <rect x="78" y="70" width="12" height="9" rx="2" fill="#12172a"/>
+  <path d="M96 80l5-18h4l5 18z" fill="#f3722c" class="k"/>
+  <path d="M98 73h10" stroke="#fff" stroke-width="2.5"/>
+  <path d="M93 80h20" class="k"/>
+</svg>

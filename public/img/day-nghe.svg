@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" aria-hidden="true">
+  <style>.k{stroke:#12172a;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}</style>
+  <circle cx="60" cy="48" r="38" fill="#e2f4e6"/>
+  <!-- mũ bảo hộ -->
+  <path d="M30 56q0-24 24-26q24 2 24 26z" fill="#f5a623" class="k"/>
+  <path d="M54 30v12" class="k"/>
+  <path d="M24 56h60q2 0 2 3t-2 3H24q-2 0-2-3t2-3z" fill="#f5a623" class="k"/>
+  <!-- bánh răng -->
+  <g transform="translate(86 26)">
+    <path d="M-3-15h6l1 5 4 2 4-3 4 4-3 4 2 4 5 1v6l-5 1-2 4 3 4-4 4-4-3-4 2-1 5h-6l-1-5-4-2-4 3-4-4 3-4-2-4-5-1v-6l5-1 2-4-3-4 4-4 4 3 4-2z" fill="#fff" class="k"/>
+    <circle r="5" fill="#e2f4e6" class="k"/>
+  </g>
+  <!-- cờ lê -->
+  <path d="M40 84l26-20" stroke="#12172a" stroke-width="9" stroke-linecap="round"/>
+  <path d="M40 84l26-20" stroke="#d0d5e2" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="70" cy="61" r="8" fill="#d0d5e2" class="k"/>
+  <path d="M71 55l4 4" stroke="#e2f4e6" stroke-width="5" stroke-linecap="round"/>
+</svg>

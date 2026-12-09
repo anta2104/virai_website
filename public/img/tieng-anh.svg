@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" aria-hidden="true">
+  <style>.k{stroke:#12172a;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}</style>
+  <circle cx="60" cy="48" r="38" fill="#eef4ff"/>
+  <path d="M20 40q20-8 40 2v38q-20-10-40-2z" fill="#fff" class="k"/>
+  <path d="M100 40q-20-8-40 2v38q20-10 40-2z" fill="#fff" class="k"/>
+  <path d="M27 50q12-4 25 1M27 58q12-4 25 1M27 66q12-4 25 1" stroke="#98a1b6" stroke-width="2" stroke-linecap="round" fill="none"/>
+  <text x="80" y="64" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="15" fill="#2563eb" text-anchor="middle">ABC</text>
+  <path d="M66 8h40a5 5 0 0 1 5 5v14a5 5 0 0 1-5 5H84l-8 7v-7H66a5 5 0 0 1-5-5V13a5 5 0 0 1 5-5z" fill="#f5a623" class="k"/>
+  <text x="86" y="24.5" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="10" fill="#12172a" text-anchor="middle">Hello!</text>
+</svg>

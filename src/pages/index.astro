@@ -94,10 +94,10 @@ const emptyText = {
 ---
 
 <SiteLayout>
-  <!-- ── Khối mở đầu: tìm kiếm + bảng tra theo ngành và thành phố ── -->
-  <section class="border-b border-cream-200 bg-paper px-4 pt-8 pb-8 sm:px-6 lg:px-8 lg:pt-10">
-    <div class="container-page grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-start">
-      <div class="min-w-0">
+  <!-- ── Khối mở đầu: tìm kiếm + hình minh hoạ ── -->
+  <section class="border-b border-cream-200 bg-paper px-4 pt-8 sm:px-6 lg:px-8 lg:pt-10">
+    <div class="container-page grid items-end gap-6 lg:grid-cols-[1fr_26rem]">
+      <div class="min-w-0 lg:self-center lg:pb-10">
         <h1 class="max-w-2xl text-[1.75rem] leading-tight sm:text-4xl">Review trung tâm lái xe, tiếng Anh và dạy nghề</h1>
         <p class="mt-2 text-ink-700">
           {stats.centers > 0 ? `${number(stats.centers)} cơ sở ở TP. Hồ Chí Minh và Hà Nội` : 'Cơ sở ở TP. Hồ Chí Minh và Hà Nội'}{stats.published > 0 && `, ${number(stats.published)} bài review của học viên`}.
@@ -141,34 +141,36 @@ const emptyText = {
         </nav>
       </div>
 
-      <!-- Bảng tra nhanh: số cơ sở thật theo ngành × thành phố -->
-      <div class="rounded-lg border border-cream-200 text-sm">
-        <p class="border-b border-cream-200 bg-cream-50 px-4 py-2.5 font-semibold text-ink-900">Tra theo ngành và thành phố</p>
-        <table class="w-full">
-          <thead>
-            <tr class="border-b border-cream-200 text-xs text-ink-500">
-              <th scope="col" class="px-4 py-2 text-left font-medium">Ngành</th>
-              {CITY_KEYS.map((key) => <th scope="col" class="px-4 py-2 text-right font-medium">{key === 'ho-chi-minh' ? 'TP.HCM' : 'Hà Nội'}</th>)}
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-cream-200">
-            {
-              CATEGORY_KEYS.map((key) => (
-                <tr>
-                  <th scope="row" class="px-4 py-2.5 text-left font-medium text-ink-900">{CATEGORIES[key].short}</th>
-                  {CITY_KEYS.map((cityKey) => (
-                    <td class="px-4 py-2.5 text-right">
-                      <a class="tabular-nums text-clay-600 hover:underline" href={`/trung-tam?nganh=${key}&tp=${cityKey}`}>
-                        {number(counts[`${key}|${cityKey}`] ?? 0)} cơ sở
-                      </a>
-                    </td>
-                  ))}
-                </tr>
-              ))
-            }
-          </tbody>
-        </table>
-      </div>
+      <img
+        src="/img/pho-trung-tam.svg"
+        alt="Dãy nhà ống có biển dạy lái xe, anh ngữ, dạy nghề và một xe tập lái"
+        width="560"
+        height="380"
+        class="mx-auto w-full max-w-md lg:max-w-none"
+      />
+    </div>
+  </section>
+
+  <!-- ── Ba ngành: hình + số cơ sở thật theo thành phố ── -->
+  <section class="px-4 pt-8 sm:px-6 lg:px-8">
+    <div class="container-page grid gap-3 md:grid-cols-3 md:gap-4">
+      {
+        CATEGORY_KEYS.map((key) => (
+          <div class="flex items-center gap-3 rounded-lg border border-cream-200 bg-paper p-3 sm:gap-4 sm:p-4">
+            <img src={`/img/${key}.svg`} alt="" width="120" height="90" class="h-14 w-[4.7rem] shrink-0 sm:h-[4.5rem] sm:w-24" />
+            <div class="min-w-0">
+              <a class="font-bold text-ink-900 hover:underline" href={`/trung-tam?nganh=${key}`}>{CATEGORIES[key].label}</a>
+              <p class="mt-1 flex flex-wrap gap-x-3 text-sm">
+                {CITY_KEYS.map((cityKey) => (
+                  <a class="text-clay-600 hover:underline" href={`/trung-tam?nganh=${key}&tp=${cityKey}`}>
+                    {cityKey === 'ho-chi-minh' ? 'TP.HCM' : 'Hà Nội'} <span class="tabular-nums text-ink-500">{number(counts[`${key}|${cityKey}`] ?? 0)}</span>
+                  </a>
+                ))}
+              </p>
+            </div>
+          </div>
+        ))
+      }
     </div>
   </section>
 

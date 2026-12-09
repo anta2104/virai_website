@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 380" role="img" aria-label="Dãy nhà ống mặt phố có biển trung tâm dạy lái xe, anh ngữ, dạy nghề và một xe tập lái">
+  <!-- Hình vẽ tay cho Virai (09/12/2026). Nét mực #12172a, bảng màu của trang. -->
+  <defs>
+    <style>
+      .ink{stroke:#12172a;stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+      .thin{stroke:#12172a;stroke-width:1.6;stroke-linecap:round}
+      .sign{font-family:Arial,Helvetica,sans-serif;font-weight:800;fill:#fff;text-anchor:middle}
+      .tiny{font-family:Arial,Helvetica,sans-serif;font-weight:700;text-anchor:middle}
+    </style>
+  </defs>
+
+  <!-- mặt trời và mây -->
+  <circle cx="470" cy="62" r="34" fill="#fde7c8"/>
+  <path d="M60 70c4-12 22-14 28-4 10-6 24 0 22 12H58c-6 0-6-8 2-8z" fill="#eef0f7"/>
+
+  <!-- dây điện -->
+  <path d="M0 40C120 70 260 64 560 30" fill="none" class="thin"/>
+  <path d="M0 52C140 86 300 78 560 44" fill="none" class="thin"/>
+
+  <!-- vỉa hè và đường -->
+  <rect x="0" y="306" width="560" height="22" fill="#e3e6f0"/>
+  <path d="M0 306h560" class="ink"/>
+  <rect x="0" y="328" width="560" height="52" fill="#3b4458"/>
+  <path d="M0 328h560" class="ink"/>
+  <path d="M10 356h40M90 356h40M170 356h40M410 356h40M490 356h40" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- NHÀ 1: dạy lái xe -->
+  <g>
+    <rect x="34" y="104" width="150" height="202" fill="#fff3d6" class="ink"/>
+    <rect x="28" y="96" width="162" height="12" fill="#f3722c" class="ink"/>
+    <!-- tầng trên: cửa sổ + ban công -->
+    <rect x="58" y="122" width="44" height="50" fill="#bcd2ff" class="ink"/>
+    <path d="M80 122v50" class="thin"/>
+    <rect x="116" y="122" width="44" height="50" fill="#bcd2ff" class="ink"/>
+    <path d="M138 122v50" class="thin"/>
+    <path d="M48 172h122M48 186h122" class="ink"/>
+    <path d="M58 172v14M72 172v14M86 172v14M100 172v14M114 172v14M128 172v14M142 172v14M156 172v14" class="thin"/>
+    <!-- biển -->
+    <rect x="40" y="198" width="138" height="34" rx="3" fill="#e5383b" class="ink"/>
+    <text x="109" y="221" class="sign" font-size="15">DẠY LÁI XE</text>
+    <!-- cửa cuốn -->
+    <rect x="52" y="244" width="114" height="62" fill="#d0d5e2" class="ink"/>
+    <path d="M52 256h114M52 268h114M52 280h114M52 292h114" class="thin" opacity=".6"/>
+    <!-- biển hạng bằng -->
+    <rect x="70" y="252" width="78" height="22" rx="2" fill="#fff" class="ink"/>
+    <text x="109" y="267.5" class="tiny" font-size="10" fill="#12172a">A1 · B · C</text>
+  </g>
+
+  <!-- NHÀ 2: anh ngữ -->
+  <g>
+    <rect x="198" y="52" width="164" height="254" fill="#dbe7ff" class="ink"/>
+    <rect x="192" y="44" width="176" height="12" fill="#2563eb" class="ink"/>
+    <rect x="218" y="72" width="54" height="56" fill="#fff" class="ink"/>
+    <rect x="288" y="72" width="54" height="56" fill="#fff" class="ink"/>
+    <!-- poster IELTS trong cửa sổ -->
+    <rect x="226" y="82" width="38" height="36" fill="#f5a623" class="thin"/>
+    <text x="245" y="98" class="tiny" font-size="9" fill="#12172a">IELTS</text>
+    <text x="245" y="111" class="tiny" font-size="10" fill="#12172a">6.5+</text>
+    <!-- bóng thoại trong cửa sổ phải -->
+    <path d="M298 84h34a4 4 0 0 1 4 4v14a4 4 0 0 1-4 4h-20l-7 7v-7h-7a4 4 0 0 1-4-4V88a4 4 0 0 1 4-4z" fill="#eef4ff" class="thin"/>
+    <text x="315" y="99" class="tiny" font-size="9" fill="#2563eb">Hello!</text>
+    <path d="M210 128h140M210 142h140" class="ink"/>
+    <path d="M222 128v14M238 128v14M254 128v14M270 128v14M286 128v14M302 128v14M318 128v14M334 128v14" class="thin"/>
+    <rect x="218" y="154" width="54" height="36" fill="#fff" class="ink"/>
+    <rect x="288" y="154" width="54" height="36" fill="#fff" class="ink"/>
+    <path d="M245 154v36M315 154v36" class="thin"/>
+    <!-- biển -->
+    <rect x="204" y="198" width="152" height="34" rx="3" fill="#2563eb" class="ink"/>
+    <text x="280" y="221" class="sign" font-size="15">ANH NGỮ</text>
+    <!-- cửa kính -->
+    <rect x="222" y="244" width="116" height="62" fill="#eef4ff" class="ink"/>
+    <path d="M280 244v62" class="ink"/>
+    <path d="M232 252l14-0M232 260l24 0" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="272" cy="278" r="2.5" fill="#12172a"/>
+    <circle cx="288" cy="278" r="2.5" fill="#12172a"/>
+  </g>
+
+  <!-- NHÀ 3: dạy nghề -->
+  <g>
+    <rect x="376" y="116" width="150" height="190" fill="#e2f4e6" class="ink"/>
+    <rect x="370" y="108" width="162" height="12" fill="#1f9d55" class="ink"/>
+    <rect x="398" y="134" width="106" height="44" fill="#fff" class="ink"/>
+    <path d="M433 134v44M468 134v44" class="thin"/>
+    <text x="416" y="161" class="tiny" font-size="10" fill="#1f6b38">ĐIỆN</text>
+    <text x="451" y="161" class="tiny" font-size="10" fill="#1f6b38">HÀN</text>
+    <text x="486" y="161" class="tiny" font-size="10" fill="#1f6b38">MAY</text>
+    <!-- biển -->
+    <rect x="382" y="198" width="138" height="34" rx="3" fill="#1f9d55" class="ink"/>
+    <text x="451" y="221" class="sign" font-size="15">DẠY NGHỀ</text>
+    <!-- mái hiên sọc -->
+    <path d="M384 236h134l-8 14H392z" fill="#fff" class="ink"/>
+    <path d="M402 236l-3 14M420 236l-1 14M438 236v14M456 236l1 14M474 236l2 14M492 236l3 14" stroke="#1f9d55" stroke-width="7"/>
+    <path d="M384 236h134l-8 14H392z" fill="none" class="ink"/>
+    <!-- xưởng -->
+    <rect x="394" y="250" width="114" height="56" fill="#3b4458" class="ink"/>
+    <!-- cờ lê và bánh răng trong xưởng -->
+    <circle cx="428" cy="278" r="12" fill="#f5a623" class="thin"/>
+    <circle cx="428" cy="278" r="4.5" fill="#3b4458"/>
+    <path d="M428 262v-3M428 297v-3M412 278h-3M447 278h-3M417 267l-2-2M441 291l-2-2M417 289l-2 2M441 265l-2 2" stroke="#f5a623" stroke-width="5" stroke-linecap="round"/>
+    <path d="M462 296l26-26" stroke="#d0d5e2" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="491" cy="267" r="7" fill="#d0d5e2"/>
+    <circle cx="494" cy="264" r="3.5" fill="#3b4458"/>
+  </g>
+
+  <!-- cây trên vỉa hè -->
+  <path d="M190 306v-36" class="ink"/>
+  <circle cx="190" cy="262" r="16" fill="#7cb518" class="ink"/>
+
+  <!-- XE TẬP LÁI -->
+  <g transform="translate(-10 0)">
+    <rect x="312" y="276" width="50" height="17" rx="2" fill="#fff" class="ink"/>
+    <text x="337" y="289" class="tiny" font-size="10" fill="#e5383b">TẬP LÁI</text>
+    <path d="M326 293v4M348 293v4" class="ink"/>
+    <path d="M238 352v-24q2-12 16-14l30-2 20-18q5-4 12-4h40q8 0 13 6l18 16q14 2 16 14v26z" fill="#fff" class="ink"/>
+    <path d="M292 312l16-17h24v17zM338 295h22l15 17h-37z" fill="#bcd2ff" class="ink"/>
+    <path d="M240 330h162" stroke="#2563eb" stroke-width="4"/>
+    <circle cx="270" cy="354" r="14" fill="#12172a"/>
+    <circle cx="270" cy="354" r="5.5" fill="#d0d5e2"/>
+    <circle cx="372" cy="354" r="14" fill="#12172a"/>
+    <circle cx="372" cy="354" r="5.5" fill="#d0d5e2"/>
+    <path d="M396 322h6" stroke="#f5a623" stroke-width="5" stroke-linecap="round"/>
+  </g>
+
+  <!-- cọc tiêu -->
+  <path d="M120 352l7-24h6l7 24z" fill="#f3722c" class="ink"/>
+  <path d="M123 342h14" stroke="#fff" stroke-width="3"/>
+  <path d="M116 352h28" class="ink"/>
+  <path d="M470 352l7-24h6l7 24z" fill="#f3722c" class="ink"/>
+  <path d="M473 342h14" stroke="#fff" stroke-width="3"/>
+  <path d="M466 352h28" class="ink"/>
+</svg>

@@ -224,10 +224,13 @@ const jsonLd = {
         <div>
           <h2 class="text-3xl">{trust.count > 0 ? `${trust.count} review` : 'Chưa có review'}</h2>
           {reviews.length === 0 && (
-            <div class="card mt-5 p-6 sm:p-8">
-              <p class="font-serif text-2xl font-extrabold text-ink-900">Bạn từng học ở đây?</p>
-              <p class="mt-2 text-ink-700">Chưa ai viết về cơ sở này. Vài dòng của bạn về học phí thực trả và chất lượng dạy sẽ giúp người đến sau đỡ phải đoán.</p>
-              {center.status !== 'closed' && <a href={writeHref} class="btn-accent mt-5">Viết review đầu tiên</a>}
+            <div class="card mt-5 flex items-center gap-6 p-6 sm:p-8">
+              <div class="min-w-0 flex-1">
+                <p class="text-2xl font-extrabold text-ink-900">Bạn từng học ở đây?</p>
+                <p class="mt-2 text-ink-700">Chưa ai viết về cơ sở này. Vài dòng của bạn về học phí thực trả và chất lượng dạy sẽ giúp người đến sau đỡ phải đoán.</p>
+                {center.status !== 'closed' && <a href={writeHref} class="btn-accent mt-5">Viết review đầu tiên</a>}
+              </div>
+              {category && <img src={`/img/${center.category}.svg`} alt="" width="120" height="90" class="hidden h-24 w-32 shrink-0 sm:block" />}
             </div>
           )}
           <div class="mt-5 space-y-5">
