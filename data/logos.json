@@ -107,6 +107,12 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
+ "caodangquoctehanoi.edu.vn": {
+  "image": "https://caodangquoctehanoi.edu.vn/wp-content/uploads/2020/06/cropped-355d93ce81aa7cf425bb.png",
+  "page": "https://caodangquoctehanoi.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
  "caodangthuthiem-hcm.edu.vn": {
   "image": "https://cdnguyenhuucanh.edu.vn/wp-content/uploads/2026/05/logo-cdtt1a.png",
   "page": "https://cdnguyenhuucanh.edu.vn/",
@@ -334,6 +340,12 @@
   "page": "https://edupia.vn/",
   "kind": "img-logo",
   "found": "danh sách gốc"
+ },
+ "flic500.edu.vn": {
+  "image": "https://flic500.edu.vn/wp-content/uploads/2024/11/512x512.png",
+  "page": "https://flic500.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
  },
  "ftcollege.edu.vn": {
   "image": "https://ftcollege.edu.vn/wp-content/uploads/2026/05/logo-ftc.png",
@@ -656,6 +668,12 @@
  "ocean.edu.vn": {
   "image": "https://ocean.edu.vn/Content/images/v2/logo.png?w=300",
   "page": "https://ocean.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "oto2.vn": {
+  "image": "https://oto2.vn/wp-content/uploads/2024/11/LOGO-1-e1732249098998.png",
+  "page": "https://oto2.vn/",
   "kind": "img-logo",
   "found": "tìm theo tên"
  },

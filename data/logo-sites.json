@@ -878,5 +878,29 @@
   "host": "americanstudy.edu.vn",
   "url": "https://americanstudy.edu.vn/",
   "evidence": "Fetched site footer lists Số 9 Vũ Phạm Hàm, Yên Hòa and hotline 0964 102 268, matching input address and phone."
+ },
+ {
+  "brand": "Trung tâm Giáo dục nghề nghiệp, đào tạo lái xe, ngoại ngữ, tin học – Học viện An ninh nhân dân",
+  "category": "lai-xe",
+  "city": "ha-noi",
+  "host": "flic500.edu.vn",
+  "url": "https://flic500.edu.vn/",
+  "evidence": "Toplist snippet links flic500.edu.vn to 119-121 Trần Phú Hà Đông and phone 0692348601 (matches input); fetched site is 'Trung tâm GDNN, đào tạo lái xe, ngoại ngữ, tin học' thuộc Học viện ANND."
+ },
+ {
+  "brand": "Trung tâm Đào tạo nghề Công ty Cổ phần Vận tải Ô tô số 2",
+  "category": "lai-xe",
+  "city": "ha-noi",
+  "host": "oto2.vn",
+  "url": "https://oto2.vn/",
+  "evidence": "Fetched site (OTO2, Trung tâm đào tạo sát hạch Sài Đồng) shows 136 Phố Sài Đồng and hotline 1900 9178, both matching input."
+ },
+ {
+  "brand": "Trường Cao đẳng Quốc tế Hà Nội",
+  "category": "day-nghe",
+  "city": "ha-noi",
+  "host": "caodangquoctehanoi.edu.vn",
+  "url": "https://caodangquoctehanoi.edu.vn/",
+  "evidence": "Site (redirect from quoctehanoi.edu.vn listed on tuyensinhso.vn) names Trường Cao đẳng Quốc tế Hà Nội and lists 'Cơ sở 3: Yên Thái, xã Phú Cát, TP Hà Nội' — exact address match."
  }
 ]
