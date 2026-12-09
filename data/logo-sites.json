@@ -910,5 +910,21 @@
   "host": "vn.kumonglobal.com",
   "url": "https://vn.kumonglobal.com/",
   "evidence": "Thương hiệu riêng Kumon; trang vn.kumonglobal.com (tiêu đề Kumon Vietnam) được careerviet/VietnamWorks ghi là website của Công ty TNHH Kumon Việt Nam; mở được ngày 09/12/2026."
+ },
+ {
+  "brand": "Trung tâm Bồi dưỡng kỹ năng Toán tư duy Mathnasium",
+  "category": "luyen-thi",
+  "city": "ha-noi",
+  "host": "mathnasium.edu.vn",
+  "url": "https://mathnasium.edu.vn/",
+  "evidence": "mathnasium.vn (nguồn trích dẫn) chuyển sang mathnasium.edu.vn; trang ghi đủ 6 cơ sở Hà Nội trong danh sách của Sở (Times City, Nguyễn Tuân, Hoàng Cầu, Mỗ Lao, Nguyễn Sơn, Cầu Giấy). Logo đầu trang là SVG, được vẽ ra PNG."
+ },
+ {
+  "brand": "CÔNG TY TNHH TƯ VẤN GIÁO DỤC QUỐC TẾ IECS",
+  "category": "luyen-thi",
+  "city": "ho-chi-minh",
+  "host": "iecs.vn",
+  "url": "https://iecs.vn",
+  "evidence": "Search result yellowpages listing 'Công Ty TNHH Tư Vấn Giáo Dục Quốc Tế IECS' (48 Nguyễn Xuân Khoát, Tân Phú, matching address) links to iecs.vn; site reachable and identifies itself as IECS German centre/study-abroad company; input phone not shown on site."
  }
 ]

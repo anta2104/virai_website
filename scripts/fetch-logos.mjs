@@ -30,6 +30,8 @@ function candidates(html, base) {
   };
   for (const tag of html.match(/<img\b[^>]*>/gi) ?? []) {
     const src = attr(tag, 'src') || attr(tag, 'data-src') || attr(tag, 'data-lazy-src');
+    // Bỏ biểu tượng mạng xã hội (ví dụ "logolinkedin.png") — không phải logo của cơ sở
+    if (/facebook|linkedin|youtube|zalo|tiktok|instagram|twitter|messenger|google-?play|app-?store/i.test(src)) continue;
     if (/logo/i.test(attr(tag, 'class') + attr(tag, 'id') + attr(tag, 'alt') + src)) push('img-logo', src);
   }
   const links = html.match(/<link\b[^>]*>/gi) ?? [];

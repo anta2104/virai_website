@@ -503,6 +503,12 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
+ "iecs.vn": {
+  "image": "https://iecs.vn/wp-content/uploads/2018/10/cropped-210518ogoIECS_V3-180x180.png",
+  "page": "https://iecs.vn/",
+  "kind": "touch-icon",
+  "found": "tìm theo tên"
+ },
  "ielts-fighter.com": {
   "image": "https://static.ebomb.edu.vn/ielts-fighter/images/logo.png",
   "page": "https://ielts-fighter.com/",
@@ -610,6 +616,12 @@
   "page": "https://lttc.edu.vn/",
   "kind": "img-logo",
   "found": "danh sách gốc"
+ },
+ "mathnasium.edu.vn": {
+  "image": "https://mathnasium.edu.vn/wp-content/uploads/2022/05/Logo_header.svg",
+  "page": "https://mathnasium.edu.vn/",
+  "kind": "svg-render",
+  "found": "tìm theo tên"
  },
  "maxenglish.edu.vn": {
   "image": "https://cnd.maxenglish.edu.vn/media/logo/logo-done1.png",
