@@ -3,6 +3,7 @@
  *
  *   node scripts/build-seed.mjs <số migration> [tên]
  *   ví dụ: node scripts/build-seed.mjs 0016 seed_trung_tam
+ *   chỉ một ngành: ONLY_CATEGORY=luyen-thi node scripts/build-seed.mjs 0021 seed_luyen_thi
  *
  * Mỗi dòng của data/centers.json phải có `sourceUrl`: chỉ nạp dữ liệu có nguồn.
  * `id` và `slug` tính từ nội dung (băm) nên chạy lại cho cùng kết quả, và
@@ -159,7 +160,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     console.error('Cần số migration 4 chữ số, ví dụ: node scripts/build-seed.mjs 0016');
     process.exit(1);
   }
-  const items = JSON.parse(readFileSync(new URL('../data/centers.json', import.meta.url), 'utf8'));
+  // ONLY_CATEGORY=luyen-thi: chỉ ghi một ngành (nạp bổ sung, không lặp lại cả danh sách cũ)
+  const only = process.env.ONLY_CATEGORY;
+  const items = JSON.parse(readFileSync(new URL('../data/centers.json', import.meta.url), 'utf8')).filter(
+    (item) => !only || item.category === only,
+  );
   const { rows, skipped } = toRows(items);
   const file = new URL(`../migrations/${number}_${name}.sql`, import.meta.url);
   writeFileSync(file, `-- Sinh bởi scripts/build-seed.mjs từ data/centers.json. Không sửa tay.\n${toSql(rows)}`);
