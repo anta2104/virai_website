@@ -19,6 +19,7 @@ import {
   ratingsOf,
   searchCenters,
   siteStats,
+  countsByCategoryCity,
   type FeedItem,
 } from '../lib/centers';
 import { reviewAverage } from '../lib/trust';
@@ -38,13 +39,16 @@ const tab = TABS.find((item) => item.key === params.get('xem')) ?? TABS[0];
 let stats = { centers: 0, pendingCenters: 0, published: 0, pending: 0, users: 0 };
 let rows: Center[] = [];
 let feed: FeedItem[] = [];
+let counts: Record<string, number> = {};
 try {
   const db = getDb(env.DB);
-  const [statRow, page, latest] = await Promise.all([
+  const [statRow, page, latest, countRows] = await Promise.all([
     siteStats(db),
     searchCenters(db, { category, city, sort: tab.sort }),
-    latestReviews(db, 6),
+    latestReviews(db, 5),
+    countsByCategoryCity(db),
   ]);
+  counts = countRows;
   stats = statRow;
   feed = latest;
   rows = page.rows;
@@ -67,11 +71,19 @@ function href(changes: Record<string, string>): string {
 }
 
 const picks = [
-  { key: '', label: 'Tổng hợp' },
-  ...CATEGORY_KEYS.map((key) => ({ key: key as string, label: CATEGORIES[key].label.replace('Trung tâm ', '').replace(/^./, (c) => c.toUpperCase()) })),
+  { key: '', label: 'Tất cả' },
+  ...CATEGORY_KEYS.map((key) => ({ key: key as string, label: CATEGORIES[key].short as string })),
 ];
 const browseHref = `/trung-tam?${new URLSearchParams({ ...(category && { nganh: category }), ...(city && { tp: city }), xep: tab.sort }).toString()}`;
 const number = (value: number) => value.toLocaleString('vi-VN');
+/** Số cơ sở của một ngành ('' = mọi ngành), tính theo thành phố đang chọn nếu có. */
+const countOf = (key: string) =>
+  Object.entries(counts)
+    .filter(([pair]) => {
+      const [cat, cty] = pair.split('|');
+      return (!key || cat === key) && (!city || cty === city);
+    })
+    .reduce((sum, [, n]) => sum + n, 0);
 
 const emptyText = {
   moi: 'Chưa có cơ sở nào ở mục này.',
@@ -82,144 +94,157 @@ const emptyText = {
 ---
 
 <SiteLayout>
-  <!-- ── Khối mở đầu ── -->
-  <section class="paper-lines relative overflow-hidden px-4 pt-12 pb-10 sm:px-6 lg:px-8 lg:pt-16">
-    <div class="container-page relative">
-      <h1 class="display max-w-3xl">
-        Nơi học viên
-        <span class="relative whitespace-nowrap">
-          kể thật
-          <svg class="absolute -bottom-2 left-0 w-full text-candle" viewBox="0 0 200 12" preserveAspectRatio="none" height="12" aria-hidden="true">
-            <path d="M2 8.5c28-5.5 58-6.8 92-4.6 31 2 63 .2 104-2.4" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
-          </svg>
-        </span>
-        về trung tâm
-      </h1>
-      <p class="mt-4 max-w-xl text-lg text-ink-700">
-        Trải nghiệm học lái xe, tiếng Anh, học nghề từ người đã từng học, tại TP. Hồ Chí Minh và Hà Nội.
-      </p>
-
-      <form action="/trung-tam" method="GET" class="mt-8 flex max-w-3xl items-center gap-1 rounded-full border border-cream-300 bg-paper p-1.5 pl-2 shadow-[0_2px_10px_rgb(18_23_42/0.08)]" role="search">
-        <label class="sr-only" for="tp">Thành phố</label>
-        <select id="tp" name="tp" class="max-w-[8.5rem] shrink-0 cursor-pointer rounded-full bg-transparent py-2 pr-1 pl-3 text-sm font-medium text-ink-900 focus:outline-none sm:max-w-none">
-          <option value="">Cả hai nơi</option>
-          {CITY_KEYS.map((key) => <option value={key} selected={city === key}>{CITIES[key]}</option>)}
-        </select>
-        <span class="h-6 w-px shrink-0 bg-cream-300"></span>
-        {category && <input type="hidden" name="nganh" value={category} />}
-        <label class="sr-only" for="q">Tên trung tâm hoặc tên đường</label>
-        <input id="q" name="q" type="search" maxlength="80" placeholder="Nhập tên trung tâm hoặc tên đường" class="min-w-0 flex-1 bg-transparent px-3 py-2 text-ink-900 placeholder:text-ink-500/70 focus:outline-none" />
-        <button type="submit" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-clay-500 text-white transition hover:bg-clay-600" aria-label="Tìm trung tâm">
-          <Icon name="search" size={20} weight={2.2} />
-        </button>
-      </form>
-
-      <nav class="-mx-4 mt-8 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:gap-6 sm:px-0" aria-label="Chọn ngành">
-        {
-          picks.map((pick) => {
-            const active = pick.key === category;
-            return (
-              <a
-                href={href({ nganh: pick.key })}
-                aria-current={active ? 'true' : undefined}
-                class:list={[
-                  'flex w-[4.75rem] shrink-0 flex-col items-center gap-2 py-1 text-sm whitespace-nowrap transition sm:w-28',
-                  active ? 'font-semibold text-sage-500' : 'text-ink-700 hover:text-ink-900',
-                ]}
-              >
-                <img src={`/icons/${pick.key || 'tong-hop'}.svg`} alt="" width="40" height="40" class="h-10 w-10" />
-                {pick.label}
-              </a>
-            );
-          })
-        }
-      </nav>
-
-      {stats.centers > 0 && (
-        <p class="mt-4 text-sm text-ink-500">
-          {number(stats.centers)} cơ sở{stats.published > 0 && ` · ${number(stats.published)} review đã duyệt`}
-        </p>
-      )}
-    </div>
-  </section>
-
-  <!-- ── Danh sách theo tab + review mới nhất ── -->
-  <section id="danh-sach" class="scroll-mt-20 bg-[#f1f1fb] px-4 py-10 sm:px-6 lg:px-8">
-    <div class="container-page grid gap-8 lg:grid-cols-[1fr_19rem] lg:items-start">
+  <!-- ── Khối mở đầu: tìm kiếm + bảng tra theo ngành và thành phố ── -->
+  <section class="border-b border-cream-200 bg-paper px-4 pt-8 pb-8 sm:px-6 lg:px-8 lg:pt-10">
+    <div class="container-page grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-start">
       <div class="min-w-0">
-        <div class="-mx-4 flex gap-1 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="tablist" aria-label="Sắp xếp danh sách">
+        <h1 class="max-w-2xl text-[1.75rem] leading-tight sm:text-4xl">Review trung tâm lái xe, tiếng Anh và dạy nghề</h1>
+        <p class="mt-2 text-ink-700">
+          {stats.centers > 0 ? `${number(stats.centers)} cơ sở ở TP. Hồ Chí Minh và Hà Nội` : 'Cơ sở ở TP. Hồ Chí Minh và Hà Nội'}{stats.published > 0 && `, ${number(stats.published)} bài review của học viên`}.
+        </p>
+
+        <form action="/trung-tam" method="GET" class="mt-6 flex max-w-2xl items-stretch overflow-hidden rounded-lg border-2 border-clay-500 bg-paper" role="search">
+          <label class="sr-only" for="tp">Thành phố</label>
+          <select id="tp" name="tp" class="max-w-[7.5rem] shrink-0 cursor-pointer border-r border-cream-300 bg-cream-50 py-2.5 pr-1 pl-3 text-sm font-medium text-ink-900 focus:outline-none sm:max-w-none">
+            <option value="">Cả hai nơi</option>
+            {CITY_KEYS.map((key) => <option value={key} selected={city === key}>{CITIES[key]}</option>)}
+          </select>
+          {category && <input type="hidden" name="nganh" value={category} />}
+          <label class="sr-only" for="q">Tên trung tâm hoặc tên đường</label>
+          <input id="q" name="q" type="search" maxlength="80" placeholder="Tên trung tâm hoặc tên đường" class="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-ink-900 placeholder:text-ink-500/70 focus:outline-none" />
+          <button type="submit" class="flex shrink-0 items-center gap-2 bg-clay-500 px-4 text-sm font-semibold text-white transition hover:bg-clay-600 sm:px-5">
+            <Icon name="search" size={18} weight={2.2} />
+            <span class="hidden sm:inline">Tìm</span>
+            <span class="sr-only sm:hidden">Tìm trung tâm</span>
+          </button>
+        </form>
+
+        <nav class="mt-5 flex flex-wrap gap-2" aria-label="Lọc theo ngành">
           {
-            TABS.map((item) => {
-              const active = item.key === tab.key;
+            picks.map((pick) => {
+              const active = pick.key === category;
               return (
                 <a
-                  href={href({ xem: item.key === 'moi' ? '' : item.key })}
-                  role="tab"
-                  aria-selected={active}
+                  href={href({ nganh: pick.key })}
+                  aria-current={active ? 'true' : undefined}
                   class:list={[
-                    'flex shrink-0 items-center gap-2 rounded-t-lg px-4 py-2.5 text-[0.9375rem] whitespace-nowrap transition',
-                    active ? 'bg-paper font-semibold text-ink-900' : 'text-ink-700 hover:text-ink-900',
+                    'inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm transition',
+                    active ? 'border-ink-900 bg-ink-900 text-white' : 'border-cream-300 text-ink-700 hover:border-ink-500 hover:text-ink-900',
                   ]}
                 >
-                  {item.label}
-                  <img src={`/icons/${item.key}.svg`} alt="" width="22" height="22" class="h-[1.375rem] w-[1.375rem]" />
+                  {pick.label}
+                  {countOf(pick.key) > 0 && <span class:list={['tabular-nums', active ? 'text-cream-300' : 'text-ink-500']}>{number(countOf(pick.key))}</span>}
                 </a>
               );
             })
           }
-        </div>
-        <div class="rounded-xl rounded-tl-none bg-paper px-4 sm:px-6">
-          {rows.length === 0 && <p class="px-2 py-10 text-center text-ink-500">{emptyText}</p>}
-          <div class="divide-y divide-cream-200">
-            {rows.map((center) => <CenterCard center={center} hideCategory={Boolean(category)} />)}
+        </nav>
+      </div>
+
+      <!-- Bảng tra nhanh: số cơ sở thật theo ngành × thành phố -->
+      <div class="rounded-lg border border-cream-200 text-sm">
+        <p class="border-b border-cream-200 bg-cream-50 px-4 py-2.5 font-semibold text-ink-900">Tra theo ngành và thành phố</p>
+        <table class="w-full">
+          <thead>
+            <tr class="border-b border-cream-200 text-xs text-ink-500">
+              <th scope="col" class="px-4 py-2 text-left font-medium">Ngành</th>
+              {CITY_KEYS.map((key) => <th scope="col" class="px-4 py-2 text-right font-medium">{key === 'ho-chi-minh' ? 'TP.HCM' : 'Hà Nội'}</th>)}
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-cream-200">
+            {
+              CATEGORY_KEYS.map((key) => (
+                <tr>
+                  <th scope="row" class="px-4 py-2.5 text-left font-medium text-ink-900">{CATEGORIES[key].short}</th>
+                  {CITY_KEYS.map((cityKey) => (
+                    <td class="px-4 py-2.5 text-right">
+                      <a class="tabular-nums text-clay-600 hover:underline" href={`/trung-tam?nganh=${key}&tp=${cityKey}`}>
+                        {number(counts[`${key}|${cityKey}`] ?? 0)} cơ sở
+                      </a>
+                    </td>
+                  ))}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Danh sách theo tab + review mới nhất ── -->
+  <section id="danh-sach" class="scroll-mt-20 px-4 py-8 sm:px-6 lg:px-8">
+    <div class="container-page grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-start">
+      <div class="min-w-0">
+        <div class="rounded-lg border border-cream-200 bg-paper">
+          <div class="flex overflow-x-auto border-b border-cream-200 px-2 sm:px-4" role="tablist" aria-label="Sắp xếp danh sách">
+            {
+              TABS.map((item) => {
+                const active = item.key === tab.key;
+                return (
+                  <a
+                    href={href({ xem: item.key === 'moi' ? '' : item.key })}
+                    role="tab"
+                    aria-selected={active}
+                    class:list={[
+                      '-mb-px shrink-0 border-b-2 px-3 py-3 text-sm whitespace-nowrap transition',
+                      active ? 'border-clay-500 font-semibold text-ink-900' : 'border-transparent text-ink-500 hover:text-ink-900',
+                    ]}
+                  >
+                    {item.label}
+                  </a>
+                );
+              })
+            }
+          </div>
+          <div class="px-4 sm:px-5">
+            {rows.length === 0 && <p class="px-2 py-10 text-center text-ink-500">{emptyText}</p>}
+            <div class="divide-y divide-cream-200">
+              {rows.map((center) => <CenterCard center={center} hideCategory={Boolean(category)} />)}
+            </div>
           </div>
           {
             rows.length > 0 && (
-              <p class="border-t border-cream-200 py-4 text-center">
-                <a class="link-quiet text-sm" href={browseHref}>Xem tất cả cơ sở</a>
-              </p>
+              <a class="block border-t border-cream-200 py-3 text-center text-sm font-medium text-clay-600 hover:bg-cream-50" href={browseHref}>
+                Xem tất cả cơ sở →
+              </a>
             )
           }
         </div>
-        <p class="mt-4 text-sm text-ink-500">
+        <p class="mt-3 text-sm text-ink-500">
           Không thấy nơi bạn học? <a class="link-quiet" href="/them-trung-tam">Thêm cơ sở còn thiếu</a>.
         </p>
       </div>
 
-      <aside>
-        <h2 class="flex items-center justify-center gap-2 text-center text-lg font-bold lg:justify-start">
-          Các review mới nhất
-          <img src="/icons/sao.svg" alt="" width="24" height="24" class="h-6 w-6" />
-        </h2>
-        <div class="mt-4 space-y-4">
-          {
-            feed.length === 0 && (
-              <div class="card-flat p-5 text-sm">
-                <p class="font-semibold text-ink-900">Chưa có review nào.</p>
-                <p class="mt-1 text-ink-700">Bạn từng học lái xe, tiếng Anh hay học nghề? Bài của bạn sẽ là bài đầu tiên.</p>
-                <a href="/viet-review" class="btn-primary btn-sm mt-4">Viết review</a>
-              </div>
-            )
-          }
+      <aside class="rounded-lg border border-cream-200 bg-paper">
+        <h2 class="border-b border-cream-200 px-4 py-3 text-base font-bold">Review mới nhất</h2>
+        {
+          feed.length === 0 && (
+            <div class="p-4 text-sm">
+              <p class="text-ink-700">Chưa có review nào. Bạn từng học lái xe, tiếng Anh hay học nghề? Bài của bạn sẽ là bài đầu tiên.</p>
+            </div>
+          )
+        }
+        <div class="divide-y divide-cream-200">
           {
             feed.map(({ review, center, authorName }) => {
               const average = Math.round(reviewAverage(ratingsOf(review)) * 10) / 10;
               return (
-                <article class="card-flat p-4 text-sm">
-                  <p class="text-ink-700">
-                    <strong class="text-ink-900">{authorName ?? 'Ẩn danh'}</strong> đã review
-                    <a class="font-medium text-clay-600 hover:underline" href={centerPath(center.slug)}>{center.brand}</a>
+                <article class="px-4 py-3.5 text-sm">
+                  <a class="font-semibold text-ink-900 hover:underline" href={centerPath(center.slug)}>{center.brand}</a>
+                  <p class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1">
+                    <Stars value={average} size={14} />
+                    <span class="text-ink-500">{average.toLocaleString('vi-VN')} · {review.course}</span>
                   </p>
-                  <p class="mt-2 flex items-center gap-2">
-                    <Stars value={average} size={16} />
-                    <span class="text-ink-500">{average.toLocaleString('vi-VN')} sao · {review.course}</span>
-                  </p>
-                  <p class="mt-2 line-clamp-5 text-ink-700">{truncate(review.content, 260)}</p>
+                  <p class="mt-1.5 line-clamp-4 text-ink-700">{truncate(review.content, 220)}</p>
+                  <p class="mt-1.5 text-xs text-ink-500">{authorName ?? 'Ẩn danh'}</p>
                 </article>
               );
             })
           }
-          {feed.length > 0 && <a href="/viet-review" class="btn-primary w-full">Viết review của bạn</a>}
+        </div>
+        <div class="border-t border-cream-200 p-4">
+          <a href="/viet-review" class="btn-primary w-full">Viết review</a>
         </div>
       </aside>
     </div>

@@ -155,11 +155,12 @@ function orderOf(sort: string | undefined): SQL[] {
     case 'diem-thap':
       return [sql`${centers.score} is null`, asc(centers.score), desc(centers.reviewCount)];
     case 'moi':
-      return [sql`${centers.lastReviewAt} is null`, desc(centers.lastReviewAt)];
+      // Cơ sở chưa có review thì nơi có logo (thông tin đầy đủ hơn) đứng trước
+      return [sql`${centers.lastReviewAt} is null`, desc(centers.lastReviewAt), sql`${centers.logo} = ''`, asc(centers.brandKey)];
     case 'ten':
       return [asc(centers.brandKey), asc(centers.addressKey)];
     default:
-      return [desc(centers.reviewCount), asc(centers.brandKey), asc(centers.addressKey)];
+      return [desc(centers.reviewCount), sql`${centers.logo} = ''`, asc(centers.brandKey), asc(centers.addressKey)];
   }
 }
 
@@ -731,6 +732,19 @@ export async function adminCenters(db: DB, status: CenterStatus, q = '', limit =
     .where(and(...conditions))
     .orderBy(desc(centers.updatedAt))
     .limit(limit);
+}
+
+/** Số cơ sở đang hiển thị theo từng cặp ngành × thành phố, khoá dạng "lai-xe|ha-noi". */
+export async function countsByCategoryCity(db: DB): Promise<Record<string, number>> {
+  const rows = await db
+    .select({ category: centers.category, city: centers.city, n: sql<number>`count(*)` })
+    .from(centers)
+    .where(eq(centers.status, 'active'))
+    .groupBy(centers.category, centers.city)
+    .all();
+  const out: Record<string, number> = {};
+  for (const row of rows) out[`${row.category}|${row.city}`] = Number(row.n);
+  return out;
 }
 
 export async function siteStats(db: DB) {

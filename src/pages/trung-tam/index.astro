@@ -57,8 +57,8 @@ const categoryLabel = isCategory(category) ? CATEGORIES[category].label : 'Trung
 const cityLabel = isCity(city) ? CITIES[city] : 'TP. Hồ Chí Minh và Hà Nội';
 const heading = `${categoryLabel} tại ${district ? `${district}, ` : ''}${cityLabel}`;
 const chip = (active: boolean) => [
-  'rounded-full border px-3.5 py-1.5 text-sm font-medium whitespace-nowrap transition',
-  active ? 'border-clay-500 bg-clay-500 text-white' : 'border-cream-300 bg-paper text-ink-700 hover:border-clay-300 hover:text-clay-600',
+  'rounded-md border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition',
+  active ? 'border-ink-900 bg-ink-900 text-white' : 'border-cream-300 bg-paper text-ink-700 hover:border-ink-500 hover:text-ink-900',
 ];
 ---
 
@@ -103,7 +103,7 @@ const chip = (active: boolean) => [
         {q && <input type="hidden" name="q" value={q} />}
         {category && <input type="hidden" name="nganh" value={category} />}
         {city && <input type="hidden" name="tp" value={city} />}
-        <p class="mono text-xs tracking-wide text-ink-500 uppercase">
+        <p class="text-sm text-ink-500">
           {result.total.toLocaleString('vi-VN')} cơ sở{q && ` khớp "${q}"`}
         </p>
         <div class="flex flex-wrap gap-3">
@@ -157,7 +157,7 @@ const chip = (active: boolean) => [
             {result.page > 1 ? (
               <a class="btn-secondary btn-sm" href={href({ trang: result.page - 1 })} rel="prev">← Trang trước</a>
             ) : <span />}
-            <p class="mono text-xs tracking-wide text-ink-500 uppercase">Trang {result.page} / {result.pages}</p>
+            <p class="text-sm text-ink-500">Trang {result.page} / {result.pages}</p>
             {result.page < result.pages ? (
               <a class="btn-secondary btn-sm" href={href({ trang: result.page + 1 })} rel="next">Trang sau →</a>
             ) : <span />}

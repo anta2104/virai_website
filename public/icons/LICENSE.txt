@@ -1,2 +1,0 @@
-Các biểu tượng màu trong thư mục này lấy từ Microsoft Fluent Emoji (https://github.com/microsoft/fluentui-emoji), giấy phép MIT.
-Copyright (c) Microsoft Corporation.

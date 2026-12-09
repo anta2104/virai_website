@@ -19,13 +19,10 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 
 <header class="sticky top-0 z-40 border-b border-cream-200 bg-paper/95 backdrop-blur">
   <div class="container-page flex items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
-    <a href="/" class="flex min-w-0 items-baseline gap-2.5">
-      <span class="font-serif text-2xl leading-none font-black tracking-tight text-ink-900 italic">
-        {site.name}<span class="text-clay-500">.</span>
-      </span>
-      <span class="mono hidden text-[0.625rem] tracking-[0.16em] text-ink-500 uppercase sm:inline">
-        Sổ review trung tâm
-      </span>
+    <a href="/" class="flex min-w-0 items-center gap-2">
+      <span class="flex h-8 w-8 items-center justify-center rounded-md bg-clay-500 text-base leading-none font-extrabold text-white" aria-hidden="true">V</span>
+      <span class="text-xl leading-none font-extrabold tracking-tight text-ink-900">{site.name}</span>
+      <span class="hidden border-l border-cream-300 pl-2 text-xs leading-tight text-ink-500 sm:inline">Review trung tâm<br />đào tạo</span>
     </a>
 
     <nav class="hidden items-center gap-6 md:flex" aria-label="Điều hướng chính">

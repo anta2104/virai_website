@@ -15,7 +15,7 @@ const { center, hideCategory = false } = Astro.props;
 const stars = starsOf(center.score);
 const category = isCategory(center.category) ? CATEGORIES[center.category] : null;
 
-// Chưa có ảnh của cơ sở: dùng ô chữ cái, màu lấy từ tên để mỗi nơi một màu ổn định
+// Chưa có logo: ô chữ cái màu trung tính, để logo thật nổi bật hơn ô giả
 const GENERIC = /^(trung|tâm|trường|công|ty|cty|tnhh|cp|cổ|phần|chi|nhánh|phân|hiệu|cao|đẳng|cấp|nghề|dạy|đào|tạo|giáo|dục|nghiệp|ngoại|ngữ|anh|lái|xe|và|gdnn|gdtx|sát|hạch|tin|học|hệ|thống|mtv|một|thành|viên|tm|dv|tiếng|kỹ|thuật|nghiệp|vụ|bồi|dưỡng|văn|hoá|hóa|quốc|tế|-|–|&)$/iu;
 const words = center.brand.split(/[\s,()]+/).filter(Boolean);
 const distinctive = words.filter((word) => !GENERIC.test(word));
@@ -23,10 +23,6 @@ const letters = (distinctive.length > 0 ? distinctive : words)
   .slice(0, 2)
   .map((word) => word.charAt(0).toLocaleUpperCase('vi'))
   .join('');
-const PALETTE = ['#e4572e', '#17bebb', '#f0a202', '#2e86ab', '#8f2d56', '#218380', '#d1495b', '#3a7d44', '#6a4c93', '#c8553d', '#1982c4', '#bc6c25'];
-let hash = 0;
-for (const char of center.brandKey) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
-const tile = PALETTE[hash % PALETTE.length];
 ---
 
 <a href={centerPath(center.slug)} class="group flex items-start gap-4 py-4 sm:gap-5 sm:py-5">
@@ -37,8 +33,7 @@ const tile = PALETTE[hash % PALETTE.length];
       </span>
     ) : (
       <span
-        class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg text-xl font-extrabold tracking-tight text-white sm:h-[4.5rem] sm:w-[4.5rem] sm:text-2xl"
-        style={`background:${tile}`}
+        class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-cream-200 bg-cream-100 text-lg font-bold tracking-tight text-ink-500 sm:h-[4.5rem] sm:w-[4.5rem] sm:text-xl"
         aria-hidden="true"
       >
         {letters}
@@ -49,7 +44,7 @@ const tile = PALETTE[hash % PALETTE.length];
     <span class="block text-[1.0625rem] leading-snug font-bold text-ink-900 group-hover:underline">
       {center.brand}{center.branchName && ` - ${center.branchName}`}
     </span>
-    {center.website && <span class="block truncate text-sm text-ink-500">{center.website}</span>}
+    {center.website && <span class="block truncate text-sm text-ink-500">{center.website.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '')}</span>}
     <span class="mt-1.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-ink-700">
       <Stars value={stars ?? 0} size={15} />
       {
@@ -57,7 +52,7 @@ const tile = PALETTE[hash % PALETTE.length];
           <>
             <span>{stars.toLocaleString('vi-VN', { minimumFractionDigits: 1 })} sao</span>
             <span class="h-4 w-px bg-cream-300" />
-            <span>{center.reviewCount} reviews</span>
+            <span>{center.reviewCount} review</span>
           </>
         ) : (
           <span class="text-ink-500">Chưa có review</span>

@@ -101,10 +101,9 @@
 }
 
 @layer components {
-  /* Nhãn mục kiểu số hồ sơ: chữ đơn cách, in hoa */
+  /* Nhãn nhỏ trên tiêu đề: chữ thường, không giãn chữ */
   .eyebrow {
-    font-family: var(--font-mono);
-    @apply text-xs font-semibold tracking-[0.08em] text-clay-600 uppercase;
+    @apply text-sm font-semibold text-clay-600;
   }
 
   .display {
@@ -211,8 +210,7 @@
   }
 
   .table-plain th {
-    font-family: var(--font-mono);
-    @apply border-b border-cream-300 px-4 py-3 text-left text-xs font-semibold tracking-wide text-ink-500 uppercase;
+    @apply border-b border-cream-300 px-4 py-3 text-left text-xs font-semibold text-ink-500;
   }
 
   .table-plain td {
