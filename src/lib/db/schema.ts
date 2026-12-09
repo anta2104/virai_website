@@ -303,7 +303,7 @@ export const centers = sqliteTable(
     brandKey: text('brand_key').notNull(),
     /** Tên riêng của cơ sở, vd "Cơ sở 2", "Chi nhánh Thủ Đức" */
     branchName: text('branch_name').notNull().default(''),
-    /** 'lai-xe' | 'tieng-anh' | 'day-nghe' — xem lib/centers.ts */
+    /** 'lai-xe' | 'tieng-anh' | 'day-nghe' | 'luyen-thi' — xem lib/centers.ts */
     category: text('category').notNull(),
     /** 'ho-chi-minh' | 'ha-noi' */
     city: text('city').notNull(),

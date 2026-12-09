@@ -77,11 +77,12 @@ const picks = [
 const browseHref = `/trung-tam?${new URLSearchParams({ ...(category && { nganh: category }), ...(city && { tp: city }), xep: tab.sort }).toString()}`;
 const number = (value: number) => value.toLocaleString('vi-VN');
 /** Màu của từng ngành (token trong global.css) */
-const DOT: Record<string, string> = { 'lai-xe': 'bg-lai-xe', 'tieng-anh': 'bg-tieng-anh', 'day-nghe': 'bg-day-nghe' };
+const DOT: Record<string, string> = { 'lai-xe': 'bg-lai-xe', 'tieng-anh': 'bg-tieng-anh', 'day-nghe': 'bg-day-nghe', 'luyen-thi': 'bg-luyen-thi' };
 const CARD: Record<string, string> = {
   'lai-xe': 'border-lai-xe-200 bg-lai-xe-50 hover:border-lai-xe',
   'tieng-anh': 'border-tieng-anh-200 bg-tieng-anh-50 hover:border-tieng-anh',
   'day-nghe': 'border-day-nghe-200 bg-day-nghe-50 hover:border-day-nghe',
+  'luyen-thi': 'border-luyen-thi-200 bg-luyen-thi-50 hover:border-luyen-thi',
 };
 /** Số cơ sở của một ngành ('' = mọi ngành), tính theo thành phố đang chọn nếu có. */
 const countOf = (key: string) =>
@@ -107,7 +108,7 @@ const emptyText = {
     <div class="pointer-events-none absolute inset-y-0 right-0 hidden w-1/2 bg-[radial-gradient(#ecd9b4_1.3px,transparent_1.3px)] [background-size:18px_18px] [mask-image:linear-gradient(to_left,black,transparent)] lg:block" aria-hidden="true"></div>
     <div class="relative container-page grid items-end gap-6 lg:grid-cols-[1fr_26rem]">
       <div class="min-w-0 lg:self-center lg:pb-10">
-        <h1 class="max-w-2xl text-[1.75rem] leading-tight sm:text-[2.6rem]">Review trung tâm <span class="text-lai-xe">lái xe</span>, <span class="text-tieng-anh">tiếng Anh</span> và <span class="text-day-nghe">dạy nghề</span></h1>
+        <h1 class="max-w-2xl text-[1.75rem] leading-tight sm:text-[2.6rem]">Review trung tâm <span class="text-lai-xe">lái xe</span>, <span class="text-tieng-anh">tiếng Anh</span>, <span class="text-luyen-thi">luyện thi</span> và <span class="text-day-nghe">dạy nghề</span></h1>
         <p class="mt-2 text-ink-700">
           {stats.centers > 0 ? `${number(stats.centers)} cơ sở ở TP. Hồ Chí Minh và Hà Nội` : 'Cơ sở ở TP. Hồ Chí Minh và Hà Nội'}{stats.published > 0 && `, ${number(stats.published)} bài review của học viên`}.
         </p>
@@ -169,17 +170,16 @@ const emptyText = {
 
   <!-- ── Ba ngành: hình + số cơ sở thật theo thành phố ── -->
   <section class="px-4 pt-8 sm:px-6 lg:px-8">
-    <div class="container-page grid grid-cols-3 gap-2.5 sm:gap-4">
+    <div class="container-page grid grid-cols-2 gap-2.5 sm:gap-4 md:grid-cols-4">
       {
         CATEGORY_KEYS.map((key) => (
-          <div class:list={['group relative flex flex-col items-center gap-2 rounded-xl border p-3 text-center transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgb(18_23_42/0.35)] motion-reduce:transform-none sm:p-4 md:flex-row md:gap-4 md:text-left', CARD[key]]}>
-            <img src={`/img/${key}.svg`} alt="" width="120" height="90" class="h-12 w-16 shrink-0 transition group-hover:scale-105 motion-reduce:transform-none sm:h-[4.5rem] sm:w-24" />
+          <div class:list={['group relative flex items-center gap-3 rounded-xl border p-3 transition hover:-translate-y-0.5 hover:shadow-[0_10px_24px_-14px_rgb(18_23_42/0.35)] motion-reduce:transform-none sm:p-4 lg:gap-4', CARD[key]]}>
+            <img src={`/img/${key}.svg`} alt="" width="120" height="90" class="h-12 w-16 shrink-0 transition group-hover:scale-105 motion-reduce:transform-none sm:h-16 sm:w-20" />
             <div class="min-w-0">
               <a class="text-sm font-bold text-ink-900 after:absolute after:inset-0 after:rounded-xl sm:text-base" href={`/trung-tam?nganh=${key}`}>
-                <span class="md:hidden">{CATEGORIES[key].short}</span>
-                <span class="hidden md:inline">{CATEGORIES[key].label}</span>
+                {CATEGORIES[key].short}
               </a>
-              <p class="mt-1 flex flex-col text-xs sm:text-sm md:flex-row md:flex-wrap md:gap-x-3">
+              <p class="mt-1 flex flex-col text-xs sm:text-sm">
                 {CITY_KEYS.map((cityKey) => (
                   <a class="relative z-10 text-clay-600 hover:underline" href={`/trung-tam?nganh=${key}&tp=${cityKey}`}>
                     {cityKey === 'ho-chi-minh' ? 'TP.HCM' : 'Hà Nội'} <span class="tabular-nums text-ink-500">{number(counts[`${key}|${cityKey}`] ?? 0)}</span>
@@ -242,7 +242,7 @@ const emptyText = {
         {
           feed.length === 0 && (
             <div class="p-4 text-sm">
-              <p class="text-ink-700">Chưa có review nào. Bạn từng học lái xe, tiếng Anh hay học nghề? Bài của bạn sẽ là bài đầu tiên.</p>
+              <p class="text-ink-700">Chưa có review nào. Bạn từng học lái xe, tiếng Anh, luyện thi hay học nghề? Bài của bạn sẽ là bài đầu tiên.</p>
             </div>
           )
         }
@@ -271,7 +271,7 @@ const emptyText = {
         <div class="border-t border-cream-200 p-4">
           <div class="mb-3 flex items-center gap-3">
             <img src="/img/kiem-duyet.svg" alt="" width="120" height="90" class="h-12 w-16 shrink-0" loading="lazy" />
-            <p class="text-sm text-ink-700">Từng học lái xe, tiếng Anh hay học nghề? Kể lại cho người đến sau.</p>
+            <p class="text-sm text-ink-700">Từng học lái xe, tiếng Anh, luyện thi hay học nghề? Kể lại cho người đến sau.</p>
           </div>
           <a href="/viet-review" class="btn-accent w-full">Viết review</a>
         </div>

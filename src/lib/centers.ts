@@ -43,6 +43,12 @@ export const CATEGORIES = {
     blurb: 'Thời lượng thực hành, thiết bị, chứng chỉ và việc làm sau khoá học.',
     coursePlaceholder: 'Ví dụ: Sửa chữa điện lạnh 3 tháng',
   },
+  'luyen-thi': {
+    label: 'Trung tâm bồi dưỡng văn hoá và luyện thi',
+    short: 'Luyện thi',
+    blurb: 'Sĩ số lớp, giáo viên, tài liệu, kết quả thi có đúng như quảng cáo.',
+    coursePlaceholder: 'Ví dụ: Luyện thi vào lớp 10 môn Toán',
+  },
 } as const;
 
 export type CategoryKey = keyof typeof CATEGORIES;

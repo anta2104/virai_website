@@ -12,7 +12,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
-const CATEGORIES = new Set(['lai-xe', 'tieng-anh', 'day-nghe']);
+const CATEGORIES = new Set(['lai-xe', 'tieng-anh', 'day-nghe', 'luyen-thi']);
 const CITIES = new Set(['ho-chi-minh', 'ha-noi']);
 const ROWS_PER_STATEMENT = 40;
 

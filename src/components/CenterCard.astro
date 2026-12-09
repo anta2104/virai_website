@@ -15,12 +15,13 @@ const { center, hideCategory = false } = Astro.props;
 const stars = starsOf(center.score);
 const category = isCategory(center.category) ? CATEGORIES[center.category] : null;
 
-// Chưa có logo: ô chữ cái nhạt theo màu ngành (đỏ lái xe, xanh dương tiếng Anh, xanh lá dạy nghề),
+// Chưa có logo: ô chữ cái nhạt theo màu ngành (đỏ lái xe, xanh dương tiếng Anh, xanh lá dạy nghề, tím luyện thi),
 // kèm hình nhỏ của ngành ở góc — không giả làm logo của cơ sở
 const TINT: Record<string, string> = {
   'lai-xe': 'bg-lai-xe-50 text-lai-xe',
   'tieng-anh': 'bg-tieng-anh-50 text-tieng-anh',
   'day-nghe': 'bg-day-nghe-50 text-day-nghe',
+  'luyen-thi': 'bg-luyen-thi-50 text-luyen-thi',
 };
 const tint = TINT[center.category] ?? 'bg-cream-100 text-ink-500';
 const GENERIC = /^(trung|tâm|trường|công|ty|cty|tnhh|cp|cổ|phần|chi|nhánh|phân|hiệu|cao|đẳng|cấp|nghề|dạy|đào|tạo|giáo|dục|nghiệp|ngoại|ngữ|anh|lái|xe|và|gdnn|gdtx|sát|hạch|tin|học|hệ|thống|mtv|một|thành|viên|tm|dv|tiếng|kỹ|thuật|nghiệp|vụ|bồi|dưỡng|văn|hoá|hóa|quốc|tế|-|–|&)$/iu;

@@ -4,7 +4,7 @@
   /*
    * Hướng thiết kế (09/12/2026): nền giấy ấm, thẻ trắng; xanh dương cho tìm kiếm và link,
    * san hô (màu logo) cho hành động viết review, vàng cho điểm nhấn; mỗi ngành một màu:
-   * lái xe đỏ cam, tiếng Anh xanh dương, dạy nghề xanh lá.
+   * lái xe đỏ cam, tiếng Anh xanh dương, dạy nghề xanh lá, luyện thi tím.
    *
    * Tên token giữ từ các bản trước để không phải đổi tên class ở mọi file:
    * cream = nền và viền (ấm), clay = xanh dương, coral = san hô, sun = vàng, sage = xanh lá, ink = chữ.
@@ -37,6 +37,9 @@
   --color-day-nghe: #1f9d55;
   --color-day-nghe-50: #eaf7ee;
   --color-day-nghe-200: #c6ead2;
+  --color-luyen-thi: #7c3aed;
+  --color-luyen-thi-50: #f5f0ff;
+  --color-luyen-thi-200: #ddd0fb;
 
   --color-clay-50: #eef4ff;
   --color-clay-100: #dbe7ff;

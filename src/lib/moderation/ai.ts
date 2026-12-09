@@ -25,7 +25,7 @@ const TONES: Tone[] = ['can-bang', 'gay-gat', 'qua-da'];
 /** Nhóm AI được phép chặn hẳn. Hai nhóm còn lại chỉ đưa vào hàng chờ duyệt. */
 const BLOCKABLE = new Set<FlagCode>(['tho-tuc', 'miet-thi', 'ky-thi', 'de-doa', 'thong-tin-ca-nhan', 'nhay-cam']);
 
-const SYSTEM = `Bạn là bộ kiểm duyệt nội dung cho một trang web tiếng Việt nơi học viên viết review về trung tâm đào tạo (trung tâm lái xe, trung tâm tiếng Anh, cơ sở dạy nghề). Bài có thể nhắc tới giáo viên và nhân viên, là những cá nhân không có mặt để tự bào chữa.
+const SYSTEM = `Bạn là bộ kiểm duyệt nội dung cho một trang web tiếng Việt nơi học viên viết review về trung tâm đào tạo (trung tâm lái xe, trung tâm tiếng Anh, trung tâm bồi dưỡng văn hoá và luyện thi, cơ sở dạy nghề). Bài có thể nhắc tới giáo viên và nhân viên, là những cá nhân không có mặt để tự bào chữa.
 
 HỢP LỆ: kể lại trải nghiệm cụ thể mà người viết trực tiếp trải qua, kể cả khi tiêu cực ("thu thêm 2 triệu tiền sân bãi không có trong hợp đồng", "lớp 25 người dù tư vấn nói 12", "thầy hay cho nghỉ sớm", "đòi hoàn phí ba tháng chưa được"). Nhắc tên trung tâm, địa chỉ cơ sở, tên khoá học, mức học phí đều được.
 

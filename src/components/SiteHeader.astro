@@ -19,8 +19,8 @@ const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
 ---
 
 <header class="sticky top-0 z-40 border-b border-cream-200 bg-paper/95 backdrop-blur">
-  <!-- dải ba màu của ba ngành: lái xe, tiếng Anh, dạy nghề -->
-  <div class="h-1 bg-[linear-gradient(90deg,var(--color-lai-xe)_0_33.3%,var(--color-tieng-anh)_33.3%_66.6%,var(--color-day-nghe)_66.6%)]" aria-hidden="true"></div>
+  <!-- dải màu của bốn ngành: lái xe, tiếng Anh, luyện thi, dạy nghề -->
+  <div class="h-1 bg-[linear-gradient(90deg,var(--color-lai-xe)_0_25%,var(--color-tieng-anh)_25%_50%,var(--color-luyen-thi)_50%_75%,var(--color-day-nghe)_75%)]" aria-hidden="true"></div>
   <div class="container-page flex items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
     <a href="/" class="flex min-w-0 items-center" aria-label={`${site.name} – trang chủ`}>
       <Logo tagline />

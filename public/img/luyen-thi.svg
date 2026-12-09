@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 90" aria-hidden="true">
+  <style>.k{stroke:#12172a;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}</style>
+  <circle cx="60" cy="48" r="38" fill="#f5f0ff"/>
+  <!-- bài thi -->
+  <path d="M28 22h40l8 8v52H28z" fill="#fff" class="k"/>
+  <path d="M68 22v8h8" fill="#eef0f7" class="k"/>
+  <text x="44" y="44" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="15" fill="#e5383b" text-anchor="middle">A+</text>
+  <path d="M34 49q11 4 22-1" fill="none" stroke="#e5383b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M36 56h30M36 63h26M36 70h20" stroke="#98a1b6" stroke-width="3" stroke-linecap="round"/>
+  <!-- mũ tốt nghiệp -->
+  <path d="M68 16l24-8 24 8-24 8z" fill="#7c3aed" class="k"/>
+  <path d="M78 19v9q14 6 28 0v-9" fill="#7c3aed" class="k"/>
+  <path d="M112 15v13" class="k"/>
+  <circle cx="112" cy="30" r="3" fill="#ffc83d" class="k"/>
+  <!-- bút chì -->
+  <g transform="rotate(40 92 62)">
+    <rect x="86" y="40" width="11" height="34" rx="2" fill="#ffc83d" class="k"/>
+    <path d="M86 74l5.5 9 5.5-9z" fill="#fff3d6" class="k"/>
+    <rect x="86" y="36" width="11" height="6" rx="2" fill="#f4623a" class="k"/>
+  </g>
+</svg>
