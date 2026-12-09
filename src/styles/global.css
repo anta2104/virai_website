@@ -2,17 +2,41 @@
 
 @theme {
   /*
-   * Hướng thiết kế (từ 08/12/2026): trang danh bạ review thân thiện — nền sáng,
-   * thẻ trắng bo tròn, bóng mềm, một màu chàm để nhấn, sao màu cam.
+   * Hướng thiết kế (09/12/2026): nền giấy ấm, thẻ trắng; xanh dương cho tìm kiếm và link,
+   * san hô (màu logo) cho hành động viết review, vàng cho điểm nhấn; mỗi ngành một màu:
+   * lái xe đỏ cam, tiếng Anh xanh dương, dạy nghề xanh lá.
    *
    * Tên token giữ từ các bản trước để không phải đổi tên class ở mọi file:
-   * cream = nền và viền xám lạnh, clay = màu nhấn (chàm), sage = xanh "ổn", ink = chữ.
+   * cream = nền và viền (ấm), clay = xanh dương, coral = san hô, sun = vàng, sage = xanh lá, ink = chữ.
    */
-  --color-cream-50: #f6f7fb;
-  --color-cream-100: #eef0f7;
-  --color-cream-200: #e3e6f0;
-  --color-cream-300: #d0d5e2;
-  --color-cream-400: #98a1b6;
+  --color-cream-50: #fbf8f3;
+  --color-cream-100: #f4eee4;
+  --color-cream-200: #ebe4d7;
+  --color-cream-300: #dcd2c0;
+  --color-cream-400: #a59b8a;
+
+  --color-coral-50: #fff3ee;
+  --color-coral-100: #ffe1d6;
+  --color-coral-200: #ffc4ae;
+  --color-coral-500: #f4623a;
+  --color-coral-600: #dd4a22;
+  --color-coral-700: #b83a18;
+
+  --color-sun-50: #fff9e8;
+  --color-sun-100: #fff1c7;
+  --color-sun-400: #ffc83d;
+  --color-sun-600: #c98a00;
+
+  /* Màu ngành: dùng cho chữ, chấm, nền thẻ */
+  --color-lai-xe: #e0452f;
+  --color-lai-xe-50: #fff1ec;
+  --color-lai-xe-200: #ffd3c7;
+  --color-tieng-anh: #2563eb;
+  --color-tieng-anh-50: #eef4ff;
+  --color-tieng-anh-200: #cfdfff;
+  --color-day-nghe: #1f9d55;
+  --color-day-nghe-50: #eaf7ee;
+  --color-day-nghe-200: #c6ead2;
 
   --color-clay-50: #eef4ff;
   --color-clay-100: #dbe7ff;
@@ -36,8 +60,7 @@
 
   --color-paper: #ffffff;
   --color-candle: #f47b20;
-  /* Nền khối mở đầu: vàng kem rất nhạt, tách khỏi nền xám lạnh của phần danh sách */
-  --color-hero: #fdfbe9;
+  --color-hero: #fff5df;
 
   --font-sans: "Be Vietnam Pro", system-ui, sans-serif;
   /* Tiêu đề dùng chung phông không chân; giữ tên token để class cũ còn chạy */
@@ -136,8 +159,9 @@
     @apply btn bg-clay-500 text-white hover:bg-clay-600 active:bg-clay-700;
   }
 
+  /* Hành động chính của trang (viết review): màu san hô của logo */
   .btn-accent {
-    @apply btn bg-clay-500 text-white hover:bg-clay-600 active:bg-clay-700;
+    @apply btn bg-coral-500 text-white hover:bg-coral-600 active:bg-coral-700;
   }
 
   .btn-secondary {

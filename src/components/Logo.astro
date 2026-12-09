@@ -1,0 +1,42 @@
+---
+/**
+ * Logo Virai: bong bóng thoại (review) màu san hô, chữ V trắng, ngôi sao vàng ở góc.
+ * Cùng hình với public/favicon.svg — sửa một chỗ thì sửa cả hai.
+ */
+interface Props {
+  /** Cỡ của hình (px) */
+  size?: number;
+  /** Nền tối (chân trang): chữ trắng, viền sao tối */
+  dark?: boolean;
+  /** Hiện dòng mô tả nhỏ cạnh chữ Virai */
+  tagline?: boolean;
+}
+
+const { size = 34, dark = false, tagline = false } = Astro.props;
+---
+
+<span class="inline-flex items-center gap-2">
+  <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" class="shrink-0">
+    <path d="M14 8h36a10 10 0 0 1 10 10v22a10 10 0 0 1-10 10H30l-13 10v-10h-3A10 10 0 0 1 4 40V18A10 10 0 0 1 14 8z" fill="#f4623a" />
+    <path d="M18 18h8l6 16 6-16h8L36 42h-8z" fill="#fff" />
+    <path
+      d="M52 1.5l3.1 6.3 7 1-5 4.9 1.2 6.9L52 17.3l-6.3 3.3 1.2-6.9-5-4.9 7-1z"
+      fill="#ffc83d"
+      stroke="#12172a"
+      stroke-width="2"
+      stroke-linejoin="round"
+    />
+  </svg>
+  <span class:list={['text-[1.375rem] leading-none font-extrabold tracking-tight', dark ? 'text-white' : 'text-ink-900']}>
+    Virai
+  </span>
+  {
+    tagline && (
+      <span class:list={['hidden border-l pl-2 text-xs leading-tight sm:inline', dark ? 'border-white/20 text-cream-300' : 'border-cream-300 text-ink-500']}>
+        Review trung tâm
+        <br />
+        đào tạo
+      </span>
+    )
+  }
+</span>
