@@ -17,6 +17,12 @@
   "kind": "img-logo",
   "found": "tìm theo tên"
  },
+ "apollo.edu.vn": {
+  "image": "https://apollo.edu.vn/landings/home/assets/apollo/images/homePage2025/logo-apollo-new-2025.webp",
+  "page": "https://apollo.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
  "atlantic.edu.vn": {
   "image": "https://duhocatlantic.vn/favicon.png",
   "page": "https://duhocatlantic.vn/trang-chu",
@@ -38,6 +44,12 @@
  "auvietschool.edu.vn": {
   "image": "https://auvietschool.edu.vn/styles/website/images/logo.png",
   "page": "https://auvietschool.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "bacbo.edu.vn": {
+  "image": "https://bacbo.edu.vn/upload/images/logo_tr%C6%B0%E1%BB%9Dng_4.png",
+  "page": "https://bacbo.edu.vn/",
   "kind": "img-logo",
   "found": "tìm theo tên"
  },
@@ -101,6 +113,12 @@
   "kind": "touch-icon",
   "found": "danh sách gốc"
  },
+ "caodanggtvttw5.edu.vn": {
+  "image": "https://caodanggtvttw5.edu.vn/wp-content/uploads/2025/09/Logo-800x800.png",
+  "page": "https://caodanggtvttw5.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
  "caodangnghehcm.edu.vn": {
   "image": "http://www.caodangnghehcm.edu.vn/University/53_CDNHCM/images/logo.png",
   "page": "http://www.caodangnghehcm.edu.vn/",
@@ -143,17 +161,17 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
- "caodangyduocvietnam.edu.vn": {
-  "image": "https://caodangyduocvietnam.edu.vn/uploads/videos/logo-dai-hoc-thu-do-ha-noi.jpg",
-  "page": "https://caodangyduocvietnam.edu.vn/",
-  "kind": "img-logo",
-  "found": "danh sách gốc"
- },
  "caothang.edu.vn": {
   "image": "https://caothang.edu.vn/templates/images/logo.png",
   "page": "https://caothang.edu.vn/",
   "kind": "og-image",
   "found": "danh sách gốc"
+ },
+ "ccot.edu.vn": {
+  "image": "https://ccot.edu.vn/wp-content/uploads/2022/11/Logo-Truong-CDGTVTTWII-e1669894151866.png",
+  "page": "https://ccot.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
  },
  "cdhanghai.edu.vn": {
   "image": "https://cdhanghai.edu.vn/m_images/logo.png",
@@ -167,11 +185,29 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
+ "cdmt.vn": {
+  "image": "https://cdmt.vn/image/Logo_CEPC.png",
+  "page": "https://cdmt.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "cdpd.edu.vn": {
+  "image": "https://cdpd.edu.vn/_next/image?url=%2Fimages%2Flogo.png&w=128&q=75",
+  "page": "https://cdpd.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
  "cdspbrvt.edu.vn": {
   "image": "https://cdspbrvt.edu.vn/images/LOGOCDSP.png",
   "page": "https://cdspbrvt.edu.vn/",
   "kind": "img-logo",
   "found": "danh sách gốc"
+ },
+ "cdtm.edu.vn": {
+  "image": "https://cdtm.edu.vn/frontend/images/logo.png",
+  "page": "https://cdtm.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
  },
  "cdviethanhanoi.edu.vn": {
   "image": "https://cdviethanhanoi.edu.vn/wp-content/uploads/2024/05/logo.png",
@@ -196,6 +232,12 @@
   "page": "https://www.cet.edu.vn/",
   "kind": "img-logo",
   "found": "danh sách gốc"
+ },
+ "cfi.edu.vn": {
+  "image": "https://cfi.edu.vn/user-upload/imgs/logo.png",
+  "page": "https://cfi.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
  },
  "ck1.edu.vn": {
   "image": "https://ck1.edu.vn/pic/SystemWebsite/LG48638254446539341614.ico",
@@ -250,6 +292,12 @@
   "page": "https://cvn.edu.vn/",
   "kind": "img-logo",
   "found": "danh sách gốc"
+ },
+ "daivietdanang.edu.vn": {
+  "image": "https://daivietdanang.edu.vn/public/upload/company_m/logoblack/dai-viet-danang-college-25f53.png",
+  "page": "https://daivietdanang.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
  },
  "daivietsaigon.edu.vn": {
   "image": "https://daivietsaigon.edu.vn/public/upload/company_m/logoblack/truong-cao-dang-dai-viet-sai-gon-4dda3.png",
@@ -335,6 +383,12 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
+ "dvtc.edu.vn": {
+  "image": "https://dvtc.edu.vn/uploads/07-2024/logo-1760.png",
+  "page": "https://dvtc.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
  "edupia.vn": {
   "image": "https://static.edupia.vn/dungchung/dungchung/core_cms/resources/uploads/common/images/2023/11/15/logo-babilala-1-1.png",
   "page": "https://edupia.vn/",
@@ -418,6 +472,12 @@
   "page": "https://hcct.edu.vn/",
   "kind": "img-logo",
   "found": "danh sách gốc"
+ },
+ "hct.edu.vn": {
+  "image": "https://hct.edu.vn/sites/default/files/web-logo-hct_0_1_0_1_0_0.png",
+  "page": "https://hct.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
  },
  "hctf.edu.vn": {
   "image": "https://hctf.edu.vn/uploads/settings/logo.png",
@@ -635,6 +695,12 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
+ "mic1.edu.vn": {
+  "image": "https://mic1.edu.vn/wp-content/themes/cdhh-edu/assets/images/logo-trang.png",
+  "page": "https://mic1.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
  "mindshine.edu.vn": {
   "image": "https://mindshine.edu.vn/wp-content/uploads/2026/09/cropped-Little-1-e1789826579730.png",
   "page": "https://mindshine.edu.vn/",
@@ -665,6 +731,12 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
+ "nguyenvantroicollege.edu.vn": {
+  "image": "https://nguyenvantroicollege.edu.vn/wp-content/uploads/2021/09/logonguyenvantroi.png",
+  "page": "https://nguyenvantroicollege.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
  "nhanlucquocte.edu.vn": {
   "image": "https://nhanlucquocte.edu.vn/themes/default/images/logo_03.png",
   "page": "https://nhanlucquocte.edu.vn/",
@@ -686,6 +758,12 @@
  "oto2.vn": {
   "image": "https://oto2.vn/wp-content/uploads/2024/11/LOGO-1-e1732249098998.png",
   "page": "https://oto2.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
+ "pegasus.edu.vn": {
+  "image": "https://pegasus.edu.vn/wp-content/themes/pegasus-theme/assets/img/logo-pegasus-VN-04.webp",
+  "page": "https://pegasus.edu.vn/",
   "kind": "img-logo",
   "found": "tìm theo tên"
  },
@@ -893,6 +971,12 @@
   "kind": "img-logo",
   "found": "danh sách gốc"
  },
+ "trungtamdaylaixesaovang.com": {
+  "image": "https://trungtamdaylaixesaovang.com/wp-content/uploads/2022/04/logosaovang-moi.jpg",
+  "page": "https://trungtamdaylaixesaovang.com/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
+ },
  "trungtamhoanggia.com": {
   "image": "https://trungtamhoanggia.com/Images/Website/04342025_113425logo%20TT%20Hoang%20Gia-02.png",
   "page": "https://trungtamhoanggia.com/",
@@ -964,6 +1048,12 @@
   "page": "https://vanlangsaigon.edu.vn/",
   "kind": "img-logo",
   "found": "danh sách gốc"
+ },
+ "vavc.edu.vn": {
+  "image": "https://vavc.edu.vn/images/logo.png",
+  "page": "https://vavc.edu.vn/",
+  "kind": "img-logo",
+  "found": "tìm theo tên"
  },
  "vhnthcm.edu.vn": {
   "image": "https://vhnthcm.edu.vn/wp-content/uploads/2026/12/cropped-cropped-LOGO.png",

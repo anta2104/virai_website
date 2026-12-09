@@ -926,5 +926,205 @@
   "host": "iecs.vn",
   "url": "https://iecs.vn",
   "evidence": "Search result yellowpages listing 'Công Ty TNHH Tư Vấn Giáo Dục Quốc Tế IECS' (48 Nguyễn Xuân Khoát, Tân Phú, matching address) links to iecs.vn; site reachable and identifies itself as IECS German centre/study-abroad company; input phone not shown on site."
+ },
+ {
+  "brand": "Trung tâm Anh ngữ Quốc tế Apollo Đà Nẵng",
+  "category": "tieng-anh",
+  "city": "da-nang",
+  "host": "apollo.edu.vn",
+  "url": "https://apollo.edu.vn/he-thong-trung-tam",
+  "evidence": "Chuỗi Apollo English; trang Hệ thống trung tâm ghi 309 Đống Đa, 189 Nguyễn Hữu Thọ (Đà Nẵng), 292B Hai Bà Trưng, Lê Hồng Phong (Hải Phòng)."
+ },
+ {
+  "brand": "Trung tâm Anh ngữ quốc tế Apollo Đà Nẵng",
+  "category": "tieng-anh",
+  "city": "da-nang",
+  "host": "apollo.edu.vn",
+  "url": "https://apollo.edu.vn/he-thong-trung-tam",
+  "evidence": "Chuỗi Apollo English; trang Hệ thống trung tâm ghi 309 Đống Đa, 189 Nguyễn Hữu Thọ (Đà Nẵng), 292B Hai Bà Trưng, Lê Hồng Phong (Hải Phòng)."
+ },
+ {
+  "brand": "Trung tâm Anh ngữ Hội Việt Mỹ (VUS)",
+  "category": "tieng-anh",
+  "city": "da-nang",
+  "host": "vus.edu.vn",
+  "url": "https://vus.edu.vn/",
+  "evidence": "Chuỗi VUS (Hội Việt Mỹ), cùng tên chuỗi đã gắn logo ở TP.HCM."
+ },
+ {
+  "brand": "Trung tâm Anh ngữ quốc tế Apollo Hải Phòng",
+  "category": "tieng-anh",
+  "city": "hai-phong",
+  "host": "apollo.edu.vn",
+  "url": "https://apollo.edu.vn/he-thong-trung-tam",
+  "evidence": "Chuỗi Apollo English; trang Hệ thống trung tâm ghi 309 Đống Đa, 189 Nguyễn Hữu Thọ (Đà Nẵng), 292B Hai Bà Trưng, Lê Hồng Phong (Hải Phòng)."
+ },
+ {
+  "brand": "Trung tâm ngoại ngữ Quốc tế Ocean Edu Thủy Nguyên",
+  "category": "tieng-anh",
+  "city": "hai-phong",
+  "host": "ocean.edu.vn",
+  "url": "https://ocean.edu.vn/",
+  "evidence": "Chuỗi Ocean Edu, cùng tên chuỗi đã gắn logo ở Hà Nội."
+ },
+ {
+  "brand": "Trung tâm Giáo dục nghề nghiệp Đào tạo lái xe ô tô - mô tô Sao Vàng",
+  "category": "lai-xe",
+  "city": "da-nang",
+  "host": "trungtamdaylaixesaovang.com",
+  "url": "https://trungtamdaylaixesaovang.com/",
+  "evidence": "Site names TT GDNN Đào tạo lái xe ô tô - mô tô Sao Vàng at Lô 19 Khu D10 Nguyễn Sinh Sắc, phones 02363.507.860 / 02363.768.978 match."
+ },
+ {
+  "brand": "Trường Cao đẳng Du lịch và Dịch vụ Hải Phòng",
+  "category": "lai-xe",
+  "city": "hai-phong",
+  "host": "hct.edu.vn",
+  "url": "https://hct.edu.vn",
+  "evidence": "BORDERLINE: site is Trường Cao đẳng Du lịch Hải Phòng (renamed 2017 from CĐ nghề Du lịch và Dịch vụ HP per search snippet), address Km88 QL5 mới, P. An Dương matches An Dương; phone not matched."
+ },
+ {
+  "brand": "Trường Cao đẳng Giao thông vận tải Trung ương V",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "caodanggtvttw5.edu.vn",
+  "url": "https://caodanggtvttw5.edu.vn",
+  "evidence": "Site names Trường Cao đẳng GTVT Trung ương V at 28 Ngô Xuân Thu, Phường Hải Vân; address matches (domain from tuyensinhso.vn listing)."
+ },
+ {
+  "brand": "Trường Cao đẳng Thương Mại",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "cdtm.edu.vn",
+  "url": "https://cdtm.edu.vn",
+  "evidence": "Site names Trường Cao đẳng Thương mại at 45 Dũng Sĩ Thanh Khê, Đà Nẵng; address matches (domain from moit.gov.vn)."
+ },
+ {
+  "brand": "Trường Cao đẳng Du lịch Đà Nẵng",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "dvtc.edu.vn",
+  "url": "https://dvtc.edu.vn",
+  "evidence": "Site names Trường Cao đẳng Du lịch Đà Nẵng, Nam Kỳ Khởi Nghĩa, Ngũ Hành Sơn; phone (0236)3957957 matches."
+ },
+ {
+  "brand": "Trường Cao đẳng Lương thực - Thực phẩm",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "cfi.edu.vn",
+  "url": "https://cfi.edu.vn",
+  "evidence": "Site names Trường Cao đẳng Lương thực - Thực phẩm at 101B Lê Hữu Trác, An Hải; phone 0236.3831841 matches."
+ },
+ {
+  "brand": "Trường Cao đẳng nghề Hoa Sen",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "hsc.edu.vn",
+  "url": "https://hsc.edu.vn",
+  "evidence": "Site names Trường Cao đẳng nghề Hoa Sen with Đà Nẵng campus K62/39 Hà Huy Tập; phone (028) 7300 3566 matches."
+ },
+ {
+  "brand": "Trường Cao đẳng Nguyễn Văn Trỗi",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "nguyenvantroicollege.edu.vn",
+  "url": "https://nguyenvantroicollege.edu.vn",
+  "evidence": "Site names Trường cao đẳng Nguyễn Văn Trỗi – Đà Nẵng at 69 Đoàn Hữu Trưng; phone 02363 633 986 matches."
+ },
+ {
+  "brand": "Trường Cao Đẳng Phương Đông Đà Nẵng",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "cdpd.edu.vn",
+  "url": "https://cdpd.edu.vn",
+  "evidence": "Site names Trường Cao đẳng Phương Đông Đà Nẵng at 32 Phan Đăng Lưu; phone 0236.3642713 matches."
+ },
+ {
+  "brand": "Trường Cao đẳng nghề Việt - Úc",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "vavc.edu.vn",
+  "url": "https://vavc.edu.vn",
+  "evidence": "Site names Trường Cao đẳng nghề Việt - Úc at K476/8 Điện Biên Phủ, Thanh Khê; address matches."
+ },
+ {
+  "brand": "Trường Cao đẳng Đại Việt Đà Nẵng",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "daivietdanang.edu.vn",
+  "url": "https://www.daivietdanang.edu.vn/",
+  "evidence": "Site footer shows 65 Nguyễn Lộ Trạch, P. Hòa Cường, Đà Nẵng and (0236) 3644999; exact name match."
+ },
+ {
+  "brand": "Trường Cao đẳng Công nghệ - Ngoại thương",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "ftcollege.edu.vn",
+  "url": "https://ftcollege.edu.vn/",
+  "evidence": "Site shows 42-44-46 Phan Châu Trinh, Hải Châu and phone 0796.583.583 matching input."
+ },
+ {
+  "brand": "Trường Cao đẳng Quốc tế Pegasus",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "pegasus.edu.vn",
+  "url": "https://pegasus.edu.vn/",
+  "evidence": "Site lists Đà Nẵng campus Vùng Trung 3, Phú Mỹ An and 023 6730 1555 matching input phone."
+ },
+ {
+  "brand": "Trường Cao đẳng Quốc tế Sài Gòn",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "caodangquoctesaigon.vn",
+  "url": "https://caodangquoctesaigon.vn/",
+  "evidence": "Site lists 69 Đoàn Hữu Trưng, An Khê, Đà Nẵng (head office); domain from listing snippet."
+ },
+ {
+  "brand": "Trường Cao đẳng Điện lực Miền Trung",
+  "category": "day-nghe",
+  "city": "da-nang",
+  "host": "cdmt.vn",
+  "url": "https://cdmt.vn/",
+  "evidence": "Site shows 04 Nguyễn Tất Thành, Hội An Tây and phone 02352.212.201 matching input."
+ },
+ {
+  "brand": "Trường Cao đẳng Giao thông vận tải Trung ương II",
+  "category": "day-nghe",
+  "city": "hai-phong",
+  "host": "ccot.edu.vn",
+  "url": "https://ccot.edu.vn/",
+  "evidence": "Listing (tuyensinh247, Hồng Thái - An Dương) gives ccot.edu.vn; site shows exact name, Phường An Hải, Hải Phòng."
+ },
+ {
+  "brand": "Trường Cao đẳng Kinh tế Kỹ thuật Bắc bộ",
+  "category": "day-nghe",
+  "city": "hai-phong",
+  "host": "bacbo.edu.vn",
+  "url": "https://bacbo.edu.vn/",
+  "evidence": "Site shows Số 184 đường 5 mới, phường Hồng Bàng, Hải Phòng; exact name match."
+ },
+ {
+  "brand": "Trường Cao đẳng Du lịch Hải Phòng",
+  "category": "day-nghe",
+  "city": "hai-phong",
+  "host": "hct.edu.vn",
+  "url": "https://hct.edu.vn/",
+  "evidence": "Site shows exact name, Km88 QL5 An Dương, hotline 0914.552.322 matching listing; note 2026 news of merger into CĐ Du lịch Hà Nội."
+ },
+ {
+  "brand": "Trường Cao đẳng Hàng hải I",
+  "category": "day-nghe",
+  "city": "hai-phong",
+  "host": "mic1.edu.vn",
+  "url": "https://mic1.edu.vn/",
+  "evidence": "Borderline: listing gives mic1.edu.vn for CĐ Hàng hải I; site (now renamed CĐ Hàng hải và Đường thủy I after 2025 merger) shows Số 498 Đà Nẵng."
+ },
+ {
+  "brand": "Trường Cao đẳng FPT Polytechnic cơ sở đào tạo tại Hải Phòng",
+  "category": "day-nghe",
+  "city": "hai-phong",
+  "host": "caodang.fpt.edu.vn",
+  "url": "https://caodang.fpt.edu.vn/",
+  "evidence": "Chain site (from tuyensinhso listing) shows Hải Phòng office at 118 Cát Bi, Hải An matching input."
  }
 ]
