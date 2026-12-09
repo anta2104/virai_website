@@ -27,7 +27,13 @@ export const onRequest = defineMiddleware(async (context, next) => {
   if (cache && cacheKey) {
     const hit = await cache.match(cacheKey);
     // Bản từ cache có header bất biến; tạo Response mới để Astro còn ghi thêm header/cookie được
-    if (hit) return new Response(hit.body, hit);
+    if (hit) {
+      const fresh = new Response(hit.body, hit);
+      // Trình duyệt không được tự giữ trang (Cloudflare tự thêm max-age 4 giờ nếu để 'public'):
+      // khách vừa đăng nhập phải thấy ngay bản có tài khoản.
+      fresh.headers.set('Cache-Control', 'private, no-cache');
+      return fresh;
+    }
   }
 
   // Bảng mới phải có trước khi bất kỳ truy vấn nào chạy (xem auto-migrate.ts)
@@ -79,6 +85,7 @@ export const onRequest = defineMiddleware(async (context, next) => {
       await cache.put(cacheKey, copy);
     }
     response.headers.delete('x-virai-degraded');
+    if (cacheKey && !response.headers.has('Cache-Control')) response.headers.set('Cache-Control', 'private, no-cache');
     return response;
   } catch (error) {
     console.error(`[middleware] Lỗi chưa xử lý tại ${pathname}:`, describeDbError(error));
