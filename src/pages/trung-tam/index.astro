@@ -157,7 +157,7 @@ const chip = (active: boolean) => [
       }
 
       {result.rows.length > 0 && (
-        <div class="card mt-6 divide-y divide-cream-200 px-3 sm:px-5">
+        <div class="card mt-6 divide-y divide-cream-200 overflow-hidden px-4 sm:px-5">
           {result.rows.map((center) => <CenterCard center={center} hideCategory={Boolean(category)} />)}
         </div>
       )}
