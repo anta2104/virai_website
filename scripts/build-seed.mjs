@@ -14,7 +14,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const CATEGORIES = new Set(['lai-xe', 'tieng-anh', 'day-nghe', 'luyen-thi']);
-const CITIES = new Set(['ho-chi-minh', 'ha-noi']);
+const CITIES = new Set(['ho-chi-minh', 'ha-noi', 'da-nang', 'hai-phong']);
 const ROWS_PER_STATEMENT = 40;
 
 /** Phải khớp với textKey() trong src/lib/centers.ts */

@@ -57,9 +57,25 @@ export const CATEGORY_KEYS = Object.keys(CATEGORIES) as CategoryKey[];
 export const CITIES = {
   'ho-chi-minh': 'TP. Hồ Chí Minh',
   'ha-noi': 'Hà Nội',
+  'da-nang': 'Đà Nẵng',
+  'hai-phong': 'Hải Phòng',
 } as const;
 
 export type CityKey = keyof typeof CITIES;
+
+/** Tên ngắn cho chỗ chật (thẻ ngành, chip): "TP.HCM". */
+export const CITY_SHORT: Record<CityKey, string> = {
+  'ho-chi-minh': 'TP.HCM',
+  'ha-noi': 'Hà Nội',
+  'da-nang': 'Đà Nẵng',
+  'hai-phong': 'Hải Phòng',
+};
+
+/** "TP. Hồ Chí Minh, Hà Nội, Đà Nẵng và Hải Phòng" — dùng trong câu mô tả. */
+export const CITY_LIST_TEXT = (() => {
+  const names = Object.values(CITIES) as string[];
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} và ${names[names.length - 1]}` : names[0];
+})();
 export const CITY_KEYS = Object.keys(CITIES) as CityKey[];
 
 export const isCategory = (value: string): value is CategoryKey => value in CATEGORIES;
@@ -298,7 +314,7 @@ export async function proposeCenter(db: DB, user: User, input: CenterInput): Pro
   const address = clean(input.address, 200);
   if (brand.length < 3) return { ok: false, error: 'Nhập tên trung tâm, ít nhất 3 ký tự.' };
   if (!isCategory(input.category)) return { ok: false, error: 'Bạn chọn giúp loại trung tâm.' };
-  if (!isCity(input.city)) return { ok: false, error: 'Hiện chỉ nhận trung tâm ở TP. Hồ Chí Minh và Hà Nội.' };
+  if (!isCity(input.city)) return { ok: false, error: `Hiện chỉ nhận trung tâm ở ${CITY_LIST_TEXT}.` };
   if (address.length < 8) return { ok: false, error: 'Nhập địa chỉ cơ sở: số nhà, đường, phường/quận.' };
   const website = clean(input.website, 200);
   if (website && !/^https?:\/\/[^\s]+\.[^\s]+$/i.test(website)) {

@@ -12,6 +12,8 @@ import {
   CATEGORY_KEYS,
   CITIES,
   CITY_KEYS,
+  CITY_LIST_TEXT,
+  CITY_SHORT,
   centerPath,
   isCategory,
   isCity,
@@ -110,13 +112,13 @@ const emptyText = {
       <div class="min-w-0 lg:self-center lg:pb-10">
         <h1 class="max-w-2xl text-[1.75rem] leading-tight sm:text-[2.6rem]">Review trung tâm <span class="text-lai-xe">lái xe</span>, <span class="text-tieng-anh">tiếng Anh</span>, <span class="text-luyen-thi">luyện thi</span> và <span class="text-day-nghe">dạy nghề</span></h1>
         <p class="mt-2 text-ink-700">
-          {stats.centers > 0 ? `${number(stats.centers)} cơ sở ở TP. Hồ Chí Minh và Hà Nội` : 'Cơ sở ở TP. Hồ Chí Minh và Hà Nội'}{stats.published > 0 && `, ${number(stats.published)} bài review của học viên`}.
+          {stats.centers > 0 ? `${number(stats.centers)} cơ sở ở ${CITY_LIST_TEXT}` : `Cơ sở ở ${CITY_LIST_TEXT}`}{stats.published > 0 && `, ${number(stats.published)} bài review của học viên`}.
         </p>
 
         <form action="/trung-tam" method="GET" class="mt-6 flex max-w-2xl items-stretch overflow-hidden rounded-xl border-2 border-clay-500 bg-paper shadow-[0_6px_20px_-8px_rgb(37_99_235/0.35)] transition focus-within:ring-4 focus-within:ring-clay-100" role="search">
           <label class="sr-only" for="tp">Thành phố</label>
           <select id="tp" name="tp" class="max-w-[7.5rem] shrink-0 cursor-pointer border-r border-cream-300 bg-cream-50 py-2.5 pr-1 pl-3 text-sm font-medium text-ink-900 focus:outline-none sm:max-w-none">
-            <option value="">Cả hai nơi</option>
+            <option value="">Mọi thành phố</option>
             {CITY_KEYS.map((key) => <option value={key} selected={city === key}>{CITIES[key]}</option>)}
           </select>
           {category && <input type="hidden" name="nganh" value={category} />}
@@ -180,9 +182,9 @@ const emptyText = {
                 {CATEGORIES[key].short}
               </a>
               <p class="mt-1 flex flex-col text-xs sm:text-sm">
-                {CITY_KEYS.map((cityKey) => (
+                {CITY_KEYS.filter((cityKey) => (counts[`${key}|${cityKey}`] ?? 0) > 0).map((cityKey) => (
                   <a class="relative z-10 text-clay-600 hover:underline" href={`/trung-tam?nganh=${key}&tp=${cityKey}`}>
-                    {cityKey === 'ho-chi-minh' ? 'TP.HCM' : 'Hà Nội'} <span class="tabular-nums text-ink-500">{number(counts[`${key}|${cityKey}`] ?? 0)}</span>
+                    {CITY_SHORT[cityKey]} <span class="tabular-nums text-ink-500">{number(counts[`${key}|${cityKey}`] ?? 0)}</span>
                   </a>
                 ))}
               </p>

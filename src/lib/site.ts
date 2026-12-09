@@ -4,7 +4,7 @@ export const site = {
   shortName: 'Virai',
   tagline: 'Review trung tâm lái xe, tiếng Anh, luyện thi, dạy nghề',
   description:
-    'Review của học viên về trung tâm dạy lái xe, trung tâm tiếng Anh, trung tâm luyện thi và cơ sở dạy nghề tại TP. Hồ Chí Minh và Hà Nội: chất lượng dạy, học phí thực trả, có đúng cam kết không.',
+    'Review của học viên về trung tâm dạy lái xe, trung tâm tiếng Anh, trung tâm luyện thi và cơ sở dạy nghề tại TP. Hồ Chí Minh, Hà Nội, Đà Nẵng và Hải Phòng: chất lượng dạy, học phí thực trả, có đúng cam kết không.',
   url: 'https://virai.com.vn',
   locale: 'vi_VN',
   company: 'Công ty Virai',

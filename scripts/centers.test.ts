@@ -49,7 +49,8 @@ test('danh mục và thành phố hợp lệ', () => {
   assert.equal(isCategory('lai-xe'), true);
   assert.equal(isCategory('yoga'), false);
   assert.equal(isCity('ha-noi'), true);
-  assert.equal(isCity('da-nang'), false);
+  assert.equal(isCity('da-nang'), true);
+  assert.equal(isCity('can-tho'), false);
 });
 
 const valid: ReviewInput = {
@@ -119,7 +120,7 @@ test('seed: bỏ dòng thiếu nguồn, gộp dòng trùng, cùng tên khác đ�
     { ...base, address: '1 Phố Huế, Hà Nội' },
     { ...base, address: '9 Cầu Giấy, Hà Nội' },
     { ...base, address: '5 Láng Hạ, Hà Nội', sourceUrl: '' },
-    { ...base, address: '5 Láng Hạ, Hà Nội', city: 'da-nang' },
+    { ...base, address: '5 Láng Hạ, Hà Nội', city: 'can-tho' },
   ]);
   assert.equal(rows.length, 2);
   assert.deepEqual(skipped.map((item) => item.reason).sort(), ['sai thành phố', 'thiếu nguồn', 'trùng']);

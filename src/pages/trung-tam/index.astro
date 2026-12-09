@@ -9,6 +9,7 @@ import {
   CATEGORY_KEYS,
   CITIES,
   CITY_KEYS,
+  CITY_LIST_TEXT,
   SORTS,
   districtsOf,
   isCategory,
@@ -54,7 +55,7 @@ function href(changes: Record<string, string | number>): string {
 }
 
 const categoryLabel = isCategory(category) ? CATEGORIES[category].label : 'Trung tâm đào tạo';
-const cityLabel = isCity(city) ? CITIES[city] : 'TP. Hồ Chí Minh và Hà Nội';
+const cityLabel = isCity(city) ? CITIES[city] : CITY_LIST_TEXT;
 const heading = `${categoryLabel} tại ${district ? `${district}, ` : ''}${cityLabel}`;
 const chip = (active: boolean) => [
   'rounded-md border px-3 py-1.5 text-sm font-medium whitespace-nowrap transition',
@@ -101,7 +102,7 @@ const chip = (active: boolean) => [
           {CATEGORY_KEYS.map((key) => <a href={href({ nganh: key })} class:list={chip(category === key)}>{CATEGORIES[key].short}</a>)}
         </div>
         <div class="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:px-0">
-          <a href={href({ tp: '' })} class:list={chip(!city)}>Cả hai thành phố</a>
+          <a href={href({ tp: '' })} class:list={chip(!city)}>Mọi thành phố</a>
           {CITY_KEYS.map((key) => <a href={href({ tp: key })} class:list={chip(city === key)}>{CITIES[key]}</a>)}
         </div>
       </div>

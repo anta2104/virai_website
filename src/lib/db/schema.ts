@@ -305,7 +305,7 @@ export const centers = sqliteTable(
     branchName: text('branch_name').notNull().default(''),
     /** 'lai-xe' | 'tieng-anh' | 'day-nghe' | 'luyen-thi' — xem lib/centers.ts */
     category: text('category').notNull(),
-    /** 'ho-chi-minh' | 'ha-noi' */
+    /** 'ho-chi-minh' | 'ha-noi' | 'da-nang' | 'hai-phong' — xem lib/centers.ts */
     city: text('city').notNull(),
     district: text('district').notNull().default(''),
     ward: text('ward').notNull().default(''),
