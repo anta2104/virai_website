@@ -3,6 +3,7 @@ import { describeDbError, getDb } from './lib/db';
 import { SESSION_COOKIE, resolveSession } from './lib/auth';
 import { env } from './lib/env';
 import { ensureMigrations } from './lib/db/auto-migrate';
+import { PAGE_TTL_SECONDS, edgeCache, isCacheablePath } from './lib/cache';
 import { users } from './lib/db/schema';
 import { isOwner, ownerEmail } from './lib/owner';
 import { eq } from 'drizzle-orm';
@@ -15,6 +16,19 @@ const ADMIN_ONLY = /^\/admin(\/|$)/;
 export const onRequest = defineMiddleware(async (context, next) => {
   context.locals.user = null;
   context.locals.owner = false;
+
+  // Khách chưa đăng nhập xem trang công khai: trả bản đã cache ở biên Cloudflare nếu có,
+  // không chạm D1 (xem lib/cache.ts). Có cookie phiên thì luôn render mới.
+  const cache = edgeCache();
+  const anonymous = !context.cookies.get(SESSION_COOKIE)?.value;
+  const cacheable =
+    cache !== null && anonymous && context.request.method === 'GET' && isCacheablePath(context.url.pathname);
+  const cacheKey = cacheable ? new Request(context.url.toString(), { method: 'GET' }) : null;
+  if (cache && cacheKey) {
+    const hit = await cache.match(cacheKey);
+    // Bản từ cache có header bất biến; tạo Response mới để Astro còn ghi thêm header/cookie được
+    if (hit) return new Response(hit.body, hit);
+  }
 
   // Bảng mới phải có trước khi bất kỳ truy vấn nào chạy (xem auto-migrate.ts)
   if (env.DB) {
@@ -57,9 +71,25 @@ export const onRequest = defineMiddleware(async (context, next) => {
   // Ghi lại nguyên nhân thật của mọi lỗi chưa xử lý rồi ném lại để Astro hiện
   // trang 500. Không đọc `cause` thì lúc D1 hỏng log chỉ có câu truy vấn.
   try {
-    return await next();
+    const response = await next();
+    if (cache && cacheKey && shouldStore(response)) {
+      const copy = new Response(response.clone().body, response);
+      copy.headers.set('Cache-Control', `public, s-maxage=${PAGE_TTL_SECONDS}`);
+      copy.headers.delete('x-virai-degraded');
+      await cache.put(cacheKey, copy);
+    }
+    response.headers.delete('x-virai-degraded');
+    return response;
   } catch (error) {
     console.error(`[middleware] Lỗi chưa xử lý tại ${pathname}:`, describeDbError(error));
     throw error;
   }
 });
+
+/** Chỉ cache trang 200 đầy đủ dữ liệu, không đặt cookie, dạng HTML/XML. */
+function shouldStore(response: Response): boolean {
+  if (response.status !== 200) return false;
+  if (response.headers.has('set-cookie') || response.headers.has('x-virai-degraded')) return false;
+  const type = response.headers.get('content-type') ?? '';
+  return /text\/html|xml/.test(type);
+}

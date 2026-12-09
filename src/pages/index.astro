@@ -7,6 +7,7 @@ import { describeDbError, getDb } from '../lib/db';
 import type { Center } from '../lib/db/schema';
 import { env } from '../lib/env';
 import { truncate } from '../lib/format';
+import { memo } from '../lib/cache';
 import {
   CATEGORIES,
   CATEGORY_KEYS,
@@ -45,10 +46,10 @@ let counts: Record<string, number> = {};
 try {
   const db = getDb(env.DB);
   const [statRow, page, latest, countRows] = await Promise.all([
-    siteStats(db),
+    memo('site-stats', 10 * 60_000, () => siteStats(db)),
     searchCenters(db, { category, city, sort: tab.sort }),
     latestReviews(db, 5),
-    countsByCategoryCity(db),
+    memo('counts-category-city', 10 * 60_000, () => countsByCategoryCity(db)),
   ]);
   counts = countRows;
   stats = statRow;
@@ -61,6 +62,7 @@ try {
 } catch (error) {
   // Trang chủ vẫn phải hiện được khi database trục trặc
   console.error('[trang-chu] Không đọc được dữ liệu:', describeDbError(error));
+  Astro.response.headers.set('x-virai-degraded', '1');
 }
 
 /** Giữ ngành, thành phố, tab đang chọn khi đổi một trong ba. */

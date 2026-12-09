@@ -40,6 +40,7 @@ try {
 } catch (error) {
   failed = true;
   console.error('[trung-tam] Không đọc được dữ liệu:', describeDbError(error));
+  Astro.response.headers.set('x-virai-degraded', '1');
 }
 
 /** Dựng lại URL, giữ các bộ lọc khác; đổi bộ lọc thì về trang 1. */
