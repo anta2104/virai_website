@@ -161,9 +161,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exit(1);
   }
   // ONLY_CATEGORY=luyen-thi: chỉ ghi một ngành (nạp bổ sung, không lặp lại cả danh sách cũ)
+  // ONLY_CITY=da-nang,hai-phong: chỉ ghi các thành phố này
   const only = process.env.ONLY_CATEGORY;
+  const onlyCities = process.env.ONLY_CITY ? process.env.ONLY_CITY.split(',') : null;
   const items = JSON.parse(readFileSync(new URL('../data/centers.json', import.meta.url), 'utf8')).filter(
-    (item) => !only || item.category === only,
+    (item) => (!only || item.category === only) && (!onlyCities || onlyCities.includes(item.city)),
   );
   const { rows, skipped } = toRows(items);
   const file = new URL(`../migrations/${number}_${name}.sql`, import.meta.url);
