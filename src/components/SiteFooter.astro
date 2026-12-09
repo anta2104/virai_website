@@ -4,7 +4,9 @@ import { site } from '../lib/site';
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t border-cream-300 bg-ink-900 text-cream-200">
+<!-- Hình bóng phố Hà Nội (trái) và TP.HCM (phải) làm mép trên của chân trang -->
+<img src="/img/pho-chan-trang.svg" alt="" width="1200" height="90" loading="lazy" class="-mb-px block h-14 w-full object-cover object-bottom sm:h-[5.5rem]" aria-hidden="true" />
+<footer class="bg-ink-900 text-cream-200">
   <div class="container-page grid gap-10 px-4 py-12 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
     <div>
       <p class="text-xl font-extrabold text-cream-50">{site.name}</p>

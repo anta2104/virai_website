@@ -40,7 +40,7 @@ function candidates(html, base) {
   return out.slice(0, 8);
 }
 
-async function get(url, ms = 12000) {
+async function get(url, ms = Number(process.env.LOGO_TIMEOUT_MS) || 12000) {
   const res = await fetch(url, { headers: { 'user-agent': UA, accept: '*/*' }, redirect: 'follow', signal: AbortSignal.timeout(ms) });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res;

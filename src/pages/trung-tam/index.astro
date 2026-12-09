@@ -69,8 +69,19 @@ const chip = (active: boolean) => [
 >
   <section class="border-b border-cream-300 bg-cream-100 px-4 py-8 sm:px-6 lg:px-8">
     <div class="container-page">
-      <p class="eyebrow">Tra cứu</p>
-      <h1 class="mt-2 text-3xl sm:text-4xl">{heading}</h1>
+      <div class="flex items-end justify-between gap-6">
+        <div class="min-w-0">
+          <p class="eyebrow">Tra cứu</p>
+          <h1 class="mt-2 text-3xl sm:text-4xl">{heading}</h1>
+        </div>
+        <img
+          src={isCategory(category) ? `/img/${category}.svg` : '/img/pho-trung-tam.svg'}
+          alt=""
+          width={isCategory(category) ? 120 : 560}
+          height={isCategory(category) ? 90 : 380}
+          class:list={['hidden shrink-0 sm:block', isCategory(category) ? 'h-24 w-32' : 'h-24 w-auto']}
+        />
+      </div>
 
       <form action="/trung-tam" method="GET" class="mt-6 flex flex-wrap gap-3" role="search">
         {category && <input type="hidden" name="nganh" value={category} />}

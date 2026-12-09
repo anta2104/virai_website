@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 90" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <!-- Hình bóng phố Hà Nội (trái) và TP.HCM (phải) cho chân trang, vẽ tay cho Virai -->
+  <g fill="#12172a">
+    <!-- Hà Nội: Khuê Văn Các -->
+    <path d="M40 90V62h10v-6h-6l16-10 16 10h-6v6h10v28z"/>
+    <path d="M54 44l6-10 6 10z"/>
+    <!-- nhà thấp -->
+    <rect x="96" y="66" width="34" height="24"/><rect x="134" y="58" width="22" height="32"/><path d="M134 58l11-8 11 8z"/>
+    <!-- Chùa Một Cột -->
+    <rect x="176" y="72" width="6" height="18"/>
+    <rect x="166" y="60" width="26" height="12"/>
+    <path d="M158 62q21-12 42 0l-6-6h-30z"/>
+    <path d="M168 52q11-8 22 0z"/>
+    <!-- Tháp Rùa giữa hồ -->
+    <rect x="236" y="62" width="24" height="28"/>
+    <rect x="240" y="50" width="16" height="12"/>
+    <rect x="243" y="40" width="10" height="10"/>
+    <path d="M230 64h36l-4-4h-28zM236 52h24l-4-4h-16zM240 42h16l-8-6z"/>
+    <rect x="200" y="86" width="96" height="4" rx="2"/>
+    <!-- cây -->
+    <circle cx="318" cy="66" r="14"/><rect x="315" y="70" width="6" height="20"/>
+    <circle cx="346" cy="72" r="10"/><rect x="344" y="74" width="4" height="16"/>
+    <!-- dãy nhà ống -->
+    <rect x="372" y="54" width="26" height="36"/><rect x="400" y="62" width="22" height="28"/><rect x="424" y="48" width="24" height="42"/><rect x="450" y="60" width="20" height="30"/>
+    <rect x="740" y="58" width="22" height="32"/><rect x="764" y="50" width="26" height="40"/><rect x="792" y="62" width="20" height="28"/><rect x="814" y="54" width="24" height="36"/>
+    <!-- TP.HCM: Nhà thờ Đức Bà -->
+    <rect x="866" y="60" width="44" height="30"/>
+    <rect x="862" y="40" width="12" height="50"/><path d="M862 40l6-16 6 16z"/>
+    <rect x="902" y="40" width="12" height="50"/><path d="M902 40l6-16 6 16z"/>
+    <rect x="867" y="18" width="2" height="8"/><rect x="865" y="20" width="6" height="2"/>
+    <rect x="907" y="18" width="2" height="8"/><rect x="905" y="20" width="6" height="2"/>
+    <!-- Bitexco -->
+    <path d="M960 90l4-62q4-6 8-6t8 6l4 62z"/>
+    <path d="M962 42h22l6-4h-14z"/>
+    <!-- Landmark 81 -->
+    <rect x="1010" y="30" width="40" height="60"/>
+    <rect x="1014" y="18" width="32" height="12"/>
+    <rect x="1018" y="8" width="24" height="10"/>
+    <rect x="1023" y="0" width="14" height="8"/>
+    <!-- nhà cao tầng -->
+    <rect x="1066" y="44" width="30" height="46"/><rect x="1100" y="56" width="24" height="34"/><rect x="1128" y="38" width="28" height="52"/><rect x="1160" y="60" width="40" height="30"/>
+    <rect x="0" y="74" width="40" height="16"/>
+    <rect x="0" y="86" width="1200" height="4"/>
+    <!-- cây và cột đèn khoảng giữa -->
+    <circle cx="500" cy="70" r="12"/><rect x="497" y="72" width="6" height="18"/>
+    <rect x="530" y="52" width="3" height="38"/><path d="M531 52h14v4h-14z"/>
+    <circle cx="700" cy="66" r="15"/><rect x="697" y="70" width="6" height="20"/>
+    <circle cx="672" cy="74" r="9"/><rect x="670" y="76" width="4" height="14"/>
+  </g>
+  <!-- xe máy chạy giữa -->
+  <g fill="#12172a" transform="translate(560 0)">
+    <circle cx="10" cy="84" r="6"/><circle cx="46" cy="84" r="6"/>
+    <path d="M4 82q0-12 12-12h14l4 8h8l6-14h4l-6 18z"/>
+    <circle cx="22" cy="56" r="5"/><path d="M17 62h10l2 10H15z"/>
+  </g>
+</svg>

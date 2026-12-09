@@ -15,7 +15,14 @@ const { center, hideCategory = false } = Astro.props;
 const stars = starsOf(center.score);
 const category = isCategory(center.category) ? CATEGORIES[center.category] : null;
 
-// Chưa có logo: ô chữ cái màu trung tính, để logo thật nổi bật hơn ô giả
+// Chưa có logo: ô chữ cái nhạt theo màu ngành (đỏ lái xe, xanh dương tiếng Anh, xanh lá dạy nghề),
+// kèm hình nhỏ của ngành ở góc — không giả làm logo của cơ sở
+const TINT: Record<string, string> = {
+  'lai-xe': 'bg-[#fdecea] text-[#b42318]',
+  'tieng-anh': 'bg-[#eef4ff] text-[#1d4fd0]',
+  'day-nghe': 'bg-[#e2f4e6] text-[#1f6b38]',
+};
+const tint = TINT[center.category] ?? 'bg-cream-100 text-ink-500';
 const GENERIC = /^(trung|tâm|trường|công|ty|cty|tnhh|cp|cổ|phần|chi|nhánh|phân|hiệu|cao|đẳng|cấp|nghề|dạy|đào|tạo|giáo|dục|nghiệp|ngoại|ngữ|anh|lái|xe|và|gdnn|gdtx|sát|hạch|tin|học|hệ|thống|mtv|một|thành|viên|tm|dv|tiếng|kỹ|thuật|nghiệp|vụ|bồi|dưỡng|văn|hoá|hóa|quốc|tế|-|–|&)$/iu;
 const words = center.brand.split(/[\s,()]+/).filter(Boolean);
 const distinctive = words.filter((word) => !GENERIC.test(word));
@@ -33,10 +40,11 @@ const letters = (distinctive.length > 0 ? distinctive : words)
       </span>
     ) : (
       <span
-        class="flex h-16 w-16 shrink-0 items-center justify-center rounded-lg border border-cream-200 bg-cream-100 text-lg font-bold tracking-tight text-ink-500 sm:h-[4.5rem] sm:w-[4.5rem] sm:text-xl"
+        class:list={['relative flex h-16 w-16 shrink-0 items-center justify-center rounded-lg text-lg font-bold tracking-tight sm:h-[4.5rem] sm:w-[4.5rem] sm:text-xl', tint]}
         aria-hidden="true"
       >
         {letters}
+        {category && <img src={`/img/${center.category}.svg`} alt="" width="120" height="90" loading="lazy" class="absolute -right-1.5 -bottom-1.5 h-7 w-9 rounded bg-paper p-0.5 shadow-sm ring-1 ring-cream-200" />}
       </span>
     )
   }
